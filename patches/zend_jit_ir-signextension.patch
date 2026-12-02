@@ -1,0 +1,28 @@
+From: LoongArch64 JIT port
+Subject: fix(jit): IR_REGSET_PRESERVED 用 1ULL 避免 bit31 符号扩展误标所有 FPR
+
+LoongArch 的 IR_REGSET_PRESERVED 掩码最高用到 (1<<31)，这是有符号 int
+且符号位为 1。OR 运算结果为负数，赋给 64 位 used_preserved_regs 时发生
+符号扩展，变成 0xffffffffffc00000（bit 22..63 全 1），把所有 FPR
+(bit 32..63) 都错误地标成 preserved。
+
+后果：prologue/epilogue 额外保存/恢复 32 个 FPR，栈帧需求从 80 膨胀到
+336 字节，超过 fixed_stack_frame_size=256，导致 guard 出口的 exit stub
+读取 sp+256/264 时越界 SIGSEGV。
+
+aarch64 掩码最高 (1<<28)、x64 最高 (1<<15)，都不触及符号位，只有
+LoongArch 受影响。改用 1ULL<<N 无符号常量即可。
+
+实测：修复前 used_preserved_regs=0xffffffffffc00000, frame=336；
+修复后 used_preserved_regs=0xffc00000, frame=80。
+
+diff --git a/Zend/zend_jit_ir.c b/Zend/zend_jit_ir.c
+--- a/Zend/zend_jit_ir.c
++++ b/Zend/zend_jit_ir.c
+@@ -61,8 +61,8 @@
+ # define ZREG_FIRST_FPR      32
+-# define IR_REGSET_PRESERVED ((1<<22) | (1<<23) | (1<<24) | (1<<25) | \
+-                              (1<<26) | (1<<27) | (1<<28) | (1<<29) | (1<<30) | (1<<31))
++# define IR_REGSET_PRESERVED ((1ULL<<22) | (1ULL<<23) | (1ULL<<24) | (1ULL<<25) | \
++                              (1ULL<<26) | (1ULL<<27) | (1ULL<<28) | (1ULL<<29) | (1ULL<<30) | (1ULL<<31))
+ #else
