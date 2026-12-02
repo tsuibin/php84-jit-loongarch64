@@ -1,0 +1,23 @@
+--- ext/opcache/config.m4.bak-loongarch	2026-12-02 12:35:54.066754650 +0800
++++ ext/opcache/config.m4	2026-12-02 12:36:13.243677452 +0800
+@@ -35,7 +35,7 @@
+ 
+   AS_VAR_IF([PHP_OPCACHE_JIT], [yes], [
+     AS_CASE([$host_cpu],
+-      [[i[34567]86*|x86*|aarch64|amd64]], [],
++      [[i[34567]86*|x86*|aarch64|amd64|loongarch64]], [],
+       [
+         AC_MSG_WARN([JIT not supported by host architecture])
+         PHP_OPCACHE_JIT=no
+@@ -86,6 +86,11 @@
+       [aarch64*], [
+         IR_TARGET=IR_TARGET_AARCH64
+         DASM_ARCH="aarch64"
++      ],
++      [loongarch64*], [
++        IR_TARGET=IR_TARGET_LOONGARCH64
++        DASM_FLAGS="-D LOONGARCH64=1"
++        DASM_ARCH="loongarch64"
+       ])
+ 
+     AS_VAR_IF([PHP_CAPSTONE], [yes],

@@ -1,0 +1,23 @@
+--- configure.bak-loongarch	2026-12-02 12:35:54.086751441 +0800
++++ configure	2026-12-02 12:40:08.209973919 +0800
+@@ -50476,7 +50476,7 @@
+ then :
+ 
+     case $host_cpu in #(
+-  i[34567]86*|x86*|aarch64|amd64) :
++  i[34567]86*|x86*|aarch64|amd64|loongarch64) :
+      ;; #(
+   *) :
+ 
+@@ -50525,6 +50525,11 @@
+         IR_TARGET=IR_TARGET_AARCH64
+         DASM_ARCH="aarch64"
+        ;; #(
++  loongarch64*) :
++
++        IR_TARGET=IR_TARGET_LOONGARCH64
++        DASM_ARCH="loongarch64"
++       ;; #(
+   *) :
+      ;;
+ esac
