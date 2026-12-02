@@ -1,0 +1,64 @@
+--- ext/opcache/jit/zend_jit_ir.c.bak-loongarch	2026-12-02 12:35:54.082752083 +0800
++++ ext/opcache/jit/zend_jit_ir.c	2026-12-02 19:27:37.864677825 +0800
+@@ -55,6 +55,14 @@
+ # define ZREG_FIRST_FPR      32
+ # define IR_REGSET_PRESERVED ((1<<19) | (1<<20) | (1<<21) | (1<<22) | (1<<23) | \
+                               (1<<24) | (1<<25) | (1<<26) | (1<<27) | (1<<28)) /* all preserved registers */
++#elif defined(IR_TARGET_LOONGARCH64)
++# define IR_REG_SP            3 /* IR_REG_RSP */
++# define IR_REG_FP            2 /* IR_REG_R2 (frame pointer) */
++# define ZREG_FP             23 /* IR_REG_R23 (callee-saved) */
++# define ZREG_IP             24 /* IR_REG_R24 (callee-saved) */
++# define ZREG_FIRST_FPR      32
++# define IR_REGSET_PRESERVED ((1<<22) | (1<<23) | (1<<24) | (1<<25) | \
++                              (1<<26) | (1<<27) | (1<<28) | (1<<29) | (1<<30) | (1<<31))
+ #else
+ # error "Unknown IR target"
+ #endif
+@@ -310,7 +318,7 @@
+ #elif defined(IR_TARGET_X86)
+ 	uint32_t gpr[8]; /* general purpose integer register */
+ 	double   fpr[8]; /* floating point registers */
+-#elif defined (IR_TARGET_AARCH64)
++#elif defined (IR_TARGET_AARCH64) || defined(IR_TARGET_LOONGARCH64)
+ 	uint64_t gpr[32]; /* general purpose integer register */
+ 	double   fpr[32]; /* floating point registers */
+ #else
+@@ -466,7 +474,7 @@
+ 	return 0; /* always use immediate value */
+ #elif defined(IR_TARGET_X64)
+ 	return addr > 0xffffffff; /* prefer loading long constant from memery */
+-#elif defined(IR_TARGET_AARCH64)
++#elif defined(IR_TARGET_AARCH64) || defined(IR_TARGET_LOONGARCH64)
+ 	return addr > 0xffff;
+ #else
+ # error "Unknown IR target"
+@@ -2755,6 +2763,9 @@
+ #if defined(IR_TARGET_AARCH64)
+ 			jit->ctx.flags |= IR_USE_FRAME_POINTER;
+ 			jit->ctx.fixed_stack_frame_size = sizeof(void*) * 16; /* 10 saved registers and 6 spill slots (8 bytes) */
++#elif defined(IR_TARGET_LOONGARCH64)
++			jit->ctx.flags |= IR_USE_FRAME_POINTER;
++			jit->ctx.fixed_stack_frame_size = sizeof(void*) * 32; /* LoongArch: save r22-r31 + spills */
+ #elif defined(_WIN64)
+ 			jit->ctx.fixed_stack_frame_size = sizeof(void*) * 11; /* 8 saved registers and 3 spill slots (8 bytes) */
+ #elif defined(IR_TARGET_X86_64)
+@@ -2779,13 +2790,17 @@
+ #ifdef ZEND_VM_HYBRID_JIT_RED_ZONE_SIZE
+ 			jit->ctx.fixed_stack_red_zone = ZEND_VM_HYBRID_JIT_RED_ZONE_SIZE;
+ 			if (jit->ctx.fixed_stack_red_zone > 16) {
++#if defined(IR_TARGET_LOONGARCH64)
++				jit->ctx.fixed_stack_frame_size = 512; /* LoongArch: need larger frame for saved regs + spills */
++#else
+ 				jit->ctx.fixed_stack_frame_size = jit->ctx.fixed_stack_red_zone - 16;
++#endif
+ 				jit->ctx.fixed_call_stack_size = 16;
+ 			}
+ 			jit->ctx.flags |= IR_MERGE_EMPTY_ENTRIES;
+ #else
+ 			jit->ctx.fixed_stack_red_zone = 0;
+-			jit->ctx.fixed_stack_frame_size = 32; /* 4 spill slots (8 bytes) or 8 spill slots (4 bytes) */
++			jit->ctx.fixed_stack_frame_size = 64; /* LoongArch: larger frame for saved regs + spills */
+ 			jit->ctx.fixed_call_stack_size = 16;
+ #endif
+ #if defined(IR_TARGET_X86) || defined(IR_TARGET_X64)
