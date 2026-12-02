@@ -1,0 +1,38 @@
+--- ext/opcache/jit/ir/ir.h.bak-loongarch	2026-12-02 12:35:54.070754008 +0800
++++ ext/opcache/jit/ir/ir.h	2026-12-02 19:08:07.324232370 +0800
+@@ -39,7 +39,7 @@
+ #endif
+ 
+ /* target auto detection */
+-#if !defined(IR_TARGET_X86) && !defined(IR_TARGET_X64) && !defined(IR_TARGET_AARCH64)
++#if !defined(IR_TARGET_X86) && !defined(IR_TARGET_X64) && !defined(IR_TARGET_AARCH64) && !defined(IR_TARGET_LOONGARCH64)
+ # if defined(__x86_64__) || defined(__x86_64) || defined(_M_X64) || defined(_M_AMD64)
+ #  define IR_TARGET_X64
+ # elif defined(i386) || defined(__i386) || defined(__i386__) || defined(_M_IX86)
+@@ -63,6 +63,8 @@
+ # endif
+ #elif defined(IR_TARGET_AARCH64)
+ # define IR_TARGET "aarch64"
++#elif defined(IR_TARGET_LOONGARCH64)
++# define IR_TARGET "loongarch64"
+ #else
+ # error "Unknown IR target"
+ #endif
+@@ -618,7 +620,7 @@
+ 
+ typedef void (*ir_snapshot_create_t)(ir_ctx *ctx, ir_ref addr);
+ 
+-#if defined(IR_TARGET_AARCH64)
++#if defined(IR_TARGET_AARCH64) || defined(IR_TARGET_LOONGARCH64)
+ typedef const void *(*ir_get_exit_addr_t)(uint32_t exit_num);
+ typedef const void *(*ir_get_veneer_t)(ir_ctx *ctx, const void *addr);
+ typedef bool (*ir_set_veneer_t)(ir_ctx *ctx, const void *addr, const void *veneer);
+@@ -702,7 +704,7 @@
+ 	uint32_t          *entries;                /* array of ENTRY blocks */
+ 	void              *osr_entry_loads;
+ 	ir_code_buffer    *code_buffer;
+-#if defined(IR_TARGET_AARCH64)
++#if defined(IR_TARGET_AARCH64) || defined(IR_TARGET_LOONGARCH64)
+ 	int32_t            deoptimization_exits;
+ 	const void        *deoptimization_exits_base;
+ 	ir_get_exit_addr_t get_exit_addr;
