@@ -4992,20 +4992,12 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 			|	bne Rr(IR_REG_CMP_FLAG), r0, =>default_label
 		}
 
-		|	addi.d Rr(tmp_reg), r0, 0 /* TODO: jmp table base address */
-		|	alsl.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(tmp_reg), 3
-		|	ld.d Rr(tmp_reg), 0(Rr(IR_REG_INT_TMP))
-		|	jirl r0, Rr(tmp_reg), 0
-		|.jmp_table
-		if (!data->jmp_table_label) {
-			data->jmp_table_label = ctx->cfg_blocks_count + ctx->consts_count + 3;
-		}
-		{
-			int jt_label = data->jmp_table_label;
-			|=>jt_label:
-		}
-		|.align 8
+		/* LoongArch has no ADR. Use BL: its return address (ra) is the
+		 * next instruction, which we place right at the jump table base.
+		 * BL jumps over the table data to label 2. */
+		|	bl >2
 		|1:
+		|	.align 8
 		for (i = 0; i <= (max.i64 - min.i64); i++) {
 			int b = labels[i];
 			if (b) {
@@ -5033,7 +5025,11 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 				|	.addr 0
 			}
 		}
-		|	.code
+		|2:
+		|	or Rr(tmp_reg), ra, r0
+		|	alsl.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(tmp_reg), 3
+		|	ld.d Rr(tmp_reg), 0(Rr(IR_REG_INT_TMP))
+		|	jirl r0, Rr(tmp_reg), 0
 		ir_mem_free(labels);
 	} else {
 		p = &ctx->cfg_edges[bb->successors];
@@ -6610,7 +6606,6 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				__FILE__, __LINE__);
 #endif
 			ctx->data = NULL;
-			fprintf(stderr, "LOONGARCH: stack overflow need=%d fixed=%d\n", ctx->stack_frame_size, ctx->fixed_stack_frame_size);
 			ctx->status = IR_ERROR_FIXED_STACK_FRAME_OVERFLOW;
 			return NULL;
 		}
@@ -6930,7 +6925,6 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 					|	.long 0x00200000
 					break;
 				default:
-					fprintf(stderr, "LOONGARCH JIT: unsupported rule=%d insn->op=%d ref=%d\n", (int)rule, (int)insn->op, (int)i);
 					ir_mem_free(data.emit_constants);
 					dasm_free(&data.dasm_state);
 					ctx->data = NULL;
