@@ -274,7 +274,7 @@ const ir_call_conv_dsc ir_call_conv_aarch64_sysv = {
 	IR_REG_F0,   /* fp_ret_reg              */
 	IR_REG_NONE, /* fp_varargs_reg          */
 	IR_REG_SCRATCH_AARCH64,
-	(const int8_t[8]){IR_REG_R0, IR_REG_R1, IR_REG_R2, IR_REG_R3, IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7},
+	(const int8_t[8]){IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7, IR_REG_R8, IR_REG_R9, IR_REG_R10, IR_REG_R11},
 	(const int8_t[8]){IR_REG_F0, IR_REG_F1, IR_REG_F2, IR_REG_F3, IR_REG_F4, IR_REG_F5, IR_REG_F6, IR_REG_F7},
 	IR_REGSET_INTERVAL(IR_REG_R19, IR_REG_R30) | IR_REGSET_INTERVAL(IR_REG_F8, IR_REG_F15),
 
@@ -1799,7 +1799,7 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					offset -= sizeof(void*) * 2;
 					if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 						|	st.d Rr(prev), offset(Rr(fp))
-			|	st.d Rr(i), offset(Rr(fp))
+						|	st.d Rr(i), (offset+8)(Rr(fp))
 					} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						|	st.d Rr(prev), offset(Rr(fp))
 						|	st.d Rr(i), (offset+8)(Rr(fp))
@@ -1828,7 +1828,7 @@ static void ir_emit_prologue(ir_ctx *ctx)
 						offset -= sizeof(void*) * 2;
 						if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 							|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
-			|	fst.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
+							|	fst.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							|	fst.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
@@ -1890,7 +1890,7 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					if (prev != IR_REG_NONE) {
 						if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 							|	st.d Rr(prev), offset(Rr(fp))
-			|	st.d Rr(cc->int_param_regs[i]), offset(Rr(fp))
+							|	st.d Rr(cc->int_param_regs[i]), (offset+8)(Rr(fp))
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							|	st.d Rr(prev), offset(Rr(fp))
 							|	st.d Rr(cc->int_param_regs[i]), (offset+8)(Rr(fp))
@@ -1959,7 +1959,7 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 					offset -= sizeof(void*) * 2;
 					if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 						|	ld.d Rr(prev), offset(Rr(fp))
-						|	ld.d Rr(i), offset(Rr(fp))
+						|	ld.d Rr(i), (offset+8)(Rr(fp))
 					} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						|	ld.d Rr(prev), offset(Rr(fp))
 						|	ld.d Rr(i), (offset+8)(Rr(fp))
@@ -1990,7 +1990,7 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 						offset -= sizeof(void*) * 2;
 						if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 							|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
-							|	fld.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
+							|	fld.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							|	fld.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
@@ -5226,7 +5226,7 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				ir_emit_load_imm_int(ctx, IR_ADDR, ir_call_conv_default.int_param_regs[2], size);
 
 				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-					|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -5412,7 +5412,7 @@ static void ir_emit_call_ex(ir_ctx *ctx, ir_ref def, ir_insn *insn, const ir_cal
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -5514,7 +5514,7 @@ static void ir_emit_tailcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -5556,7 +5556,7 @@ static void ir_emit_ijmp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -5583,7 +5583,7 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op3]);
 
 				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-					|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -5608,24 +5608,24 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (insn->op == IR_GUARD) {
 			if (ir_type_size[type] == 8) {
 				|	bnez Rr(op2_reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 			} else {
 				|	bnez Rr(op2_reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 			}
 		} else {
 			if (ir_type_size[type] == 8) {
 				|	beqz Rr(op2_reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 			} else {
 				|	beqz Rr(op2_reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 			}
@@ -5643,12 +5643,12 @@ static void ir_emit_guard_jz(ir_ctx *ctx, uint8_t op, void *addr, ir_type type, 
 	if (op == IR_EQ) {
 		if (ir_type_size[type] == 8) {
 			|	beqz Rr(reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 		} else {
 			|	beqz Rr(reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 		}
@@ -5656,12 +5656,12 @@ static void ir_emit_guard_jz(ir_ctx *ctx, uint8_t op, void *addr, ir_type type, 
 		IR_ASSERT(op == IR_NE);
 		if (ir_type_size[type] == 8) {
 			|	bnez Rr(reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 		} else {
 			|	bnez Rr(reg), >9
-		|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		|	9:
 		}
@@ -5678,43 +5678,43 @@ static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_EQ:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_NE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_LT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_GE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_LE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_GT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_ULT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_UGE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_ULE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_UGT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 		}
@@ -5723,51 +5723,51 @@ static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_EQ:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_NE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_LT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_GE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_LE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_GT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_ULT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_UGE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_ULE:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_UGT:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_ORDERED:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				break;
 			case IR_UNORDERED:
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		}
 	}
@@ -5812,7 +5812,7 @@ static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *
 		if (op == IR_ULT) {
 			/* always false */
 			if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-				|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -5871,26 +5871,26 @@ static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	IR_ASSERT(IR_IS_TYPE_INT(type));
 	if (math_insn->op == IR_MUL_OV) {
 		if (insn->op == IR_GUARD) {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		}
 	} else if (IR_IS_TYPE_SIGNED(type)) {
 		if (insn->op == IR_GUARD) {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		}
 	} else {
 		if (insn->op == IR_GUARD) {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
-			|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		}
 	}
@@ -6059,7 +6059,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
@@ -6949,7 +6949,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				ctx->data = NULL;
 				return 0;
 			}
-			|	addi.d Rr(IR_REG_OV_FLAG), r0, &exit_addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)exit_addr);
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		}
 	}
@@ -7177,7 +7177,19 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 	if (first_exit_point) {
 		|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #first_exit_point
 	}
-	|	addi.d Rr(IR_REG_OV_FLAG), r0, &exit_addr
+	{
+		uint64_t _ea = (uint64_t)(uintptr_t)exit_addr;
+		|	lu12i.w Rr(IR_REG_OV_FLAG), #((_ea >> 12) & 0xfffff)
+		||if (_ea & 0xfff) {
+		|	ori Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), #((_ea >> 0) & 0xfff)
+		||}
+		||if ((_ea >> 32) & 0xfffff) {
+		|	lu32i.d Rr(IR_REG_OV_FLAG), #((_ea >> 32) & 0xfffff)
+		||}
+		||if ((_ea >> 52) & 0xfff) {
+		|	lu52i.d Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), #((_ea >> 52) & 0xfff)
+		||}
+	}
 		|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 
 	ret = dasm_link(&dasm_state, &size);
