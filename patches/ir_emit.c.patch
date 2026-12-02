@@ -1,0 +1,30 @@
+--- ext/opcache/jit/ir/ir_emit.c.bak-loongarch	2026-12-02 12:35:54.070754008 +0800
++++ ext/opcache/jit/ir/ir_emit.c	2026-12-02 19:00:19.571240335 +0800
+@@ -15,6 +15,8 @@
+ # include "ir_x86.h"
+ #elif defined(IR_TARGET_AARCH64)
+ # include "ir_aarch64.h"
++#elif defined(IR_TARGET_LOONGARCH64)
++# include "ir_loongarch64.h"
+ #else
+ # error "Unknown IR target"
+ #endif
+@@ -318,6 +320,9 @@
+ static int ir_add_veneer(dasm_State *Dst, void *buffer, uint32_t ins, int *b, uint32_t *cp, ptrdiff_t offset);
+ # define DASM_ADD_VENEER ir_add_veneer
+ # include "dynasm/dasm_arm64.h"
++#elif defined(IR_TARGET_LOONGARCH64)
++# include "dynasm/dasm_proto.h"
++# include "dynasm/dasm_loongarch64.h"
+ #else
+ # error "Unknown IR target"
+ #endif
+@@ -351,6 +356,8 @@
+ # include <ir_emit_x86.h>
+ #elif defined(IR_TARGET_AARCH64)
+ # include <ir_emit_aarch64.h>
++#elif defined(IR_TARGET_LOONGARCH64)
++# include <ir_emit_loongarch64.h>
+ #else
+ # error "Unknown IR target"
+ #endif

@@ -1,0 +1,11 @@
+--- ext/opcache/jit/ir/ir_ra.c.bak-loongarch	2026-12-02 12:41:27.777206276 +0800
++++ ext/opcache/jit/ir/ir_ra.c	2026-12-02 12:41:33.176339912 +0800
+@@ -21,6 +21,8 @@
+ # include "ir_x86.h"
+ #elif defined(IR_TARGET_AARCH64)
+ # include "ir_aarch64.h"
++#elif defined(IR_TARGET_LOONGARCH64)
++# include "ir_loongarch64.h"
+ #else
+ # error "Unknown IR target"
+ #endif
