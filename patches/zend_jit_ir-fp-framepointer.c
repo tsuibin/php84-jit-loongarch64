@@ -57,7 +57,7 @@
                               (1<<24) | (1<<25) | (1<<26) | (1<<27) | (1<<28)) /* all preserved registers */
 #elif defined(IR_TARGET_LOONGARCH64)
 # define IR_REG_SP            3 /* IR_REG_RSP */
-# define IR_REG_FP            2 /* IR_REG_R2 (frame pointer) */
+# define IR_REG_FP           22 /* IR_REG_R22 ($fp); r2 is $tp (TLS pointer), never use as FP */
 # define ZREG_FP             23 /* IR_REG_R23 (callee-saved) */
 # define ZREG_IP             24 /* IR_REG_R24 (callee-saved) */
 # define ZREG_FIRST_FPR      32
