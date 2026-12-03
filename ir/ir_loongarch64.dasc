@@ -252,10 +252,11 @@ const char *ir_reg_name(int8_t reg, ir_type type)
 /* Calling Conventions */
 #define IR_REG_SCRATCH_AARCH64         IR_REG_SET_1
 
+/* LoongArch LP64D: caller-saved (scratch) = r1(ra),r4-r20(t0-t8),
+ * f0-f23. Callee-saved = r22-r31(s0-s9/fp), f24-f31(fs0-fs7). */
 #define IR_REGSET_SCRATCH_AARCH64 \
-	(IR_REGSET_INTERVAL(IR_REG_R0, IR_REG_R18) | \
-	 IR_REGSET_INTERVAL(IR_REG_F0, IR_REG_F7) | \
-	 IR_REGSET_INTERVAL(IR_REG_F16, IR_REG_F31))
+	(IR_REGSET_INTERVAL(IR_REG_R0, IR_REG_R21) | \
+	 IR_REGSET_INTERVAL(IR_REG_F0, IR_REG_F23))
 
 const ir_regset ir_scratch_regset[] = {
 	IR_REGSET_GP | IR_REGSET_FP,
@@ -276,7 +277,7 @@ const ir_call_conv_dsc ir_call_conv_aarch64_sysv = {
 	IR_REG_SCRATCH_AARCH64,
 	(const int8_t[8]){IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7, IR_REG_R8, IR_REG_R9, IR_REG_R10, IR_REG_R11},
 	(const int8_t[8]){IR_REG_F0, IR_REG_F1, IR_REG_F2, IR_REG_F3, IR_REG_F4, IR_REG_F5, IR_REG_F6, IR_REG_F7},
-	IR_REGSET_INTERVAL(IR_REG_R19, IR_REG_R30) | IR_REGSET_INTERVAL(IR_REG_F8, IR_REG_F15),
+	IR_REGSET_INTERVAL(IR_REG_R22, IR_REG_R31) | IR_REGSET_INTERVAL(IR_REG_F24, IR_REG_F31),
 
 };
 
@@ -294,7 +295,7 @@ const ir_call_conv_dsc ir_call_conv_aarch64_darwin = {
 	IR_REG_SCRATCH_AARCH64,
 	(const int8_t[8]){IR_REG_R0, IR_REG_R1, IR_REG_R2, IR_REG_R3, IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7},
 	(const int8_t[8]){IR_REG_F0, IR_REG_F1, IR_REG_F2, IR_REG_F3, IR_REG_F4, IR_REG_F5, IR_REG_F6, IR_REG_F7},
-	IR_REGSET_INTERVAL(IR_REG_R19, IR_REG_R30) | IR_REGSET_INTERVAL(IR_REG_F8, IR_REG_F15),
+	IR_REGSET_INTERVAL(IR_REG_R22, IR_REG_R31) | IR_REGSET_INTERVAL(IR_REG_F24, IR_REG_F31),
 
 };
 
