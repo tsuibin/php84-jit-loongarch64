@@ -3016,8 +3016,7 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 				|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				}
 				|	or Rr(IR_REG_CMP_FLAG), Rr(t), Rr(IR_REG_CMP_FLAG)
-				|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-				|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+				|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 			} else if (cmpop == IR_NE) {
 				if (is_signed) {
 				|	slt Rr(t), Rr(a), Rr(b)
@@ -3042,8 +3041,7 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 				else {
 				|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				}
-				|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-				|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+				|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 			} else { /* ULT/UGE/ULE/UGT */
 				if (cmpop == IR_ULT || cmpop == IR_UGT) {
 					if (cmpop == IR_UGT) { a = op2_reg; b = op1_reg; }
@@ -3051,8 +3049,7 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 				} else {
 					if (cmpop == IR_UGE) { a = op2_reg; b = op1_reg; }
 					|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
-					|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-					|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+					|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 				}
 			}
 		} else {
@@ -3061,8 +3058,7 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 			if (val == 0) {
 				if (cmpop == IR_EQ) {
 				|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a)
-				|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-				|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+				|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 				}
 				else if (cmpop == IR_NE) {
 				|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a)
@@ -6051,8 +6047,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	|	st.d Rr(IR_REG_R1), 8(r3)
 
 	|	or Rr(cc->int_param_regs[1]), r3, r0
-	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, 32*8+32*8);
-	|	add.d Rr(cc->int_param_regs[0]), Rr(cc->int_param_regs[1]), Rr(IR_REG_INT_TMP)
+	|	addi.d Rr(cc->int_param_regs[0]), Rr(cc->int_param_regs[1]), 512
 	|	st.d Rr(cc->int_param_regs[0]), (31*8)(r3)
 	|	or Rr(cc->int_param_regs[0]), Rr(IR_REG_INT_TMP), r0
 	if (IR_IS_CONST_REF(insn->op2)) {
@@ -7171,7 +7166,19 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 		|	bl >2
 	}
 	|2:
-	|	addi.d Rr(IR_REG_INT_TMP), r0, 0
+	{
+		uint64_t _tbl = (uint64_t)(uintptr_t)IR_ALIGNED_SIZE((size_t)code_buffer->pos, 4) + 4;
+		|	lu12i.w Rr(IR_REG_INT_TMP), #((_tbl >> 12) & 0xfffff)
+		||if (_tbl & 0xfff) {
+		|	ori Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #(_tbl & 0xfff)
+		||}
+		||if ((_tbl >> 32) & 0xfffff) {
+		|	lu32i.d Rr(IR_REG_INT_TMP), #((_tbl >> 32) & 0xfffff)
+		||}
+		||if ((_tbl >> 52) & 0xfff) {
+		|	lu52i.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #((_tbl >> 52) & 0xfff)
+		||}
+	}
 	|	sub.d Rr(IR_REG_INT_TMP), Rr(IR_REG_LR), Rr(IR_REG_INT_TMP)
 	|	srli.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), 2
 	if (first_exit_point) {
