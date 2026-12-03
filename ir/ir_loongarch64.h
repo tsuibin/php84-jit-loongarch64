@@ -111,16 +111,22 @@ enum _ir_reg {
 #define IR_REG_OV_FLAG  IR_REG_R30
 #define IR_REG_CMP_FLAG IR_REG_R29
 
+/* LoongArch LP64D ABI: r2 = $tp (TLS pointer), r3 = $sp, r22 = $fp (frame pointer).
+ * The frame pointer MUST be r22, never r2: r2 is the thread pointer and is used
+ * by libc for all TLS access (__ctype_tolower_loc, executor globals, ...).
+ * Clobbering r2 as a frame pointer breaks TLS after any guard exit that bypasses
+ * the epilogue (strncasecmp NULL ctype table, zend_mm_heap corruption). */
 #define IR_REG_STACK_POINTER \
 	IR_REG_R3
 #define IR_REG_FRAME_POINTER \
-	IR_REG_R2
-#define IR_REG_FP IR_REG_R2
+	IR_REG_R22
+#define IR_REG_FP IR_REG_R22
 
-/* Scratch: zero/ra/fp/sp/temp/reserved(r21) are fixed. */
+/* Fixed: zero/ra/tp(r2)/sp/fp(r22)/temp/reserved(r21)/flags are never allocated. */
 #define IR_REGSET_FIXED \
 	(IR_REGSET(IR_REG_INT_TMP) | IR_REGSET(IR_REG_R0) | IR_REGSET(IR_REG_R1) | \
-	 IR_REGSET(IR_REG_R2) | IR_REGSET(IR_REG_R3) | IR_REGSET(IR_REG_R21) | IR_REGSET(IR_REG_OV_FLAG) | IR_REGSET(IR_REG_CMP_FLAG))
+	 IR_REGSET(IR_REG_R2) | IR_REGSET(IR_REG_R3) | IR_REGSET(IR_REG_R21) | \
+	 IR_REGSET(IR_REG_R22) | IR_REGSET(IR_REG_OV_FLAG) | IR_REGSET(IR_REG_CMP_FLAG))
 
 #define IR_REGSET_GP \
 	IR_REGSET_DIFFERENCE(IR_REGSET_INTERVAL(IR_REG_GP_FIRST, IR_REG_GP_LAST), IR_REGSET_FIXED)
