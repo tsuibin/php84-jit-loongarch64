@@ -5664,109 +5664,21 @@ static void ir_emit_guard_jz(ir_ctx *ctx, uint8_t op, void *addr, ir_type type, 
 	}
 }
 
-static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp)
+static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp, bool exit_on_false)
 {
 	ir_backend_data *data = ctx->data;
 	dasm_State **Dst = &data->dasm_state;
-
-	if (int_cmp) {
-		switch (op) {
-			default:
-				IR_ASSERT(0 && "NIY binary op");
-			case IR_EQ:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_NE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_LT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_GE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_LE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_GT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_ULT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_UGE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_ULE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_UGT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-		}
+	(void)op; (void)int_cmp;
+	/* CMP_FLAG holds the comparison boolean (evaluated for the original op).
+	 * IR_GUARD exits when the condition is false, IR_GUARD_NOT when true. */
+	if (exit_on_false) {
+	|	beqz Rr(IR_REG_CMP_FLAG), >9
 	} else {
-		switch (op) {
-			default:
-				IR_ASSERT(0 && "NIY binary op");
-			case IR_EQ:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_NE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_LT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_GE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_LE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_GT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_ULT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_UGE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_ULE:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_UGT:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_ORDERED:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				break;
-			case IR_UNORDERED:
-				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		}
+	|	bnez Rr(IR_REG_CMP_FLAG), >9
 	}
+	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
+	|	jirl r0, Rr(IR_REG_INT_TMP), 0
+	|9:
 }
 
 static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
@@ -5837,7 +5749,7 @@ static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *
 		op ^= 1; // reverse
 	}
 
-	ir_emit_guard_jcc(ctx, op, addr, 1);
+	ir_emit_guard_jcc(ctx, op, addr, 1, insn->op == IR_GUARD);
 }
 
 static void ir_emit_guard_cmp_fp(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
@@ -5852,7 +5764,7 @@ static void ir_emit_guard_cmp_fp(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *i
 			op ^= 5; // reverse
 		}
 	}
-	ir_emit_guard_jcc(ctx, op, addr, 0);
+	ir_emit_guard_jcc(ctx, op, addr, 0, insn->op == IR_GUARD);
 }
 
 static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
