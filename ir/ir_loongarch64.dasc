@@ -3132,8 +3132,7 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				|	sltu Rr(IR_REG_INT_TMP), Rr(op2_reg), Rr(op1_reg)
 				|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
-				|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
-				|	addi.d Rr(def_reg), Rr(def_reg), 1
+				|	xori Rr(def_reg), Rr(def_reg), 1
 				break;
 			case IR_NE:
 				|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
@@ -3155,8 +3154,7 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				else {
 				|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				}
-				|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
-				|	addi.d Rr(def_reg), Rr(def_reg), 1
+				|	xori Rr(def_reg), Rr(def_reg), 1
 				break;
 			case IR_GT:
 				||if (is_signed) {
@@ -3173,16 +3171,14 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				else {
 				|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				}
-				|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
-				|	addi.d Rr(def_reg), Rr(def_reg), 1
+				|	xori Rr(def_reg), Rr(def_reg), 1
 				break;
 			case IR_ULT:
 				|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				break;
 			case IR_UGE:
 				|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
-				|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
-				|	addi.d Rr(def_reg), Rr(def_reg), 1
+				|	xori Rr(def_reg), Rr(def_reg), 1
 				break;
 			case IR_ULE:
 				|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
