@@ -5796,31 +5796,25 @@ static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op3]);
 
 	IR_ASSERT(IR_IS_TYPE_INT(type));
-	if (math_insn->op == IR_MUL_OV) {
-		if (insn->op == IR_GUARD) {
-			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		} else {
-			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		}
-	} else if (IR_IS_TYPE_SIGNED(type)) {
-		if (insn->op == IR_GUARD) {
-			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		} else {
-			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		}
+	/* LoongArch computes overflow into IR_REG_OV_FLAG (R30) as a 0/1 boolean
+	 * (1 = overflow), unlike aarch64's condition flags. Branch conditionally
+	 * on that boolean instead of jumping unconditionally.
+	 * OV_FLAG polarity: 1 = overflow, 0 = no overflow.
+	 * aarch64: MUL_OV Z=1(no ov): GUARD->beq, GUARD_NOT->bne
+	 *          signed V flag:    GUARD->bvc, GUARD_NOT->bvs
+	 *          unsigned C flag:  GUARD->bcc, GUARD_NOT->bcs
+	 * LoongArch OV_FLAG=1 means overflow (inverse of aarch64 Z/V/C==no-overflow):
+	 *   GUARD      -> skip exit when OV_FLAG==0 (no overflow): beqz
+	 *   GUARD_NOT  -> skip exit when OV_FLAG==1 (overflow):    bnez
+	 */
+	if (insn->op == IR_GUARD) {
+	|	beqz Rr(IR_REG_OV_FLAG), >9
 	} else {
-		if (insn->op == IR_GUARD) {
-			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		} else {
-			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
-			|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		}
+	|	bnez Rr(IR_REG_OV_FLAG), >9
 	}
+	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
+	|	jirl r0, Rr(IR_REG_INT_TMP), 0
+	|9:
 }
 
 static void ir_emit_tls(ir_ctx *ctx, ir_ref def, ir_insn *insn)
