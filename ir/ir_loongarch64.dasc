@@ -3538,10 +3538,28 @@ static void ir_emit_return_void(ir_ctx *ctx)
 static void ir_emit_return_int(ir_ctx *ctx, ir_ref ref, ir_insn *insn)
 {
 	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	ir_reg ret_reg = data->ra_data.cc->int_ret_reg;
 	ir_reg op2_reg = ctx->regs[ref][2];
 
-	if (op2_reg != ret_reg) {
+	if (ret_reg == IR_REG_R0) {
+		/* int_ret_reg is the R0 placeholder in the call conventions. A JIT
+		 * return still must place its value in $a0 (r4) for the VM (CALL mode
+		 * opcode handlers return int: 0=CONTINUE,1=ENTER,2=LEAVE,-1=RETURN).
+		 * Emit directly to $a0, bypassing the R0 placeholder. */
+		if (IR_IS_CONST_REF(insn->op2)) {
+			int64_t val = ctx->ir_base[insn->op2].val.i64;
+			if (val >= -2048 && val < 2048) {
+				|	addi.d r4, r0, #(val)
+			} else {
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_R4, val);
+			}
+		} else if (op2_reg != IR_REG_NONE && !IR_REG_SPILLED(op2_reg)) {
+			|	or r4, Rr(IR_REG_NUM(op2_reg)), r0
+		} else {
+			ir_emit_load(ctx, ctx->ir_base[insn->op2].type, IR_REG_R4, insn->op2);
+		}
+	} else if (op2_reg != ret_reg) {
 		ir_type type = ctx->ir_base[insn->op2].type;
 
 		if (op2_reg != IR_REG_NONE && !IR_REG_SPILLED(op2_reg)) {
