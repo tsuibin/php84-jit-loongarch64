@@ -142,11 +142,60 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	}
 |.endmacro
 
-|.macro ASM_REG_REG_REG_OP, op, type, dst, src1, src2
+/* 32-bit IR ops follow AArch64 w-register semantics: the result is
+ * zero-extended to GRLEN. LoongArch .w computes 32 bits but sign-extends,
+ * so explicitly zero-extend bits[31:0] with bstrpick.d afterwards. */
+|.macro ASM_ADD_REG, type, dst, src1, src2
 ||	if (ir_type_size[type] == 8) {
-|		op Rr(dst), Rr(src1), Rr(src2)
+|		add.d Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
-|		op Rr(dst), Rr(src1), Rr(src2)
+|		add.w Rr(dst), Rr(src1), Rr(src2)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
+||	}
+|.endmacro
+
+|.macro ASM_SUB_REG, type, dst, src1, src2
+||	if (ir_type_size[type] == 8) {
+|		sub.d Rr(dst), Rr(src1), Rr(src2)
+||	} else {
+|		sub.w Rr(dst), Rr(src1), Rr(src2)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
+||	}
+|.endmacro
+
+|.macro ASM_MUL_REG, type, dst, src1, src2
+||	if (ir_type_size[type] == 8) {
+|		mul.d Rr(dst), Rr(src1), Rr(src2)
+||	} else {
+|		mul.w Rr(dst), Rr(src1), Rr(src2)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
+||	}
+|.endmacro
+
+|.macro ASM_OR_REG, type, dst, src1, src2
+||	if (ir_type_size[type] == 8) {
+|		or Rr(dst), Rr(src1), Rr(src2)
+||	} else {
+|		or Rr(dst), Rr(src1), Rr(src2)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
+||	}
+|.endmacro
+
+|.macro ASM_AND_REG, type, dst, src1, src2
+||	if (ir_type_size[type] == 8) {
+|		and Rr(dst), Rr(src1), Rr(src2)
+||	} else {
+|		and Rr(dst), Rr(src1), Rr(src2)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
+||	}
+|.endmacro
+
+|.macro ASM_XOR_REG, type, dst, src1, src2
+||	if (ir_type_size[type] == 8) {
+|		xor Rr(dst), Rr(src1), Rr(src2)
+||	} else {
+|		xor Rr(dst), Rr(src1), Rr(src2)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -2151,10 +2200,10 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_ADD:
-				|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op2_reg
+				|	ASM_ADD_REG, type, def_reg, op1_reg, op2_reg
 				break;
 			case IR_ADD_OV:
-				|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op2_reg
+				|	ASM_ADD_REG, type, def_reg, op1_reg, op2_reg
 				/* overflow = ((op1 ^ res) & (op2 ^ res)) < 0 */
 				|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				|	xor Rr(IR_REG_OV_FLAG), Rr(op2_reg), Rr(def_reg)
@@ -2162,10 +2211,10 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), r0
 				break;
 			case IR_SUB:
-				|	ASM_REG_REG_REG_OP sub.d, type, def_reg, op1_reg, op2_reg
+				|	ASM_SUB_REG, type, def_reg, op1_reg, op2_reg
 				break;
 			case IR_SUB_OV:
-				|	ASM_REG_REG_REG_OP sub.d, type, def_reg, op1_reg, op2_reg
+				|	ASM_SUB_REG, type, def_reg, op1_reg, op2_reg
 				/* overflow = ((op1 ^ op2) & (op1 ^ res)) < 0 */
 				|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(op2_reg)
 				|	xor Rr(IR_REG_OV_FLAG), Rr(op1_reg), Rr(def_reg)
@@ -2173,7 +2222,7 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), r0
 				break;
 			case IR_MUL:
-				|	ASM_REG_REG_REG_OP mul.d, type, def_reg, op1_reg, op2_reg
+				|	ASM_MUL_REG, type, def_reg, op1_reg, op2_reg
 				break;
 			case IR_MUL_OV:
 				if (ir_type_size[type] == 8) {
@@ -2243,13 +2292,13 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				}
 				break;
 			case IR_OR:
-				|	ASM_REG_REG_REG_OP or, type, def_reg, op1_reg, op2_reg
+				|	ASM_OR_REG, type, def_reg, op1_reg, op2_reg
 				break;
 			case IR_AND:
-				|	ASM_REG_REG_REG_OP and, type, def_reg, op1_reg, op2_reg
+				|	ASM_AND_REG, type, def_reg, op1_reg, op2_reg
 				break;
 			case IR_XOR:
-				|	ASM_REG_REG_REG_OP xor, type, def_reg, op1_reg, op2_reg
+				|	ASM_XOR_REG, type, def_reg, op1_reg, op2_reg
 				break;
 		}
 	} else {
@@ -2458,22 +2507,22 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_ADD:
-				|	ASM_REG_REG_REG_OP add.d, type, reg, reg, op2_reg
+				|	ASM_ADD_REG, type, reg, reg, op2_reg
 				break;
 			case IR_SUB:
-				|	ASM_REG_REG_REG_OP sub.d, type, reg, reg, op2_reg
+				|	ASM_SUB_REG, type, reg, reg, op2_reg
 				break;
 			case IR_MUL:
-				|	ASM_REG_REG_REG_OP mul.d, type, reg, reg, op2_reg
+				|	ASM_MUL_REG, type, reg, reg, op2_reg
 				break;
 			case IR_OR:
-				|	ASM_REG_REG_REG_OP or, type, reg, reg, op2_reg
+				|	ASM_OR_REG, type, reg, reg, op2_reg
 				break;
 			case IR_AND:
-				|	ASM_REG_REG_REG_OP and, type, reg, reg, op2_reg
+				|	ASM_AND_REG, type, reg, reg, op2_reg
 				break;
 			case IR_XOR:
-				|	ASM_REG_REG_REG_OP xor, type, reg, reg, op2_reg
+				|	ASM_XOR_REG, type, reg, reg, op2_reg
 				break;
 		}
 	}
@@ -2499,7 +2548,7 @@ static void ir_emit_mul_div_mod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (insn->op == IR_MUL) {
 		uint32_t shift = IR_LOG2(ctx->ir_base[insn->op2].val.u64);
 		if (shift == 1) {
-			|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op1_reg
+			|	ASM_ADD_REG, type, def_reg, op1_reg, op1_reg
 		} else {
 			|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 		}
@@ -2605,9 +2654,9 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 //	|	ASM_SAR_IMM, type, tmp_reg, def_reg, (ir_type_size[type]*8-1)
 //	|	ASM_SHR_IMM, type, tmp_reg, tmp_reg, (ir_type_size[type]*8-shift)
-//	|	ASM_REG_REG_REG_OP add.d, type, def_reg, def_reg, tmp_reg
+//	|	ASM_ADD_REG, type, def_reg, def_reg, tmp_reg
 //	|	ASM_AND_IMM, type, def_reg, def_reg, mask
-//	|	ASM_REG_REG_REG_OP sub.d, type, def_reg, def_reg, tmp_reg
+//	|	ASM_SUB_REG, type, def_reg, def_reg, tmp_reg
 
 	|	sub.d Rr(tmp_reg), r0, Rr(def_reg)
 	/* andi is zero-extended ui12; a power-of-two mask > 0xfff (e.g. 8191)
@@ -5074,7 +5123,7 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 		|	addi.d Rr(op1_reg), Rr(IR_REG_INT_TMP), 0
 		} else {
 			ir_emit_load_imm_int(ctx, type, tmp_reg, min.i64);
-			|	ASM_REG_REG_REG_OP sub.d, type, op1_reg, op2_reg, tmp_reg
+			|	ASM_SUB_REG, type, op1_reg, op2_reg, tmp_reg
 		}
 
 		if (default_label) {
