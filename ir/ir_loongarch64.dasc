@@ -108,25 +108,21 @@ static bool aarch64_may_use_adrp(ir_code_buffer *code_buffer, const void *addr)
  *   Range 1: [0, 0xfff]
  *   Range 2: LSL #12 to Range 1
  * Used to guard the immediate encoding for add/adds/sub/subs/cmp/cmn instructions. */
+/* LoongArch addi.d/addi.w/subi.d imm12 is a signed 12-bit immediate [-2048, 2047].
+ * The AArch64 rule ([0,0xfff] plus LSL#12)accepted values such as 0x1000 that
+ * silently truncate here, so guard with the actual LoongArch range. */
 static bool aarch64_may_encode_imm12(const int64_t val)
 {
-	return (val >= 0 && (val <= 0xfff || !(val & 0xffffffffff000fff)));
+	return val >= -2048 && val <= 2047;
 }
 
 /* Determine whether an immediate value can be encoded as the immediate operand of logical instructions. */
+/* LoongArch andi/ori/xori imm12 is an UNSIGNED 12-bit immediate [0, 4095].
+ * The AArch64 bitmask rule (power of two / 32-bit halves) accepts values such
+ * as 0x1000 or 0x100000000 that cannot be encoded and would truncate. */
 static bool aarch64_may_encode_logical_imm(uint64_t value, uint32_t type_size)
 {
-	/* fast path: power of two */
-	if (value > 0 && !(value & (value - 1))) {
-		return 1;
-	}
-
-	/* LoongArch logical immediates: accept simple patterns (power of 2 already handled above). */
-	if (type_size == 8) {
-		if (((value & 0xffffffff) == 0) || ((value >> 32) == 0)) return 1;
-	}
-
-	return 0;
+	return value <= 0xfff;
 }
 
 static bool aarch64_may_encode_imm7_addr_offset(const int64_t offset, uint32_t type_size)
@@ -136,9 +132,12 @@ static bool aarch64_may_encode_imm7_addr_offset(const int64_t offset, uint32_t t
 		&& offset >= -64 * (int32_t)type_size;
 }
 
+/* LoongArch ld.d/st.d imm12 is a signed 12-bit BYTE offset [-2048, 2047],
+ * not an AArch64 scaled unsigned offset. Keep natural alignment but use the
+ * real signed byte range, otherwise e.g. 4096 truncates to 0. */
 static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 {
-	return (uintptr_t)(offset) % type_size == 0 && (uintptr_t)(offset) < 0xfff * type_size;
+	return offset % (int64_t)type_size == 0 && offset >= -2048 && offset <= 2047;
 }
 
 // LoongArch: logical ops have no .d/.w suffix; arithmetic uses explicit .d/.w.
@@ -1357,10 +1356,13 @@ static void ir_emit_load_imm_int(ir_ctx *ctx, ir_type type, ir_reg reg, int64_t 
 	||if (v & 0xfff) {
 	|	ori Rr(reg), Rr(reg), #((v >> 0) & 0xfff)
 	||}
-	||if ((v >> 32) & 0xfffff) {
+	/* lu12i.w sign-extends bit 31 into bits[63:32]. When bit 31 is set we must
+	 * emit lu32i.d/lu52i.d even if the corresponding field is zero, otherwise
+	 * e.g. 0x0000000080000000 becomes 0xffffffff80000000. */
+	||if (((v >> 32) & 0xfffff) || (v & 0x80000000ULL)) {
 	|	lu32i.d Rr(reg), #((v >> 32) & 0xfffff)
 	||}
-	||if ((v >> 52) & 0xfff) {
+	||if (((v >> 52) & 0xfff) || (v & 0x80000000ULL)) {
 	|	lu52i.d Rr(reg), Rr(reg), #((v >> 52) & 0xfff)
 	||}
 }
@@ -5823,7 +5825,8 @@ static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	}
 }
 
-	ir_emit_tls(ctx, i, insn);
+				case IR_TLS:
+					ir_emit_tls(ctx, i, insn);
 					break;
 				case IR_TRAP:
 					|	.long 0x00200000
