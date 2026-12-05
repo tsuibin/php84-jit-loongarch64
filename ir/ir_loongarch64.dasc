@@ -104,20 +104,42 @@ static bool aarch64_may_use_adrp(ir_code_buffer *code_buffer, const void *addr)
 }
 #endif
 
+/* LoongArch immediate encoders. These are the authoritative range checks for
+ * the RA fallback decisions; the IR_ASSERTs in the macros are debug-only backstops. */
+
+/* addi.d/addi.w imm12 is signed [-2048, 2047]. */
+static bool loong_may_encode_addsub_imm(const int64_t val)
+{
+	return val >= -2048 && val <= 2047;
+}
+
+/* SUB has no subi.d: it is emitted as addi.d with -val, so -val must fit
+ * [-2048, 2047], i.e. val in [-2047, 2048]. This covers val = -2048,
+ * which is the classic boundary that addsub_imm would wrongly accept. */
+static bool loong_may_encode_sub_imm(const int64_t val)
+{
+	return val >= -2047 && val <= 2048;
+}
+
+/* ori/andi/xori imm12 is unsigned [0, 4095]. */
+static bool loong_may_encode_logic_imm(const uint64_t value)
+{
+	return value <= 0xfff;
+}
+
 /* Determine whether "val" falls into two allowed ranges:
  *   Range 1: [0, 0xfff]
  *   Range 2: LSL #12 to Range 1
  * Used to guard the immediate encoding for add/adds/sub/subs/cmp/cmn instructions. */
 static bool aarch64_may_encode_imm12(const int64_t val)
 {
-	return val >= -2048 && val <= 2047;
+	return loong_may_encode_addsub_imm(val);
 }
 
 /* Determine whether an immediate value can be encoded as the immediate operand of logical instructions. */
 static bool aarch64_may_encode_logical_imm(uint64_t value, uint32_t type_size)
 {
-	/* LoongArch andi/ori/xori imm12 is unsigned [0, 4095]. */
-	return value <= 0xfff;
+	return loong_may_encode_logic_imm(value);
 }
 
 static bool aarch64_may_encode_imm7_addr_offset(const int64_t offset, uint32_t type_size)
@@ -514,9 +536,15 @@ int ir_get_target_constraints(ir_ctx *ctx, ir_ref ref, ir_target_constraints *co
 				switch (insn->op) {
 					case IR_ADD:
 					case IR_ADD_OV:
+						if (IR_IS_SYM_CONST(val_insn->op) || !loong_may_encode_addsub_imm(val_insn->val.i64)) {
+							constraints->tmp_regs[n] = IR_TMP_REG(2, insn->type, IR_LOAD_SUB_REF, IR_DEF_SUB_REF);
+							n++;
+						}
+						break;
 					case IR_SUB:
 					case IR_SUB_OV:
-						if (IR_IS_SYM_CONST(val_insn->op) || !aarch64_may_encode_imm12(val_insn->val.u64)) {
+						/* SUB is addi.d with -val: use the SUB-specific predicate. */
+						if (IR_IS_SYM_CONST(val_insn->op) || !loong_may_encode_sub_imm(val_insn->val.i64)) {
 							constraints->tmp_regs[n] = IR_TMP_REG(2, insn->type, IR_LOAD_SUB_REF, IR_DEF_SUB_REF);
 							n++;
 						}
@@ -528,7 +556,7 @@ int ir_get_target_constraints(ir_ctx *ctx, ir_ref ref, ir_target_constraints *co
 					case IR_AND:
 					case IR_OR:
 					case IR_XOR:
-						if (IR_IS_SYM_CONST(val_insn->op) || !aarch64_may_encode_logical_imm(val_insn->val.u64, ir_type_size[insn->type])) {
+						if (IR_IS_SYM_CONST(val_insn->op) || !loong_may_encode_logic_imm(val_insn->val.u64)) {
 							constraints->tmp_regs[n] = IR_TMP_REG(2, insn->type, IR_LOAD_SUB_REF, IR_DEF_SUB_REF);
 							n++;
 						}
