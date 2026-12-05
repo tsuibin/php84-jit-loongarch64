@@ -56,11 +56,11 @@ IR_ALWAYS_INLINE ir_mem IR_MEM(ir_reg base, int32_t offset, ir_reg index, int32_
 		((offset) + (int32_t)sizeof(void*) * 2) : \
 		((offset) + ctx->call_stack_size))
 
-#define B_IMM           (1<<27)        // signed imm26 * 4
+#define B_IMM           (1<<17)        /* LoongArch conditional branch simm16 << 2 (+/-128KB) */
 #define ADR_IMM         (1<<20)        // signed imm21
 #define ADRP_IMM        (1LL<<32)      // signed imm21 * 4096
 
-static bool aarch64_may_use_b(const ir_code_buffer *code_buffer, const void *addr)
+static bool ir_may_use_direct_branch(const ir_code_buffer *code_buffer, const void *addr)
 {
 	if (code_buffer) {
 		if (addr >= code_buffer->start && (char*)addr < (char*)code_buffer->end) {
@@ -74,35 +74,7 @@ static bool aarch64_may_use_b(const ir_code_buffer *code_buffer, const void *add
 	return 0;
 }
 
-#if 0
-static bool aarch64_may_use_adr(ir_code_buffer *code_buffer, const void *addr)
-{
-	if (code_buffer) {
-		if (addr >= code_buffer->start && (char*)addr < (char*)code_buffer->end) {
-			return (((char*)code_buffer->end - (char*)code_buffer->start) < ADR_IMM);
-		} else if ((char*)addr >= (char*)code_buffer->end) {
-			return (((char*)addr - (char*)code_buffer->start) < ADR_IMM);
-		} else if (addr < code_buffer->start) {
-			return (((char*)code_buffer->end - (char*)addr) < ADR_IMM);
-		}
-	}
-	return 0;
-}
 
-static bool aarch64_may_use_adrp(ir_code_buffer *code_buffer, const void *addr)
-{
-	if (code_buffer) {
-		if (addr >= code_buffer->start && (char*)addr < (char*)code_buffer->end) {
-			return (((char*)code_buffer->end - (char*)code_buffer->start) < ADRP_IMM);
-		} else if ((char*)addr >= (char*)code_buffer->end) {
-			return (((char*)addr - (char*)code_buffer->start) < ADRP_IMM);
-		} else if (addr < code_buffer->start) {
-			return (((char*)code_buffer->end - (char*)addr) < ADRP_IMM);
-		}
-	}
-	return 0;
-}
-#endif
 
 /* LoongArch immediate encoders. These are the authoritative range checks for
  * the RA fallback decisions; the IR_ASSERTs in the macros are debug-only backstops. */
@@ -5420,7 +5392,7 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				}
 				ir_emit_load_imm_int(ctx, IR_ADDR, ir_call_conv_default.int_param_regs[2], size);
 
-				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+				if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 				} else {
@@ -5606,7 +5578,7 @@ static void ir_emit_call_ex(ir_ctx *ctx, ir_ref def, ir_insn *insn, const ir_cal
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		} else {
@@ -5708,7 +5680,7 @@ static void ir_emit_tailcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
@@ -5750,7 +5722,7 @@ static void ir_emit_ijmp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 		void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		} else {
@@ -5777,7 +5749,7 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (IR_IS_CONST_REF(insn->op3)) {
 				void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op3]);
 
-				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+				if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				} else {
@@ -5918,7 +5890,7 @@ static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *
 	 && ctx->ir_base[op2].val.u64 == 0) {
 		if (op == IR_ULT) {
 			/* always false */
-			if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+			if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			} else {
@@ -6164,7 +6136,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		} else {
@@ -7263,7 +7235,7 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 	int ret;
 
 	IR_ASSERT(code_buffer);
-	IR_ASSERT(aarch64_may_use_b(code_buffer, exit_addr));
+	IR_ASSERT(ir_may_use_direct_branch(code_buffer, exit_addr));
 
 	Dst = &dasm_state;
 	dasm_state = NULL;
