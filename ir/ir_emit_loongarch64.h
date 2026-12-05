@@ -2,10 +2,10 @@
 ** This file has been pre-processed with DynASM.
 ** https://luajit.org/dynasm.html
 ** DynASM version 1.5.0, DynASM loongarch64 version 1.5.0
-** DO NOT EDIT! The original file is in "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc".
+** DO NOT EDIT! The original file is in "ext/opcache/jit/ir/ir_loongarch64.dasc".
 */
 
-#line 1 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 /*
  * IR - Lightweight JIT Compilation Framework
  * (LoongArch64 native code generator based on DynAsm)
@@ -17,10 +17,10 @@
 #if DASM_VERSION != 10500
 #error "Version mismatch between DynASM and included encoding engine"
 #endif
-#line 9 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 9 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 //|.actionlist dasm_actions
-static const unsigned int dasm_actions[3348] = {
+static const unsigned int dasm_actions[3256] = {
 0x02c00000,
 0xff0c0000,
 0xff09818a,
@@ -29,12 +29,31 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff098285,
 0xff000000,
-0x28c00000,
+0x03800000,
+0xff0c0000,
+0xff0c0005,
+0xff09018a,
+0xff000000,
+0x16000000,
+0xff0c0000,
+0xff098285,
+0xff000000,
+0x03000000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
 0xff000000,
 0x28c00000,
+0xff0c0000,
+0xff0c0005,
+0xff09818a,
+0xff000000,
+0x28800000,
+0xff0c0000,
+0xff0c0005,
+0xff09818a,
+0xff000000,
+0x2a800000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
@@ -64,7 +83,12 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x380c0000,
+0x38080000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x38280000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
@@ -108,7 +132,7 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff09818a,
 0xff000000,
-0x2b800000,
+0x2b000000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
@@ -118,7 +142,7 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x38340000,
+0x38300000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
@@ -133,20 +157,12 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0xff000000,
 0x29c00000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
 0xff000000,
-0x29c00000,
+0x29800000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
@@ -166,7 +182,7 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x381c0000,
+0x38180000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
@@ -186,7 +202,7 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff09818a,
 0xff000000,
-0x2bc00000,
+0x2b400000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
@@ -196,7 +212,7 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x383c0000,
+0x38380000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
@@ -289,10 +305,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00000,
+0x02c02000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
 0x381c0000,
 0xff0c0000,
 0xff0c0005,
@@ -342,10 +357,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00000,
+0x02c02000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
 0x383c0000,
 0xff0c0000,
 0xff0c0005,
@@ -393,10 +407,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00000,
+0x02c02000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
 0x381c0000,
 0xff0c0000,
 0xff0c0005,
@@ -444,10 +457,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00000,
+0x02c02000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
 0x380c0000,
 0xff0c0000,
 0xff0c0005,
@@ -495,10 +507,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00000,
+0x02c02000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
 0x380c0000,
 0xff0c0000,
 0xff0c0005,
@@ -810,65 +821,55 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
+0x03800000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02800000,
+0x03800000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02c00000,
+0x03400000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02800000,
+0x03400000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02c00000,
+0x03c00000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02800000,
+0x03c00000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02c00000,
+0x00120000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0c000a,
 0xff000000,
-0x02800000,
+0x00128000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0c000a,
 0xff000000,
-0x02c00000,
+0x00120000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0c000a,
 0xff000000,
-0x02800000,
+0x00128000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff0c0005,
-0xff09818a,
-0xff000000,
-0x02800000,
-0xff0c0000,
-0xff0c0005,
-0xff09818a,
+0xff0c000a,
 0xff000000,
 0x00118000,
 0xff0c0000,
@@ -925,35 +926,20 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff09818a,
 0xff000000,
-0x02c00000,
+0x03800000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02800000,
+0x03400000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
-0x02c00000,
+0x03c00000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
-0xff000000,
-0x02800000,
-0xff0c0000,
-0xff0c0005,
-0xff09818a,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff0c0005,
-0xff09818a,
-0xff000000,
-0x02800000,
-0xff0c0000,
-0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
 0x00108000,
 0xff0c0000,
@@ -1025,35 +1011,30 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x02c00000,
+0x00410000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900ca,
 0xff000000,
-0x02800000,
+0x00408000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900aa,
 0xff000000,
-0x02c00000,
+0x00450000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900ca,
 0xff000000,
-0x02800000,
+0x00448000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900aa,
 0xff000000,
-0x02c00000,
+0x03400000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
-0xff000000,
-0x02800000,
-0xff0c0000,
-0xff0c0005,
-0xff09818a,
+0xff09018a,
 0xff000000,
 0x00490000,
 0xff0c0000,
@@ -1098,16 +1079,6 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0900ca,
 0xff000000,
-0x00490000,
-0xff0c0000,
-0xff0c0005,
-0xff0900ca,
-0xff000000,
-0x00490000,
-0xff0c0000,
-0xff0c0005,
-0xff0900ca,
-0xff000000,
 0x00c00000,
 0xff0c0000,
 0xff0c0005,
@@ -1123,17 +1094,19 @@ static const unsigned int dasm_actions[3348] = {
 0x00118000,
 0xff0c0000,
 0xff0c000a,
-0x03400000,
+0xff000000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
-0x03400000,
+0xff0c000a,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0x00120000,
 0xff0c0000,
 0xff0c0005,
+0xff000000,
 0x00118000,
 0xff0c0000,
 0xff0c000a,
@@ -1156,19 +1129,18 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0x00188000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0x00188000,
 0xff0c0000,
 0xff0c0005,
@@ -1179,19 +1151,18 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0x00190000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0x00190000,
 0xff0c0000,
 0xff0c0005,
@@ -1223,10 +1194,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0x00412000,
 0xff0c0000,
 0xff0c0005,
@@ -1248,15 +1218,14 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0xff000000,
-0x03400000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0x00414000,
 0xff0c0000,
 0xff0c0005,
@@ -1271,10 +1240,11 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x03400000,
+0xff000000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0xff000000,
 0x00118000,
 0xff0c0000,
@@ -1292,10 +1262,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0x00412000,
 0xff0c0000,
 0xff0c0005,
@@ -1314,15 +1283,14 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0xff000000,
-0x03400000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0x00414000,
 0xff0c0000,
 0xff0c0005,
@@ -1334,10 +1302,11 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x03400000,
+0xff000000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0xff000000,
 0x001b8000,
 0xff0c0000,
@@ -1356,15 +1325,15 @@ static const unsigned int dasm_actions[3348] = {
 0xff0900d0,
 0xff0900ca,
 0xff000000,
-0x02c00000,
+0x00410000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900ca,
 0xff000000,
-0x02800000,
+0x00408000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900aa,
 0xff000000,
 0x00c00000,
 0xff0c0000,
@@ -1378,15 +1347,15 @@ static const unsigned int dasm_actions[3348] = {
 0xff0900d0,
 0xff0900ca,
 0xff000000,
-0x02c00000,
+0x00450000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900ca,
 0xff000000,
-0x02800000,
+0x00448000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900aa,
 0xff000000,
 0x00c00000,
 0xff0c0000,
@@ -1400,15 +1369,15 @@ static const unsigned int dasm_actions[3348] = {
 0xff0900d0,
 0xff0900ca,
 0xff000000,
-0x02c00000,
+0x00490000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900ca,
 0xff000000,
-0x02800000,
+0x00488000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900aa,
 0xff000000,
 0x00c00000,
 0xff0c0000,
@@ -1476,15 +1445,15 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x02c00000,
+0x004d0000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900ca,
 0xff000000,
-0x02800000,
+0x004c8000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
+0xff0900aa,
 0xff000000,
 0x00128000,
 0xff0c0000,
@@ -1706,28 +1675,76 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff000000,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
 0x00150000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x00158000,
+0x03c00400,
+0xff0c0000,
+0xff0c0005,
+0xff000000,
+0x00120000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00400,
+0x00120000,
 0xff0c0000,
 0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
 0xff000000,
 0x00150000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x00158000,
+0x00120000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00400,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x03c00400,
 0xff0c0000,
 0xff0c0005,
 0xff000000,
@@ -1740,11 +1757,24 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x00158000,
+0x03c00400,
+0xff0c0000,
+0xff0c0005,
+0xff000000,
+0x00128000,
 0xff0c0000,
 0xff0c0005,
 0xff0c000a,
-0x02c00400,
+0x03c00400,
+0xff0c0000,
+0xff0c0005,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00120000,
 0xff0c0000,
 0xff0c0005,
 0xff000000,
@@ -1786,6 +1816,26 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
 0x00158000,
 0xff0c0000,
 0xff0c0005,
@@ -1793,6 +1843,26 @@ static const unsigned int dasm_actions[3348] = {
 0x02c00400,
 0xff0c0000,
 0xff0c0005,
+0xff000000,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00120000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0xff000000,
+0x00128000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
 0xff000000,
 0x00158000,
 0xff0c0000,
@@ -1958,6 +2028,12 @@ static const unsigned int dasm_actions[3348] = {
 0xff000000,
 0x4c000020,
 0xff000000,
+0x02c00004,
+0xff09818a,
+0xff000000,
+0x00150004,
+0xff0c0005,
+0xff000000,
 0x00005c00,
 0xff0c0000,
 0xff0c0005,
@@ -2087,15 +2163,14 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff0c000a,
 0xff000000,
-0x03400000,
+0x0343fc00,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
 0xff000000,
-0x03400000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0xff000000,
 0x0114b800,
 0xff0c0000,
@@ -2293,10 +2368,11 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
-0x03400000,
+0xff000000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0x00118063,
 0xff0c000a,
 0xff000000,
@@ -2538,10 +2614,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
+0x02c04000,
 0xff0c0000,
 0xff0c0005,
-0xff09818a,
 0x29c00000,
 0xff0c0000,
 0xff0c0005,
@@ -2617,23 +2692,10 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff070000,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x002d8000,
-0xff0c0000,
-0xff0c0005,
-0xff0c000a,
-0x28c00000,
-0xff0c0000,
-0xff0c0005,
-0x4c000000,
-0xff0c0005,
-0xff010003,
-0xff080000,
-0xff000000,
-0xff040007,
+0x54000000,
+0xff05a002,
 0xff06000b,
+0xff040007,
 0xff000000,
 0xff0b0000,
 0xff0b0000,
@@ -2643,7 +2705,19 @@ static const unsigned int dasm_actions[3348] = {
 0x00000000,
 0x00000000,
 0xff000000,
-0xff010000,
+0xff06000c,
+0x00150020,
+0xff0c0000,
+0x002d8000,
+0xff0c0000,
+0xff0c0005,
+0xff0c000a,
+0x28c00000,
+0xff0c0000,
+0xff0c0005,
+0x4c000000,
+0xff0c0005,
+0xff000000,
 0x02c00000,
 0xff0c0000,
 0xff09818a,
@@ -2712,9 +2786,6 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000001,
 0xff0c0005,
 0xff000000,
@@ -2733,9 +2804,6 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff09818a,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000001,
 0xff0c0005,
 0xff000000,
@@ -2752,9 +2820,6 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
@@ -2770,18 +2835,12 @@ static const unsigned int dasm_actions[3348] = {
 0x50000000,
 0xff07a000,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
@@ -2791,9 +2850,7 @@ static const unsigned int dasm_actions[3348] = {
 0x44000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2801,9 +2858,7 @@ static const unsigned int dasm_actions[3348] = {
 0x44000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2811,9 +2866,7 @@ static const unsigned int dasm_actions[3348] = {
 0x40000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2821,9 +2874,7 @@ static const unsigned int dasm_actions[3348] = {
 0x40000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2831,9 +2882,7 @@ static const unsigned int dasm_actions[3348] = {
 0x40000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2841,9 +2890,7 @@ static const unsigned int dasm_actions[3348] = {
 0x40000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2851,9 +2898,7 @@ static const unsigned int dasm_actions[3348] = {
 0x44000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
@@ -2861,195 +2906,53 @@ static const unsigned int dasm_actions[3348] = {
 0x44000000,
 0xff0c0005,
 0xff055009,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff060013,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
+0x40000000,
+0xff0c0005,
+0xff055009,
+0xff000000,
+0x44000000,
+0xff0c0005,
+0xff055009,
+0xff000000,
+0x4c000000,
+0xff0c0005,
+0xff060013,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
 0xff0b0000,
-0x03400000,
+0xff000000,
+0x00148000,
 0xff0c0000,
 0xff0c0005,
-0xff09018a,
+0xff0c000a,
 0xff000000,
 0xff0b0000,
 0xff000000,
@@ -3256,11 +3159,9 @@ static const unsigned int dasm_actions[3348] = {
 0xff000000,
 0x00150060,
 0xff0c0000,
-0xff000000,
-0x00108000,
+0x02c80000,
 0xff0c0000,
 0xff0c0005,
-0xff0c000a,
 0x29c00060,
 0xff0c0000,
 0xff09818a,
@@ -3268,9 +3169,6 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0000,
 0xff0c0005,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000001,
 0xff0c0005,
 0xff000000,
@@ -3293,9 +3191,6 @@ static const unsigned int dasm_actions[3348] = {
 0xff000000,
 0xff080000,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
 0x4c000000,
 0xff0c0005,
 0xff000000,
@@ -3329,9 +3224,25 @@ static const unsigned int dasm_actions[3348] = {
 0xff05a002,
 0xff000000,
 0xff06000c,
-0x02c00000,
+0xff000000,
+0x14000000,
 0xff0c0000,
+0xff098285,
+0xff000000,
+0x03800000,
+0xff0c0000,
+0xff0c0005,
+0xff09018a,
+0xff000000,
+0x16000000,
+0xff0c0000,
+0xff098285,
+0xff000000,
+0x03000000,
+0xff0c0000,
+0xff0c0005,
 0xff09818a,
+0xff000000,
 0x00118000,
 0xff0c0000,
 0xff0c0005,
@@ -3345,45 +3256,42 @@ static const unsigned int dasm_actions[3348] = {
 0xff0c0005,
 0xff09818a,
 0xff000000,
-0x02c00000,
-0xff0c0000,
-0xff09818a,
-0x4c000000,
-0xff0c0005,
-0xff000000,
-0xff010000,
 0x14000000,
 0xff0c0000,
 0xff098285,
+0xff000000,
 0x03800000,
 0xff0c0000,
 0xff0c0005,
 0xff09018a,
+0xff000000,
 0x16000000,
 0xff0c0000,
 0xff098285,
+0xff000000,
 0x03000000,
 0xff0c0000,
 0xff0c0005,
 0xff09818a,
+0xff000000,
 0x4c000000,
 0xff0c0005,
 0xff000000
 };
 
-#line 11 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 11 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|.globals ir_lb
 enum {
   ir_lb_MAX
 };
-#line 12 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 12 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|.section code, cold_code, rodata, jmp_table
 #define DASM_SECTION_CODE	0
 #define DASM_SECTION_COLD_CODE	1
 #define DASM_SECTION_RODATA	2
 #define DASM_SECTION_JMP_TABLE	3
 #define DASM_MAXSECTION		4
-#line 13 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 13 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 //|.define IR_LOOP_ALIGNMENT, 8
 
@@ -3484,28 +3392,14 @@ static bool aarch64_may_use_adrp(ir_code_buffer *code_buffer, const void *addr)
  * Used to guard the immediate encoding for add/adds/sub/subs/cmp/cmn instructions. */
 static bool aarch64_may_encode_imm12(const int64_t val)
 {
-	return (val >= 0 && (val <= 0xfff || !(val & 0xffffffffff000fff)));
+	return val >= -2048 && val <= 2047;
 }
 
 /* Determine whether an immediate value can be encoded as the immediate operand of logical instructions. */
 static bool aarch64_may_encode_logical_imm(uint64_t value, uint32_t type_size)
 {
-	/* fast path: power of two */
-	if (value > 0 && !(value & (value - 1))) {
-		return 1;
-	}
-
-	if (type_size == 8) {
-		if (dasm_imm13((uint32_t)value, (uint32_t)(value >> 32)) != -1) {
-			return 1;
-		}
-	} else {
-		if (dasm_imm13((uint32_t)value, (uint32_t)value) != -1) {
-			return 1;
-		}
-	}
-
-	return 0;
+	/* LoongArch andi/ori/xori imm12 is unsigned [0, 4095]. */
+	return value <= 0xfff;
 }
 
 static bool aarch64_may_encode_imm7_addr_offset(const int64_t offset, uint32_t type_size)
@@ -3517,7 +3411,7 @@ static bool aarch64_may_encode_imm7_addr_offset(const int64_t offset, uint32_t t
 
 static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 {
-	return (uintptr_t)(offset) % type_size == 0 && (uintptr_t)(offset) < 0xfff * type_size;
+	return offset % (int64_t)type_size == 0 && offset >= -2048 && offset <= 2047;
 }
 
 // LoongArch: logical ops have no .d/.w suffix; arithmetic uses explicit .d/.w.
@@ -3546,7 +3440,11 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 //||	IR_ASSERT(0 && "4-operand op not supported on LoongArch");
 //|.endmacro
 
-//|.macro ASM_REG_REG_IMM_OP, op, type, dst, src1, val
+/* LoongArch immediate operands differ by opcode class. DynASM macro
+ * parameters are tokens, so split by semantic class instead of comparing
+ * the `op` token as a string. */
+//|.macro ASM_ADD_IMM, type, dst, src1, val
+//||	IR_ASSERT((int64_t)(val) >= -2048 && (int64_t)(val) <= 2047);
 //||	if (ir_type_size[type] == 8) {
 //|		addi.d Rr(dst), Rr(src1), #(val)
 //||	} else {
@@ -3554,8 +3452,72 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 //||	}
 //|.endmacro
 
+//|.macro ASM_SUB_IMM, type, dst, src1, val
+//||	IR_ASSERT(-(int64_t)(val) >= -2048 && -(int64_t)(val) <= 2047);
+//||	if (ir_type_size[type] == 8) {
+//|		addi.d Rr(dst), Rr(src1), #(-(int64_t)(val))
+//||	} else {
+//|		addi.w Rr(dst), Rr(src1), #(-(int64_t)(val))
+//||	}
+//|.endmacro
+
+//|.macro ASM_OR_IMM, type, dst, src1, val
+//||	IR_ASSERT((uint64_t)(val) <= 0xfff);
+//|		ori Rr(dst), Rr(src1), #(val)
+//|.endmacro
+
+//|.macro ASM_AND_IMM, type, dst, src1, val
+//||	IR_ASSERT((uint64_t)(val) <= 0xfff);
+//|		andi Rr(dst), Rr(src1), #(val)
+//|.endmacro
+
+//|.macro ASM_XOR_IMM, type, dst, src1, val
+//||	IR_ASSERT((uint64_t)(val) <= 0xfff);
+//|		xori Rr(dst), Rr(src1), #(val)
+//|.endmacro
+
+//|.macro ASM_SHL_IMM, type, dst, src1, val
+//||	if (ir_type_size[type] == 8) {
+//||		IR_ASSERT((uint64_t)(val) <= 63);
+//|		slli.d Rr(dst), Rr(src1), #(val)
+//||	} else {
+//||		IR_ASSERT((uint64_t)(val) <= 31);
+//|		slli.w Rr(dst), Rr(src1), #(val)
+//||	}
+//|.endmacro
+
+//|.macro ASM_SHR_IMM, type, dst, src1, val
+//||	if (ir_type_size[type] == 8) {
+//||		IR_ASSERT((uint64_t)(val) <= 63);
+//|		srli.d Rr(dst), Rr(src1), #(val)
+//||	} else {
+//||		IR_ASSERT((uint64_t)(val) <= 31);
+//|		srli.w Rr(dst), Rr(src1), #(val)
+//||	}
+//|.endmacro
+
+//|.macro ASM_SAR_IMM, type, dst, src1, val
+//||	if (ir_type_size[type] == 8) {
+//||		IR_ASSERT((uint64_t)(val) <= 63);
+//|		srai.d Rr(dst), Rr(src1), #(val)
+//||	} else {
+//||		IR_ASSERT((uint64_t)(val) <= 31);
+//|		srai.w Rr(dst), Rr(src1), #(val)
+//||	}
+//|.endmacro
+
+//|.macro ASM_ROR_IMM, type, dst, src1, val
+//||	if (ir_type_size[type] == 8) {
+//||		IR_ASSERT((uint64_t)(val) <= 63);
+//|		rotri.d Rr(dst), Rr(src1), #(val)
+//||	} else {
+//||		IR_ASSERT((uint64_t)(val) <= 31);
+//|		rotri.w Rr(dst), Rr(src1), #(val)
+//||	}
+//|.endmacro
+
 //|.macro ASM_FP_REG_REG_REG_OP, op, type, dst, src1, src2
-//|||	if (type == IR_DOUBLE) {
+//||	if (type == IR_DOUBLE) {
 //|		op.d Rf(dst-IR_REG_FP_FIRST), Rf(src1-IR_REG_FP_FIRST), Rf(src2-IR_REG_FP_FIRST)
 //||	} else {
 //|		op.s Rf(dst-IR_REG_FP_FIRST), Rf(src1-IR_REG_FP_FIRST), Rf(src2-IR_REG_FP_FIRST)
@@ -3631,10 +3593,11 @@ const char *ir_reg_name(int8_t reg, ir_type type)
 /* Calling Conventions */
 #define IR_REG_SCRATCH_AARCH64         IR_REG_SET_1
 
+/* LoongArch LP64D: caller-saved (scratch) = r1(ra),r4-r20(t0-t8),
+ * f0-f23. Callee-saved = r22-r31(s0-s9/fp), f24-f31(fs0-fs7). */
 #define IR_REGSET_SCRATCH_AARCH64 \
-	(IR_REGSET_INTERVAL(IR_REG_X0, IR_REG_X18) | \
-	 IR_REGSET_INTERVAL(IR_REG_V0, IR_REG_V7) | \
-	 IR_REGSET_INTERVAL(IR_REG_V16, IR_REG_V31))
+	(IR_REGSET_INTERVAL(IR_REG_R0, IR_REG_R21) | \
+	 IR_REGSET_INTERVAL(IR_REG_F0, IR_REG_F23))
 
 const ir_regset ir_scratch_regset[] = {
 	IR_REGSET_GP | IR_REGSET_FP,
@@ -3649,13 +3612,13 @@ const ir_call_conv_dsc ir_call_conv_aarch64_sysv = {
 	0,           /* shadow_store_size       */
 	8,           /* int_param_regs_count    */
 	8,           /* fp_param_regs_count     */
-	IR_REG_X0 ,  /* int_ret_reg             */
-	IR_REG_V0,   /* fp_ret_reg              */
+	IR_REG_R0 ,  /* int_ret_reg             */
+	IR_REG_F0,   /* fp_ret_reg              */
 	IR_REG_NONE, /* fp_varargs_reg          */
 	IR_REG_SCRATCH_AARCH64,
-	(const int8_t[8]){IR_REG_X0, IR_REG_X1, IR_REG_X2, IR_REG_X3, IR_REG_X4, IR_REG_X5, IR_REG_X6, IR_REG_X7},
-	(const int8_t[8]){IR_REG_V0, IR_REG_V1, IR_REG_V2, IR_REG_V3, IR_REG_V4, IR_REG_V5, IR_REG_V6, IR_REG_V7},
-	IR_REGSET_INTERVAL(IR_REG_X19, IR_REG_X30) | IR_REGSET_INTERVAL(IR_REG_V8, IR_REG_V15),
+	(const int8_t[8]){IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7, IR_REG_R8, IR_REG_R9, IR_REG_R10, IR_REG_R11},
+	(const int8_t[8]){IR_REG_F0, IR_REG_F1, IR_REG_F2, IR_REG_F3, IR_REG_F4, IR_REG_F5, IR_REG_F6, IR_REG_F7},
+	IR_REGSET_INTERVAL(IR_REG_R22, IR_REG_R31) | IR_REGSET_INTERVAL(IR_REG_F24, IR_REG_F31),
 
 };
 
@@ -3667,13 +3630,13 @@ const ir_call_conv_dsc ir_call_conv_aarch64_darwin = {
 	0,           /* shadow_store_size       */
 	8,           /* int_param_regs_count    */
 	8,           /* fp_param_regs_count     */
-	IR_REG_X0 ,  /* int_ret_reg             */
-	IR_REG_V0,   /* fp_ret_reg              */
+	IR_REG_R0 ,  /* int_ret_reg             */
+	IR_REG_F0,   /* fp_ret_reg              */
 	IR_REG_NONE, /* fp_varargs_reg          */
 	IR_REG_SCRATCH_AARCH64,
-	(const int8_t[8]){IR_REG_X0, IR_REG_X1, IR_REG_X2, IR_REG_X3, IR_REG_X4, IR_REG_X5, IR_REG_X6, IR_REG_X7},
-	(const int8_t[8]){IR_REG_V0, IR_REG_V1, IR_REG_V2, IR_REG_V3, IR_REG_V4, IR_REG_V5, IR_REG_V6, IR_REG_V7},
-	IR_REGSET_INTERVAL(IR_REG_X19, IR_REG_X30) | IR_REGSET_INTERVAL(IR_REG_V8, IR_REG_V15),
+	(const int8_t[8]){IR_REG_R0, IR_REG_R1, IR_REG_R2, IR_REG_R3, IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7},
+	(const int8_t[8]){IR_REG_F0, IR_REG_F1, IR_REG_F2, IR_REG_F3, IR_REG_F4, IR_REG_F5, IR_REG_F6, IR_REG_F7},
+	IR_REGSET_INTERVAL(IR_REG_R22, IR_REG_R31) | IR_REGSET_INTERVAL(IR_REG_F24, IR_REG_F31),
 
 };
 
@@ -3685,15 +3648,15 @@ const ir_call_conv_dsc ir_call_conv_aarch64_preserve_none = {
 	0,           /* shadow_store_size       */
 	23,          /* int_param_regs_count    */
 	8,           /* fp_param_regs_count     */
-	IR_REG_X0 ,  /* int_ret_reg             */
-	IR_REG_V0,   /* fp_ret_reg              */
+	IR_REG_R0 ,  /* int_ret_reg             */
+	IR_REG_F0,   /* fp_ret_reg              */
 	IR_REG_NONE, /* fp_varargs_reg          */
 	IR_REG_ALL,
-	(const int8_t[23]){IR_REG_X20, IR_REG_X21, IR_REG_X22, IR_REG_X23, IR_REG_X24, IR_REG_X25, IR_REG_X26, IR_REG_X27,
-	                   IR_REG_X28,
-	                   IR_REG_X0, IR_REG_X1, IR_REG_X2, IR_REG_X3, IR_REG_X4, IR_REG_X5, IR_REG_X6, IR_REG_X7,
-	                   IR_REG_X10, IR_REG_X11, IR_REG_X12, IR_REG_X13, IR_REG_X14, IR_REG_X9},
-	(const int8_t[8]){IR_REG_V0, IR_REG_V1, IR_REG_V2, IR_REG_V3, IR_REG_V4, IR_REG_V5, IR_REG_V6, IR_REG_V7},
+	(const int8_t[23]){IR_REG_R20, IR_REG_R21, IR_REG_R22, IR_REG_R23, IR_REG_R24, IR_REG_R25, IR_REG_R26, IR_REG_R27,
+	                   IR_REG_R28,
+	                   IR_REG_R0, IR_REG_R1, IR_REG_R2, IR_REG_R3, IR_REG_R4, IR_REG_R5, IR_REG_R6, IR_REG_R7,
+	                   IR_REG_R10, IR_REG_R11, IR_REG_R12, IR_REG_R13, IR_REG_R14, IR_REG_R9},
+	(const int8_t[8]){IR_REG_F0, IR_REG_F1, IR_REG_F2, IR_REG_F3, IR_REG_F4, IR_REG_F5, IR_REG_F6, IR_REG_F7},
 	IR_REGSET_EMPTY,
 
 };
@@ -4722,22 +4685,35 @@ static bool ir_may_avoid_spill_load(ir_ctx *ctx, ir_ref ref, ir_ref use)
 
 static void ir_emit_load_imm_int(ir_ctx *ctx, ir_type type, ir_reg reg, int64_t val)
 {
-	dasm_State **Dst = &ctx->data->dasm_state;
+	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	uint64_t v = (uint64_t)val;
 	IR_ASSERT(IR_IS_TYPE_INT(type));
 	if (reg == IR_REG_ZR) return;
 	if ((int64_t)v >= -2048 && (int64_t)v < 2048) {
 		//|	addi.d Rr(reg), r0, #((int32_t)v)
-		dasm_put(Dst, 0, (reg), #((int32_t)v));
-#line 1357 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 0, (reg), ((int32_t)v));
+#line 1413 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		return;
 	}
 	//|	lu12i.w Rr(reg), #((v >> 12) & 0xfffff)
-	dasm_put(Dst, 4, (reg), #((v >> 12) & 0xfffff));
-#line 1360 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-	if (v & 0xfff) |	ori Rr(reg), Rr(reg), #((v >> 0) & 0xfff)
-	if ((v >> 32) & 0xfffff) |	lu32i.d Rr(reg), #((v >> 32) & 0xfffff)
-	if ((v >> 52) & 0xfff) |	lu52i.d Rr(reg), Rr(reg), #((v >> 52) & 0xfff)
+	dasm_put(Dst, 4, (reg), ((v >> 12) & 0xfffff));
+	if (v & 0xfff) {
+#line 1417 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	//|	ori Rr(reg), Rr(reg), #((v >> 0) & 0xfff)
+	dasm_put(Dst, 8, (reg), (reg), ((v >> 0) & 0xfff));
+	}
+#line 1419 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	if (((v >> 32) & 0xfffff) || (v & 0x80000000ULL)) {
+	//|	lu32i.d Rr(reg), #((v >> 32) & 0xfffff)
+	dasm_put(Dst, 13, (reg), ((v >> 32) & 0xfffff));
+	}
+#line 1422 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	if (((v >> 52) & 0xfff) || (v & 0x80000000ULL)) {
+	//|	lu52i.d Rr(reg), Rr(reg), #((v >> 52) & 0xfff)
+	dasm_put(Dst, 17, (reg), (reg), ((v >> 52) & 0xfff));
+	}
+#line 1425 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_load_mem_int(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem mem)
@@ -4755,34 +4731,40 @@ static void ir_emit_load_mem_int(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem m
 					IR_ASSERT(0);
 				case 8:
 					//|	ld.d Rr(reg), offset(Rr(base_reg))
-					dasm_put(Dst, 8, (reg), (base_reg), offset);
-#line 1380 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 22, (reg), (base_reg), offset);
+#line 1442 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 4:
-					//|	ld.d Rr(reg), offset(Rr(base_reg))
-					dasm_put(Dst, 13, (reg), (base_reg), offset);
-#line 1383 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					if (IR_IS_TYPE_SIGNED(type)) {
+						//|	ld.w Rr(reg), offset(Rr(base_reg))
+						dasm_put(Dst, 27, (reg), (base_reg), offset);
+#line 1446 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+					} else {
+						//|	ld.wu Rr(reg), offset(Rr(base_reg))
+						dasm_put(Dst, 32, (reg), (base_reg), offset);
+#line 1448 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+					}
 					break;
 				case 2:
 					if (IR_IS_TYPE_SIGNED(type)) {
 						//|	ld.h Rr(reg), offset(Rr(base_reg))
-						dasm_put(Dst, 18, (reg), (base_reg), offset);
-#line 1387 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 37, (reg), (base_reg), offset);
+#line 1453 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	ld.hu Rr(reg), offset(Rr(base_reg))
-						dasm_put(Dst, 23, (reg), (base_reg), offset);
-#line 1389 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 42, (reg), (base_reg), offset);
+#line 1455 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					break;
 				case 1:
 					if (IR_IS_TYPE_SIGNED(type)) {
 						//|	ld.b Rr(reg), offset(Rr(base_reg))
-						dasm_put(Dst, 28, (reg), (base_reg), offset);
-#line 1394 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 47, (reg), (base_reg), offset);
+#line 1460 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	ld.bu Rr(reg), offset(Rr(base_reg))
-						dasm_put(Dst, 33, (reg), (base_reg), offset);
-#line 1396 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 52, (reg), (base_reg), offset);
+#line 1462 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					break;
 			}
@@ -4801,34 +4783,40 @@ static void ir_emit_load_mem_int(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem m
 			IR_ASSERT(0);
 		case 8:
 			//|	ldx.d Rr(reg), Rr(base_reg), Rr(index_reg)
-			dasm_put(Dst, 38, (reg), (base_reg), (index_reg));
-#line 1414 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 57, (reg), (base_reg), (index_reg));
+#line 1480 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 4:
-			//|	ldx.d Rr(reg), Rr(base_reg), Rr(index_reg)
-			dasm_put(Dst, 43, (reg), (base_reg), (index_reg));
-#line 1417 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			if (IR_IS_TYPE_SIGNED(type)) {
+				//|	ldx.w Rr(reg), Rr(base_reg), Rr(index_reg)
+				dasm_put(Dst, 62, (reg), (base_reg), (index_reg));
+#line 1484 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			} else {
+				//|	ldx.wu Rr(reg), Rr(base_reg), Rr(index_reg)
+				dasm_put(Dst, 67, (reg), (base_reg), (index_reg));
+#line 1486 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			}
 			break;
 		case 2:
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	ldx.h Rr(reg), Rr(base_reg), Rr(index_reg)
-				dasm_put(Dst, 48, (reg), (base_reg), (index_reg));
-#line 1421 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 72, (reg), (base_reg), (index_reg));
+#line 1491 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ldx.hu Rr(reg), Rr(base_reg), Rr(index_reg)
-				dasm_put(Dst, 53, (reg), (base_reg), (index_reg));
-#line 1423 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 77, (reg), (base_reg), (index_reg));
+#line 1493 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case 1:
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	ldx.b Rr(reg), Rr(base_reg), Rr(index_reg)
-				dasm_put(Dst, 58, (reg), (base_reg), (index_reg));
-#line 1428 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 82, (reg), (base_reg), (index_reg));
+#line 1498 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ldx.bu Rr(reg), Rr(base_reg), Rr(index_reg)
-				dasm_put(Dst, 63, (reg), (base_reg), (index_reg));
-#line 1430 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 87, (reg), (base_reg), (index_reg));
+#line 1500 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 	}
@@ -4842,26 +4830,26 @@ static void ir_emit_load_imm_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_ref sr
 
 	if (type == IR_FLOAT && insn->val.u32 == 0) {
 		//|	movgr2fr.w Rf(reg-IR_REG_FP_FIRST), r0
-		dasm_put(Dst, 68, (reg-IR_REG_FP_FIRST));
-#line 1443 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 92, (reg-IR_REG_FP_FIRST));
+#line 1513 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (type == IR_DOUBLE && insn->val.u64 == 0) {
 		//|	movgr2fr.d Rf(reg-IR_REG_FP_FIRST), r0
-		dasm_put(Dst, 71, (reg-IR_REG_FP_FIRST));
-#line 1445 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 95, (reg-IR_REG_FP_FIRST));
+#line 1515 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		/* Load the IEEE-754 bit pattern into a GP temp, then move to FP.
 		 * Avoids rodata label loads (not supported by LoongArch DynASM disp). */
 		if (type == IR_DOUBLE) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, insn->val.u64);
 			//|	movgr2fr.d Rf(reg-IR_REG_FP_FIRST), Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 74, (reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
-#line 1451 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 98, (reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
+#line 1521 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			IR_ASSERT(type == IR_FLOAT);
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, insn->val.u32);
 			//|	movgr2fr.w Rf(reg-IR_REG_FP_FIRST), Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 78, (reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
-#line 1455 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 102, (reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
+#line 1525 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -4878,13 +4866,13 @@ static void ir_emit_load_mem_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem me
 		if (aarch64_may_encode_addr_offset(offset, ir_type_size[type])) {
 			if (type == IR_DOUBLE) {
 				//|	fld.d Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
-				dasm_put(Dst, 82, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1471 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 106, (reg-IR_REG_FP_FIRST), (base_reg), offset);
+#line 1541 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(type == IR_FLOAT);
-				//|	fld.d Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
-				dasm_put(Dst, 87, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1474 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				//|	fld.s Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
+				dasm_put(Dst, 111, (reg-IR_REG_FP_FIRST), (base_reg), offset);
+#line 1544 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			index_reg = IR_REG_INT_TMP; /* reserved temporary register */
@@ -4898,13 +4886,13 @@ static void ir_emit_load_mem_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem me
 
 	if (type == IR_DOUBLE) {
 		//|	fldx.d Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
-		dasm_put(Dst, 92, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1487 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 116, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
+#line 1557 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(type == IR_FLOAT);
-		//|	fldx.d Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
-		dasm_put(Dst, 97, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1490 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	fldx.s Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
+		dasm_put(Dst, 121, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
+#line 1560 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -4939,13 +4927,13 @@ static void ir_load_local_addr(ir_ctx *ctx, ir_reg reg, ir_ref src)
 	offset = ir_local_offset(ctx, var_insn);
 	if (aarch64_may_encode_imm12(offset)) {
 		//|	addi.d Rr(reg), Rr(base), #offset
-		dasm_put(Dst, 102, (reg), (base), #offset);
-#line 1524 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 126, (reg), (base), offset);
+#line 1594 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 		//|	add.d Rr(reg), Rr(base), Rr(IR_REG_INT_TMP)
-		dasm_put(Dst, 107, (reg), (base), (IR_REG_INT_TMP));
-#line 1527 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 131, (reg), (base), (IR_REG_INT_TMP));
+#line 1597 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -4978,9 +4966,7 @@ static void ir_emit_load_label_addr(ir_ctx *ctx, ir_reg reg, ir_insn *label)
 	int b = label->val.u32_hi;
 
 	b = ir_skip_empty_target_blocks(ctx, b);
-	//|	addi.d Rr(reg), r0, =>b
-	dasm_put(Dst, 112, (reg), =>b);
-#line 1560 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	ir_emit_load_label_addr(ctx, reg, b);
 }
 
 static void ir_emit_load(ir_ctx *ctx, ir_type type, ir_reg reg, ir_ref src)
@@ -4998,9 +4984,7 @@ static void ir_emit_load(ir_ctx *ctx, ir_type type, ir_reg reg, ir_ref src)
 				dasm_State **Dst = &data->dasm_state;
 				int label = ir_get_const_label(ctx, src);
 
-				//|	addi.d Rr(reg), r0, =>label
-				dasm_put(Dst, 116, (reg), =>label);
-#line 1578 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				ir_emit_load_label_addr(ctx, reg, insn);
 			} else if (insn->op == IR_LABEL) {
 				ir_emit_load_label_addr(ctx, reg, insn);
 			} else {
@@ -5032,23 +5016,23 @@ static void ir_emit_store_mem_int(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg 
 					IR_ASSERT(0);
 				case 8:
 					//|	st.d Rr(reg), offset(Rr(base_reg))
-					dasm_put(Dst, 120, (reg), (base_reg), offset);
-#line 1609 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 136, (reg), (base_reg), offset);
+#line 1679 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 4:
-					//|	st.d Rr(reg), offset(Rr(base_reg))
-					dasm_put(Dst, 125, (reg), (base_reg), offset);
-#line 1612 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	st.w Rr(reg), offset(Rr(base_reg))
+					dasm_put(Dst, 141, (reg), (base_reg), offset);
+#line 1682 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 2:
 					//|	st.h Rr(reg), offset(Rr(base_reg))
-					dasm_put(Dst, 130, (reg), (base_reg), offset);
-#line 1615 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 146, (reg), (base_reg), offset);
+#line 1685 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 1:
 					//|	st.b Rr(reg), offset(Rr(base_reg))
-					dasm_put(Dst, 135, (reg), (base_reg), offset);
-#line 1618 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 151, (reg), (base_reg), offset);
+#line 1688 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 			}
 			return;
@@ -5066,23 +5050,23 @@ static void ir_emit_store_mem_int(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg 
 			IR_ASSERT(0);
 		case 8:
 			//|	stx.d Rr(reg), Rr(base_reg), Rr(index_reg)
-			dasm_put(Dst, 140, (reg), (base_reg), (index_reg));
-#line 1635 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 156, (reg), (base_reg), (index_reg));
+#line 1705 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 4:
-			//|	stx.d Rr(reg), Rr(base_reg), Rr(index_reg)
-			dasm_put(Dst, 145, (reg), (base_reg), (index_reg));
-#line 1638 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			//|	stx.w Rr(reg), Rr(base_reg), Rr(index_reg)
+			dasm_put(Dst, 161, (reg), (base_reg), (index_reg));
+#line 1708 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 2:
 			//|	stx.h Rr(reg), Rr(base_reg), Rr(index_reg)
-			dasm_put(Dst, 150, (reg), (base_reg), (index_reg));
-#line 1641 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 166, (reg), (base_reg), (index_reg));
+#line 1711 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 1:
 			//|	stx.b Rr(reg), Rr(base_reg), Rr(index_reg)
-			dasm_put(Dst, 155, (reg), (base_reg), (index_reg));
-#line 1644 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 171, (reg), (base_reg), (index_reg));
+#line 1714 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 	}
 }
@@ -5099,13 +5083,13 @@ static void ir_emit_store_mem_fp(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg r
 		if (aarch64_may_encode_addr_offset(offset, ir_type_size[type])) {
 			if (type == IR_DOUBLE) {
 				//|	fst.d Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
-				dasm_put(Dst, 160, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1660 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 176, (reg-IR_REG_FP_FIRST), (base_reg), offset);
+#line 1730 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(type == IR_FLOAT);
-				//|	fst.d Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
-				dasm_put(Dst, 165, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1663 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				//|	fst.s Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
+				dasm_put(Dst, 181, (reg-IR_REG_FP_FIRST), (base_reg), offset);
+#line 1733 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			index_reg = IR_REG_INT_TMP; /* reserved temporary register */
@@ -5119,13 +5103,13 @@ static void ir_emit_store_mem_fp(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg r
 
 	if (type == IR_DOUBLE) {
 		//|	fstx.d Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
-		dasm_put(Dst, 170, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1676 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 186, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
+#line 1746 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(type == IR_FLOAT);
-		//|	fstx.d Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
-		dasm_put(Dst, 175, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1679 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	fstx.s Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
+		dasm_put(Dst, 191, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
+#line 1749 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5152,21 +5136,21 @@ static void ir_emit_mov(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
 	if (ir_type_size[type] == 8) {
 		if (dst == IR_REG_STACK_POINTER) {
 			//|	or r3, Rr(src), r0
-			dasm_put(Dst, 180, (src));
-#line 1705 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 196, (src));
+#line 1775 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (src == IR_REG_STACK_POINTER) {
 			//|	or Rr(dst), r3, r0
-			dasm_put(Dst, 183, (dst));
-#line 1707 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 199, (dst));
+#line 1777 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	or Rr(dst), Rr(src), r0
-			dasm_put(Dst, 186, (dst), (src));
-#line 1709 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 202, (dst), (src));
+#line 1779 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		//|	or Rr(dst), Rr(src), r0
-		dasm_put(Dst, 190, (dst), (src));
-#line 1712 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 206, (dst), (src));
+#line 1782 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5177,12 +5161,12 @@ static void ir_emit_mov_ext(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
 
 	if (ir_type_size[type] == 8) {
 		//|	or Rr(dst), Rr(src), r0
-		dasm_put(Dst, 194, (dst), (src));
-#line 1722 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 210, (dst), (src));
+#line 1792 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	or Rr(dst), Rr(src), r0
-		dasm_put(Dst, 198, (dst), (src));
-#line 1724 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 214, (dst), (src));
+#line 1794 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 static void ir_emit_fp_mov(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
@@ -5192,12 +5176,12 @@ static void ir_emit_fp_mov(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
 
 	if (ir_type_size[type] == 8) {
 		//|	fmov.d Rf(dst-IR_REG_FP_FIRST), Rf(src-IR_REG_FP_FIRST)
-		dasm_put(Dst, 202, (dst-IR_REG_FP_FIRST), (src-IR_REG_FP_FIRST));
-#line 1733 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 218, (dst-IR_REG_FP_FIRST), (src-IR_REG_FP_FIRST));
+#line 1803 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	fmov.d Rf(dst-IR_REG_FP_FIRST), Rf(src-IR_REG_FP_FIRST)
-		dasm_put(Dst, 206, (dst-IR_REG_FP_FIRST), (src-IR_REG_FP_FIRST));
-#line 1735 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 222, (dst-IR_REG_FP_FIRST), (src-IR_REG_FP_FIRST));
+#line 1805 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5213,35 +5197,35 @@ static void ir_emit_prologue(ir_ctx *ctx)
 			//|	addi.d r3, r3, #offset
 			//|	st.d Rr(IR_REG_FP), 0(r3)
 			//|	st.d Rr(IR_REG_LR), 8(r3)
-			dasm_put(Dst, 210, #offset, (IR_REG_FP), (IR_REG_LR));
-#line 1750 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 226, offset, (IR_REG_FP), (IR_REG_LR));
+#line 1820 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (aarch64_may_encode_imm12(ctx->stack_frame_size+16)) {
 			//|	addi.d sp, sp, -(ctx->stack_frame_size+16)
 			//|	st.d Rr(IR_REG_FP), 0(r3)
 			//|	st.d Rr(IR_REG_LR), 8(r3)
-			dasm_put(Dst, 217, -(ctx->stack_frame_size+16), (IR_REG_FP), (IR_REG_LR));
-#line 1754 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 233, -(ctx->stack_frame_size+16), (IR_REG_FP), (IR_REG_LR));
+#line 1824 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size+16);
 			//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
 			//|	st.d Rr(IR_REG_FP), 0(r3)
 			//|	st.d Rr(IR_REG_LR), 8(r3)
-			dasm_put(Dst, 224, (IR_REG_INT_TMP), (IR_REG_FP), (IR_REG_LR));
-#line 1759 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 240, (IR_REG_INT_TMP), (IR_REG_FP), (IR_REG_LR));
+#line 1829 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		//|	or Rr(IR_REG_FP), r3, r0
-		dasm_put(Dst, 231, (IR_REG_FP));
-#line 1761 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 247, (IR_REG_FP));
+#line 1831 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (ctx->call_stack_size) {
 			if (aarch64_may_encode_imm12(ctx->call_stack_size)) {
 				//|	addi.d sp, sp, -(ctx->call_stack_size)
-				dasm_put(Dst, 234, -(ctx->call_stack_size));
-#line 1764 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 250, -(ctx->call_stack_size));
+#line 1834 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->call_stack_size);
 				//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 237, (IR_REG_INT_TMP));
-#line 1767 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 253, (IR_REG_INT_TMP));
+#line 1837 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else if (ctx->stack_frame_size + ctx->call_stack_size) {
@@ -5249,13 +5233,13 @@ static void ir_emit_prologue(ir_ctx *ctx)
 			IR_ASSERT(ctx->stack_frame_size + ctx->call_stack_size <= ctx->fixed_stack_red_zone);
 		} else if (aarch64_may_encode_imm12(ctx->stack_frame_size + ctx->call_stack_size)) {
 			//|	addi.d sp, sp, -(ctx->stack_frame_size + ctx->call_stack_size)
-			dasm_put(Dst, 240, -(ctx->stack_frame_size + ctx->call_stack_size));
-#line 1774 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 256, -(ctx->stack_frame_size + ctx->call_stack_size));
+#line 1844 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size + ctx->call_stack_size);
 			//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 243, (IR_REG_INT_TMP));
-#line 1777 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 259, (IR_REG_INT_TMP));
+#line 1847 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 	if (ctx->used_preserved_regs) {
@@ -5279,21 +5263,21 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					offset -= sizeof(void*) * 2;
 					if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 						//|	st.d Rr(prev), offset(Rr(fp))
-			//|	st.d Rr(i), offset(Rr(fp))
-			dasm_put(Dst, 246, (prev), (fp), offset, (i), (fp), offset);
-#line 1801 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						//|	st.d Rr(i), (offset+8)(Rr(fp))
+						dasm_put(Dst, 262, (prev), (fp), offset, (i), (fp), (offset+8));
+#line 1871 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						//|	st.d Rr(prev), offset(Rr(fp))
 						//|	st.d Rr(i), (offset+8)(Rr(fp))
-						dasm_put(Dst, 255, (prev), (fp), offset, (i), (fp), (offset+8));
-#line 1804 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 271, (prev), (fp), offset, (i), (fp), (offset+8));
+#line 1874 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 						//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 						//|	stx.d Rr(i), Rr(fp), Rr(IR_REG_INT_TMP)
-						dasm_put(Dst, 264, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #8, (i), (fp), (IR_REG_INT_TMP));
-#line 1809 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 280, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i), (fp), (IR_REG_INT_TMP));
+#line 1879 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					prev = IR_REG_NONE;
 				} else {
@@ -5301,40 +5285,40 @@ static void ir_emit_prologue(ir_ctx *ctx)
 						offset -= sizeof(void*);
 						if (aarch64_may_encode_addr_offset(offset, 8)) {
 							//|	st.d Rr(prev), offset(Rr(fp))
-							dasm_put(Dst, 277, (prev), (fp), offset);
-#line 1816 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 292, (prev), (fp), offset);
+#line 1886 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 							offset -= sizeof(void*);
 							//|	fst.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
-							dasm_put(Dst, 282, (i-IR_REG_FP_FIRST), (fp), offset);
-#line 1818 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 297, (i-IR_REG_FP_FIRST), (fp), offset);
+#line 1888 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							offset -= sizeof(void*);
 							//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), -8
 							//|	fstx.d Rf(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-							dasm_put(Dst, 287, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 1824 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 302, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 1894 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					} else {
 						offset -= sizeof(void*) * 2;
 						if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 							//|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
-			//|	fst.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
-			dasm_put(Dst, 299, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), offset);
-#line 1830 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							//|	fst.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
+							dasm_put(Dst, 314, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
+#line 1900 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							//|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							//|	fst.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
-							dasm_put(Dst, 308, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
-#line 1833 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 323, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
+#line 1903 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	fstx.d Rf(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 							//|	fstx.d Rf(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-							dasm_put(Dst, 317, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #8, (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 1838 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 332, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 1908 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					}
 					prev = IR_REG_NONE;
@@ -5346,25 +5330,25 @@ static void ir_emit_prologue(ir_ctx *ctx)
 				offset -= sizeof(void*);
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	st.d Rr(prev), offset(Rr(fp))
-					dasm_put(Dst, 330, (prev), (fp), offset);
-#line 1849 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 344, (prev), (fp), offset);
+#line 1919 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 335, (prev), (fp), (IR_REG_INT_TMP));
-#line 1852 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 349, (prev), (fp), (IR_REG_INT_TMP));
+#line 1922 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				offset -= sizeof(void*);
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
-					dasm_put(Dst, 340, (prev-IR_REG_FP_FIRST), (fp), offset);
-#line 1857 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 354, (prev-IR_REG_FP_FIRST), (fp), offset);
+#line 1927 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	fstx.d Rf(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 345, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 1860 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 359, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 1930 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -5396,21 +5380,21 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					if (prev != IR_REG_NONE) {
 						if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 							//|	st.d Rr(prev), offset(Rr(fp))
-			//|	st.d Rr(cc->int_param_regs[i]), offset(Rr(fp))
-			dasm_put(Dst, 350, (prev), (fp), offset, (cc->int_param_regs[i]), (fp), offset);
-#line 1892 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							//|	st.d Rr(cc->int_param_regs[i]), (offset+8)(Rr(fp))
+							dasm_put(Dst, 364, (prev), (fp), offset, (cc->int_param_regs[i]), (fp), (offset+8));
+#line 1962 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							//|	st.d Rr(prev), offset(Rr(fp))
 							//|	st.d Rr(cc->int_param_regs[i]), (offset+8)(Rr(fp))
-							dasm_put(Dst, 359, (prev), (fp), offset, (cc->int_param_regs[i]), (fp), (offset+8));
-#line 1895 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 373, (prev), (fp), offset, (cc->int_param_regs[i]), (fp), (offset+8));
+#line 1965 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 							//|	stx.d Rr(cc->int_param_regs[i]), Rr(fp), Rr(IR_REG_INT_TMP)
-							dasm_put(Dst, 368, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #8, (cc->int_param_regs[i]), (fp), (IR_REG_INT_TMP));
-#line 1900 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 382, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (cc->int_param_regs[i]), (fp), (IR_REG_INT_TMP));
+#line 1970 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 						prev = IR_REG_NONE;
 						offset += sizeof(void*) * 2;
@@ -5421,13 +5405,13 @@ static void ir_emit_prologue(ir_ctx *ctx)
 				if (prev != IR_REG_NONE) {
 					if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						//|	st.d Rr(prev), offset(Rr(fp))
-						dasm_put(Dst, 381, (prev), (fp), offset);
-#line 1910 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 394, (prev), (fp), offset);
+#line 1980 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
-						dasm_put(Dst, 386, (prev), (fp), (IR_REG_INT_TMP));
-#line 1913 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 399, (prev), (fp), (IR_REG_INT_TMP));
+#line 1983 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					offset += sizeof(void*);
 				}
@@ -5439,13 +5423,13 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					// TODO: Rd->Rq stur->str ???
 					if (aarch64_may_encode_addr_offset(offset, 8)) {
 						//|	fst.d Rf(cc->fp_param_regs[i]-IR_REG_FP_FIRST), offset(Rr(fp))
-						dasm_put(Dst, 391, (cc->fp_param_regs[i]-IR_REG_FP_FIRST), (fp), offset);
-#line 1924 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 404, (cc->fp_param_regs[i]-IR_REG_FP_FIRST), (fp), offset);
+#line 1994 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	fstx.d Rf(cc->fp_param_regs[i]-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-						dasm_put(Dst, 396, (cc->fp_param_regs[i]-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 1927 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 409, (cc->fp_param_regs[i]-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 1997 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					offset += 16;
 				}
@@ -5479,21 +5463,21 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 					offset -= sizeof(void*) * 2;
 					if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 						//|	ld.d Rr(prev), offset(Rr(fp))
-						//|	ld.d Rr(i), offset(Rr(fp))
-						dasm_put(Dst, 401, (prev), (fp), offset, (i), (fp), offset);
-#line 1961 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						//|	ld.d Rr(i), (offset+8)(Rr(fp))
+						dasm_put(Dst, 414, (prev), (fp), offset, (i), (fp), (offset+8));
+#line 2031 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						//|	ld.d Rr(prev), offset(Rr(fp))
 						//|	ld.d Rr(i), (offset+8)(Rr(fp))
-						dasm_put(Dst, 410, (prev), (fp), offset, (i), (fp), (offset+8));
-#line 1964 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 423, (prev), (fp), offset, (i), (fp), (offset+8));
+#line 2034 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	ldx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 						//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 						//|	ldx.d Rr(i), Rr(fp), Rr(IR_REG_INT_TMP)
-						dasm_put(Dst, 419, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #8, (i), (fp), (IR_REG_INT_TMP));
-#line 1969 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 432, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i), (fp), (IR_REG_INT_TMP));
+#line 2039 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					prev = IR_REG_NONE;
 				} else {
@@ -5501,44 +5485,44 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 						offset -= sizeof(void*);
 						if (aarch64_may_encode_addr_offset(offset, 8)) {
 							//|	ld.d Rr(prev), offset(Rr(fp))
-							dasm_put(Dst, 432, (prev), (fp), offset);
-#line 1976 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 444, (prev), (fp), offset);
+#line 2046 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	ldx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
-							dasm_put(Dst, 437, (prev), (fp), (IR_REG_INT_TMP));
-#line 1979 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 449, (prev), (fp), (IR_REG_INT_TMP));
+#line 2049 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 						offset -= sizeof(void*);
 						if (aarch64_may_encode_addr_offset(offset, 8)) {
 							//|	fld.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
-							dasm_put(Dst, 442, (i-IR_REG_FP_FIRST), (fp), offset);
-#line 1983 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 454, (i-IR_REG_FP_FIRST), (fp), offset);
+#line 2053 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	fldx.d Rf(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-							dasm_put(Dst, 447, (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 1986 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 459, (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 2056 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					} else {
 						offset -= sizeof(void*) * 2;
 						if (aarch64_may_encode_imm7_addr_offset(offset, 8)) {
 							//|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
-							//|	fld.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
-							dasm_put(Dst, 452, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), offset);
-#line 1992 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							//|	fld.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
+							dasm_put(Dst, 464, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
+#line 2062 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							//|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							//|	fld.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
-							dasm_put(Dst, 461, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
-#line 1995 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 473, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
+#line 2065 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	ldx.d Rr(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 							//|	ldx.d Rr(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-							dasm_put(Dst, 470, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #8, (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2000 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 482, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 2070 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					}
 					prev = IR_REG_NONE;
@@ -5550,25 +5534,25 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 				offset -= sizeof(void*);
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	ld.d Rr(prev), offset(Rr(fp))
-					dasm_put(Dst, 483, (prev), (fp), offset);
-#line 2011 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 494, (prev), (fp), offset);
+#line 2081 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	ldx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 488, (prev), (fp), (IR_REG_INT_TMP));
-#line 2014 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 499, (prev), (fp), (IR_REG_INT_TMP));
+#line 2084 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				offset -= sizeof(void*);
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
-					dasm_put(Dst, 493, (prev-IR_REG_FP_FIRST), (fp), offset);
-#line 2019 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 504, (prev-IR_REG_FP_FIRST), (fp), offset);
+#line 2089 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	fldx.d Rf(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 498, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2022 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 509, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
+#line 2092 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -5577,36 +5561,36 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 	if (ctx->flags & IR_USE_FRAME_POINTER) {
 		if (ctx->call_stack_size || (ctx->flags2 & IR_HAS_ALLOCA)) {
 			//|	or r3, Rr(IR_REG_FP), r0
-			dasm_put(Dst, 503, (IR_REG_FP));
-#line 2030 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 514, (IR_REG_FP));
+#line 2100 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		/* Restore FP/LR from stack, then restore SP. */
 		//|	ld.d Rr(IR_REG_FP), 0(r3)
 		//|	ld.d Rr(IR_REG_LR), 8(r3)
-		dasm_put(Dst, 506, (IR_REG_FP), (IR_REG_LR));
-#line 2034 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 517, (IR_REG_FP), (IR_REG_LR));
+#line 2104 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (aarch64_may_encode_imm12(ctx->stack_frame_size+16)) {
 			//|	addi.d r3, r3, #(ctx->stack_frame_size+16)
-			dasm_put(Dst, 511, #(ctx->stack_frame_size+16));
-#line 2036 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 522, (ctx->stack_frame_size+16));
+#line 2106 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size+16);
 			//|	add.d r3, r3, Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 514, (IR_REG_INT_TMP));
-#line 2039 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 525, (IR_REG_INT_TMP));
+#line 2109 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (ctx->stack_frame_size + ctx->call_stack_size) {
 		if (ctx->fixed_stack_red_zone) {
 			IR_ASSERT(ctx->stack_frame_size + ctx->call_stack_size <= ctx->fixed_stack_red_zone);
 		} else if (aarch64_may_encode_imm12(ctx->stack_frame_size + ctx->call_stack_size)) {
 			//|	addi.d r3, r3, #(ctx->stack_frame_size + ctx->call_stack_size)
-			dasm_put(Dst, 517, #(ctx->stack_frame_size + ctx->call_stack_size));
-#line 2045 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 528, (ctx->stack_frame_size + ctx->call_stack_size));
+#line 2115 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size + ctx->call_stack_size);
 			//|	add.d r3, r3, Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 520, (IR_REG_INT_TMP));
-#line 2048 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 531, (IR_REG_INT_TMP));
+#line 2118 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -5645,61 +5629,61 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			case IR_ADD:
 				//|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 523, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 534, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 528, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 539, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2085 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2155 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ADD_OV:
 				//|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 533, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 544, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 538, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 549, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2088 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2158 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				/* overflow = ((op1 ^ res) & (op2 ^ res)) < 0 */
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				//|	xor Rr(IR_REG_OV_FLAG), Rr(op2_reg), Rr(def_reg)
 				//|	and Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), Rr(IR_REG_OV_FLAG)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), r0
-				dasm_put(Dst, 543, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (op2_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG));
-#line 2093 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 554, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (op2_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG));
+#line 2163 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
 				//|	ASM_REG_REG_REG_OP sub.d, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 559, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 570, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 564, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 575, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2096 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2166 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB_OV:
 				//|	ASM_REG_REG_REG_OP sub.d, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 569, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 580, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 574, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 585, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2099 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2169 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				/* overflow = ((op1 ^ op2) & (op1 ^ res)) < 0 */
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(op2_reg)
 				//|	xor Rr(IR_REG_OV_FLAG), Rr(op1_reg), Rr(def_reg)
 				//|	and Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), Rr(IR_REG_OV_FLAG)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), r0
-				dasm_put(Dst, 579, (IR_REG_INT_TMP), (op1_reg), (op2_reg), (IR_REG_OV_FLAG), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG));
-#line 2104 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 590, (IR_REG_INT_TMP), (op1_reg), (op2_reg), (IR_REG_OV_FLAG), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG));
+#line 2174 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_MUL:
 				//|	ASM_REG_REG_REG_OP mul.d, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 595, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 606, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 600, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 611, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2107 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2177 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_MUL_OV:
 				if (ir_type_size[type] == 8) {
@@ -5711,8 +5695,8 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						//|	srai.d Rr(tmp_reg), Rr(def_reg), 63
 						//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 						//|	addi.d Rr(IR_REG_OV_FLAG), Rr(tmp_reg), 0
-						dasm_put(Dst, 605, (tmp_reg), (op1_reg), (op2_reg), (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg), (IR_REG_OV_FLAG), (tmp_reg));
-#line 2118 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 616, (tmp_reg), (op1_reg), (op2_reg), (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg), (IR_REG_OV_FLAG), (tmp_reg));
+#line 2188 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						tmp_reg = ctx->regs[def][3];
 						IR_ASSERT(tmp_reg != IR_REG_NONE);
@@ -5720,8 +5704,8 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						//|	mul.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 						//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 						//|	addi.d Rr(IR_REG_OV_FLAG), Rr(tmp_reg), 0
-						dasm_put(Dst, 623, (tmp_reg), (op1_reg), (op2_reg), (def_reg), (op1_reg), (op2_reg), (tmp_reg), (tmp_reg), (IR_REG_OV_FLAG), (tmp_reg));
-#line 2125 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 634, (tmp_reg), (op1_reg), (op2_reg), (def_reg), (op1_reg), (op2_reg), (tmp_reg), (tmp_reg), (IR_REG_OV_FLAG), (tmp_reg));
+#line 2195 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 				} else {
 					if (IR_IS_TYPE_SIGNED(type)) {
@@ -5731,14 +5715,14 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						//|	srai.d Rr(tmp_reg), Rr(def_reg), 32
 						//|	srai.d Rr(tmp_reg), Rr(def_reg), 31
 						//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
-						dasm_put(Dst, 638, (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg));
-#line 2134 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 649, (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg));
+#line 2204 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	mulw.d.wu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 						//|	srl.d Rr(tmp_reg), Rr(def_reg), r0
 					//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
-					dasm_put(Dst, 652, (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg));
-#line 2138 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 663, (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg));
+#line 2208 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 				}
 				break;
@@ -5746,23 +5730,23 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				if (IR_IS_TYPE_SIGNED(type)) {
 						if (ir_type_size[type] == 8) {
 //|		div.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 663, (def_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 674, (def_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2146 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2216 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.w Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 668, (def_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 679, (def_reg), (op1_reg), (op2_reg));
 	}
-#line 2148 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2218 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 						if (ir_type_size[type] == 8) {
 //|		div.du Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 673, (def_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 684, (def_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2152 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2222 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.wu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 678, (def_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 689, (def_reg), (op1_reg), (op2_reg));
 	}
-#line 2154 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2224 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_MOD:
@@ -5771,57 +5755,57 @@ dasm_put(Dst, 678, (def_reg), (op1_reg), (op2_reg));
 				if (IR_IS_TYPE_SIGNED(type)) {
 						if (ir_type_size[type] == 8) {
 //|		div.d Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 683, (tmp_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 694, (tmp_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2163 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2233 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.w Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 688, (tmp_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 699, (tmp_reg), (op1_reg), (op2_reg));
 	}
-#line 2165 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2235 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					//|	ASM_REG_REG_REG_REG_OP msub, type, def_reg, tmp_reg, op2_reg, op1_reg
 						IR_ASSERT(0 && "4-operand msub not supported on LoongArch");
-#line 2166 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2236 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 						if (ir_type_size[type] == 8) {
 //|		div.du Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 693, (tmp_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 704, (tmp_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2170 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2240 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.wu Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
-dasm_put(Dst, 698, (tmp_reg), (op1_reg), (op2_reg));
+dasm_put(Dst, 709, (tmp_reg), (op1_reg), (op2_reg));
 	}
-#line 2172 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2242 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					//|	ASM_REG_REG_REG_REG_OP msub, type, def_reg, tmp_reg, op2_reg, op1_reg
 						IR_ASSERT(0 && "4-operand msub not supported on LoongArch");
-#line 2173 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2243 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_OR:
 				//|	ASM_REG_REG_REG_OP or, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 703, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 714, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 708, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 719, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2177 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2247 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_AND:
 				//|	ASM_REG_REG_REG_OP and, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 713, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 724, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 718, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 729, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2180 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2250 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_XOR:
 				//|	ASM_REG_REG_REG_OP xor, type, def_reg, op1_reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 723, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 734, (def_reg), (op1_reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 728, (def_reg), (op1_reg), (op2_reg));
+				dasm_put(Dst, 739, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2183 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2253 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	} else {
@@ -5832,107 +5816,93 @@ dasm_put(Dst, 698, (tmp_reg), (op1_reg), (op2_reg));
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_ADD:
-				//|	ASM_REG_REG_IMM_OP add, type, def_reg, op1_reg, val
+				//|	ASM_ADD_IMM, type, def_reg, op1_reg, val
+					IR_ASSERT((int64_t)(val) >= -2048 && (int64_t)(val) <= 2047);
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 733, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 744, (def_reg), (op1_reg), (val));
 					} else {
-				dasm_put(Dst, 738, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 749, (def_reg), (op1_reg), (val));
 					}
-#line 2194 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2264 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ADD_OV:
-				//|	ASM_REG_REG_IMM_OP add, type, def_reg, op1_reg, val
+				//|	ASM_ADD_IMM, type, def_reg, op1_reg, val
+					IR_ASSERT((int64_t)(val) >= -2048 && (int64_t)(val) <= 2047);
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 743, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 754, (def_reg), (op1_reg), (val));
 					} else {
-				dasm_put(Dst, 748, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 759, (def_reg), (op1_reg), (val));
 					}
-#line 2197 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2267 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), r0
-				dasm_put(Dst, 753, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP));
-#line 2199 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 764, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP));
+#line 2269 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
-				//|	ASM_REG_REG_IMM_OP sub, type, def_reg, op1_reg, val
+				//|	ASM_SUB_IMM, type, def_reg, op1_reg, val
+					IR_ASSERT(-(int64_t)(val) >= -2048 && -(int64_t)(val) <= 2047);
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 761, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 772, (def_reg), (op1_reg), (-(int64_t)(val)));
 					} else {
-				dasm_put(Dst, 766, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 777, (def_reg), (op1_reg), (-(int64_t)(val)));
 					}
-#line 2202 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2272 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB_OV:
-				//|	ASM_REG_REG_IMM_OP sub, type, def_reg, op1_reg, val
+				//|	ASM_SUB_IMM, type, def_reg, op1_reg, val
+					IR_ASSERT(-(int64_t)(val) >= -2048 && -(int64_t)(val) <= 2047);
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 771, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 782, (def_reg), (op1_reg), (-(int64_t)(val)));
 					} else {
-				dasm_put(Dst, 776, (def_reg), (op1_reg), #(val));
+				dasm_put(Dst, 787, (def_reg), (op1_reg), (-(int64_t)(val)));
 					}
-#line 2205 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2275 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), r0
-				dasm_put(Dst, 781, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP));
-#line 2207 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 792, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP));
+#line 2277 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_OR:
 				if (ir_type_size[type] == 8) {
 					uint64_t val = ctx->ir_base[op2].val.u64;
-					//|	ASM_REG_REG_IMM_OP orr, type, def_reg, op1_reg, val
-						if (ir_type_size[type] == 8) {
-					dasm_put(Dst, 789, (def_reg), (op1_reg), #(val));
-						} else {
-					dasm_put(Dst, 794, (def_reg), (op1_reg), #(val));
-						}
-#line 2212 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	ASM_OR_IMM, type, def_reg, op1_reg, val
+						IR_ASSERT((uint64_t)(val) <= 0xfff);
+					dasm_put(Dst, 800, (def_reg), (op1_reg), (val));
+#line 2282 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
-					//|	ASM_REG_REG_IMM_OP orr, type, def_reg, op1_reg, val
-						if (ir_type_size[type] == 8) {
-					dasm_put(Dst, 799, (def_reg), (op1_reg), #(val));
-						} else {
-					dasm_put(Dst, 804, (def_reg), (op1_reg), #(val));
-						}
-#line 2214 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	ASM_OR_IMM, type, def_reg, op1_reg, val
+						IR_ASSERT((uint64_t)(val) <= 0xfff);
+					dasm_put(Dst, 805, (def_reg), (op1_reg), (val));
+#line 2284 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_AND:
 				if (ir_type_size[type] == 8) {
 					uint64_t val = ctx->ir_base[op2].val.u64;
-					//|	ASM_REG_REG_IMM_OP and, type, def_reg, op1_reg, val
-						if (ir_type_size[type] == 8) {
-					dasm_put(Dst, 809, (def_reg), (op1_reg), #(val));
-						} else {
-					dasm_put(Dst, 814, (def_reg), (op1_reg), #(val));
-						}
-#line 2220 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	ASM_AND_IMM, type, def_reg, op1_reg, val
+						IR_ASSERT((uint64_t)(val) <= 0xfff);
+					dasm_put(Dst, 810, (def_reg), (op1_reg), (val));
+#line 2290 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
-					//|	ASM_REG_REG_IMM_OP and, type, def_reg, op1_reg, val
-						if (ir_type_size[type] == 8) {
-					dasm_put(Dst, 819, (def_reg), (op1_reg), #(val));
-						} else {
-					dasm_put(Dst, 824, (def_reg), (op1_reg), #(val));
-						}
-#line 2222 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	ASM_AND_IMM, type, def_reg, op1_reg, val
+						IR_ASSERT((uint64_t)(val) <= 0xfff);
+					dasm_put(Dst, 815, (def_reg), (op1_reg), (val));
+#line 2292 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_XOR:
 				if (ir_type_size[type] == 8) {
 					uint64_t val = ctx->ir_base[op2].val.u64;
-					//|	ASM_REG_REG_IMM_OP eor, type, def_reg, op1_reg, val
-						if (ir_type_size[type] == 8) {
-					dasm_put(Dst, 829, (def_reg), (op1_reg), #(val));
-						} else {
-					dasm_put(Dst, 834, (def_reg), (op1_reg), #(val));
-						}
-#line 2228 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	ASM_XOR_IMM, type, def_reg, op1_reg, val
+						IR_ASSERT((uint64_t)(val) <= 0xfff);
+					dasm_put(Dst, 820, (def_reg), (op1_reg), (val));
+#line 2298 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
-					//|	ASM_REG_REG_IMM_OP eor, type, def_reg, op1_reg, val
-						if (ir_type_size[type] == 8) {
-					dasm_put(Dst, 839, (def_reg), (op1_reg), #(val));
-						} else {
-					dasm_put(Dst, 844, (def_reg), (op1_reg), #(val));
-						}
-#line 2230 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	ASM_XOR_IMM, type, def_reg, op1_reg, val
+						IR_ASSERT((uint64_t)(val) <= 0xfff);
+					dasm_put(Dst, 825, (def_reg), (op1_reg), (val));
+#line 2300 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 		}
@@ -5976,24 +5946,40 @@ static void ir_emit_min_max_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		ir_reg tmp = IR_REG_INT_TMP;
 		if (is_min) {
 			/* want op1 if op1<=op2 else op2: cond = (op2 < op1) */
-			if (is_signed) |	slt Rr(tmp), Rr(op2_reg), Rr(op1_reg)
-			else           |	sltu Rr(tmp), Rr(op2_reg), Rr(op1_reg)
+			if (is_signed) {
+			//|	slt Rr(tmp), Rr(op2_reg), Rr(op1_reg)
+			dasm_put(Dst, 830, (tmp), (op2_reg), (op1_reg));
+			}
+#line 2346 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			else {
+			//|	sltu Rr(tmp), Rr(op2_reg), Rr(op1_reg)
+			dasm_put(Dst, 835, (tmp), (op2_reg), (op1_reg));
+#line 2348 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			}
 		} else {
 			/* want op1 if op1>=op2 else op2: cond = (op1 < op2) */
-			if (is_signed) |	slt Rr(tmp), Rr(op1_reg), Rr(op2_reg)
-			else           |	sltu Rr(tmp), Rr(op1_reg), Rr(op2_reg)
+			if (is_signed) {
+			//|	slt Rr(tmp), Rr(op1_reg), Rr(op2_reg)
+			dasm_put(Dst, 840, (tmp), (op1_reg), (op2_reg));
+			}
+#line 2354 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			else {
+			//|	sltu Rr(tmp), Rr(op1_reg), Rr(op2_reg)
+			dasm_put(Dst, 845, (tmp), (op1_reg), (op2_reg));
+#line 2356 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			}
 		}
 		/* tmp = 0/1; negate to mask (0 or -1) */
 		//|	sub.d Rr(tmp), r0, Rr(tmp)
-		dasm_put(Dst, 849, (tmp), (tmp));
-#line 2282 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 850, (tmp), (tmp));
+#line 2360 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		/* def = (tmp & op1) | (~tmp & op2) */
 		//|	and Rr(def_reg), Rr(tmp), Rr(op1_reg)
 		//|	xor Rr(tmp), Rr(tmp), r0
 		//|	and Rr(tmp), Rr(tmp), Rr(op2_reg)
 		//|	or Rr(def_reg), Rr(def_reg), Rr(tmp)
-		dasm_put(Dst, 853, (def_reg), (tmp), (op1_reg), (tmp), (tmp), (tmp), (tmp), (op2_reg), (def_reg), (def_reg), (tmp));
-#line 2287 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 854, (def_reg), (tmp), (op1_reg), (tmp), (tmp), (tmp), (tmp), (op2_reg), (def_reg), (def_reg), (tmp));
+#line 2365 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -6003,13 +5989,14 @@ static void ir_emit_min_max_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 static void ir_emit_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 {
-	dasm_State **Dst = &ctx->data->dasm_state;
+	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	ir_reg def_reg = IR_REG_NUM(ctx->regs[def][0]);
 	IR_ASSERT(def_reg != IR_REG_NONE);
 	/* Overflow flag was computed into IR_REG_OV_FLAG by the preceding *_OV op. */
 	//|	addi.d Rr(def_reg), Rr(IR_REG_OV_FLAG), 0
-	dasm_put(Dst, 869, (def_reg), (IR_REG_OV_FLAG));
-#line 2301 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 870, (def_reg), (IR_REG_OV_FLAG));
+#line 2380 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, insn->type, def, def_reg);
 	}
@@ -6037,17 +6024,17 @@ static void ir_emit_overflow_and_branch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_
 	/* Overflow flag is in IR_REG_OV_FLAG (1 = overflow). Branch on it. */
 	if (reverse) {
 		//|	beq Rr(IR_REG_OV_FLAG), r0, =>true_block
-		dasm_put(Dst, 873, (IR_REG_OV_FLAG), true_block);
-#line 2328 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 874, (IR_REG_OV_FLAG), true_block);
+#line 2407 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	bne Rr(IR_REG_OV_FLAG), r0, =>true_block
-		dasm_put(Dst, 877, (IR_REG_OV_FLAG), true_block);
-#line 2330 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 878, (IR_REG_OV_FLAG), true_block);
+#line 2409 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (false_block) {
 		//|	b =>false_block
-		dasm_put(Dst, 881, false_block);
-#line 2333 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 882, false_block);
+#line 2412 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -6073,49 +6060,42 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_ADD:
-				//|	ASM_REG_REG_IMM_OP add, type, reg, reg, val->i32
+				//|	ASM_ADD_IMM, type, reg, reg, val->i32
+					IR_ASSERT((int64_t)(val->i32) >= -2048 && (int64_t)(val->i32) <= 2047);
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 884, (reg), (reg), #(val->i32));
+				dasm_put(Dst, 885, (reg), (reg), (val->i32));
 					} else {
-				dasm_put(Dst, 889, (reg), (reg), #(val->i32));
+				dasm_put(Dst, 890, (reg), (reg), (val->i32));
 					}
-#line 2359 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2438 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
-				//|	ASM_REG_REG_IMM_OP sub, type, reg, reg, val->i32
+				//|	ASM_SUB_IMM, type, reg, reg, val->i32
+					IR_ASSERT(-(int64_t)(val->i32) >= -2048 && -(int64_t)(val->i32) <= 2047);
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 894, (reg), (reg), #(val->i32));
+				dasm_put(Dst, 895, (reg), (reg), (-(int64_t)(val->i32)));
 					} else {
-				dasm_put(Dst, 899, (reg), (reg), #(val->i32));
+				dasm_put(Dst, 900, (reg), (reg), (-(int64_t)(val->i32)));
 					}
-#line 2362 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2441 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_OR:
-				//|	ASM_REG_REG_IMM_OP orr, type, reg, reg, val->i32
-					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 904, (reg), (reg), #(val->i32));
-					} else {
-				dasm_put(Dst, 909, (reg), (reg), #(val->i32));
-					}
-#line 2365 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				//|	ASM_OR_IMM, type, reg, reg, val->i32
+					IR_ASSERT((uint64_t)(val->i32) <= 0xfff);
+				dasm_put(Dst, 905, (reg), (reg), (val->i32));
+#line 2444 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_AND:
-				//|	ASM_REG_REG_IMM_OP and, type, reg, reg, val->i32
-					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 914, (reg), (reg), #(val->i32));
-					} else {
-				dasm_put(Dst, 919, (reg), (reg), #(val->i32));
-					}
-#line 2368 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				//|	ASM_AND_IMM, type, reg, reg, val->i32
+					IR_ASSERT((uint64_t)(val->i32) <= 0xfff);
+				dasm_put(Dst, 910, (reg), (reg), (val->i32));
+#line 2447 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_XOR:
-				//|	ASM_REG_REG_IMM_OP eor, type, reg, reg, val->i32
-					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 924, (reg), (reg), #(val->i32));
-					} else {
-				dasm_put(Dst, 929, (reg), (reg), #(val->i32));
-					}
-#line 2371 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				//|	ASM_XOR_IMM, type, reg, reg, val->i32
+					IR_ASSERT((uint64_t)(val->i32) <= 0xfff);
+				dasm_put(Dst, 915, (reg), (reg), (val->i32));
+#line 2450 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	} else {
@@ -6129,56 +6109,56 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			case IR_ADD:
 				//|	ASM_REG_REG_REG_OP add.d, type, reg, reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 934, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 920, (reg), (reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 939, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 925, (reg), (reg), (op2_reg));
 					}
-#line 2383 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2462 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
 				//|	ASM_REG_REG_REG_OP sub.d, type, reg, reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 944, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 930, (reg), (reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 949, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 935, (reg), (reg), (op2_reg));
 					}
-#line 2386 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2465 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_MUL:
 				//|	ASM_REG_REG_REG_OP mul.d, type, reg, reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 954, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 940, (reg), (reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 959, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 945, (reg), (reg), (op2_reg));
 					}
-#line 2389 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2468 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_OR:
 				//|	ASM_REG_REG_REG_OP or, type, reg, reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 964, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 950, (reg), (reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 969, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 955, (reg), (reg), (op2_reg));
 					}
-#line 2392 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2471 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_AND:
 				//|	ASM_REG_REG_REG_OP and, type, reg, reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 974, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 960, (reg), (reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 979, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 965, (reg), (reg), (op2_reg));
 					}
-#line 2395 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2474 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_XOR:
 				//|	ASM_REG_REG_REG_OP xor, type, reg, reg, op2_reg
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 984, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 970, (reg), (reg), (op2_reg));
 					} else {
-				dasm_put(Dst, 989, (reg), (reg), (op2_reg));
+				dasm_put(Dst, 975, (reg), (reg), (op2_reg));
 					}
-#line 2398 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2477 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	}
@@ -6206,39 +6186,40 @@ static void ir_emit_mul_div_mod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (shift == 1) {
 			//|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op1_reg
 				if (ir_type_size[type] == 8) {
-			dasm_put(Dst, 994, (def_reg), (op1_reg), (op1_reg));
+			dasm_put(Dst, 980, (def_reg), (op1_reg), (op1_reg));
 				} else {
-			dasm_put(Dst, 999, (def_reg), (op1_reg), (op1_reg));
+			dasm_put(Dst, 985, (def_reg), (op1_reg), (op1_reg));
 				}
-#line 2424 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2503 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
-			//|	ASM_REG_REG_IMM_OP lsl, type, def_reg, op1_reg, shift
+			//|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 				if (ir_type_size[type] == 8) {
-			dasm_put(Dst, 1004, (def_reg), (op1_reg), #(shift));
+					IR_ASSERT((uint64_t)(shift) <= 63);
+			dasm_put(Dst, 990, (def_reg), (op1_reg), (shift));
 				} else {
-			dasm_put(Dst, 1009, (def_reg), (op1_reg), #(shift));
+					IR_ASSERT((uint64_t)(shift) <= 31);
+			dasm_put(Dst, 995, (def_reg), (op1_reg), (shift));
 				}
-#line 2426 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2505 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (insn->op == IR_DIV) {
 		uint32_t shift = IR_LOG2(ctx->ir_base[insn->op2].val.u64);
-		//|	ASM_REG_REG_IMM_OP lsr, type, def_reg, op1_reg, shift
+		//|	ASM_SHR_IMM, type, def_reg, op1_reg, shift
 			if (ir_type_size[type] == 8) {
-		dasm_put(Dst, 1014, (def_reg), (op1_reg), #(shift));
+				IR_ASSERT((uint64_t)(shift) <= 63);
+		dasm_put(Dst, 1000, (def_reg), (op1_reg), (shift));
 			} else {
-		dasm_put(Dst, 1019, (def_reg), (op1_reg), #(shift));
+				IR_ASSERT((uint64_t)(shift) <= 31);
+		dasm_put(Dst, 1005, (def_reg), (op1_reg), (shift));
 			}
-#line 2430 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2509 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(insn->op == IR_MOD);
 		uint64_t mask = ctx->ir_base[insn->op2].val.u64 - 1;
-		//|	ASM_REG_REG_IMM_OP and, type, def_reg, op1_reg, mask
-			if (ir_type_size[type] == 8) {
-		dasm_put(Dst, 1024, (def_reg), (op1_reg), #(mask));
-			} else {
-		dasm_put(Dst, 1029, (def_reg), (op1_reg), #(mask));
-			}
-#line 2434 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	ASM_AND_IMM, type, def_reg, op1_reg, mask
+			IR_ASSERT((uint64_t)(mask) <= 0xfff);
+		dasm_put(Dst, 1010, (def_reg), (op1_reg), (mask));
+#line 2513 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6276,53 +6257,43 @@ static void ir_emit_sdiv_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		ir_reg sign = IR_REG_INT_TMP;
 		//|	srai.d Rr(sign), r0, 0
 		//|	add.d Rr(sign), r0, r0
-		dasm_put(Dst, 1034, (sign), (sign));
-#line 2471 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1015, (sign), (sign));
+#line 2550 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		/* sign = (op1 < 0) ? -1 : 0 ; use slt then negate */
 		//|	slt Rr(sign), Rr(op1_reg), r0
 		//|	sub.d Rr(sign), r0, Rr(sign)
-		dasm_put(Dst, 1039, (sign), (op1_reg), (sign), (sign));
-#line 2474 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1020, (sign), (op1_reg), (sign), (sign));
+#line 2553 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (op2_reg != IR_REG_NONE) {
 			//|	add.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-			dasm_put(Dst, 1046, (def_reg), (op1_reg), (op2_reg));
-#line 2476 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1027, (def_reg), (op1_reg), (op2_reg));
+#line 2555 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	addi.d Rr(def_reg), Rr(op1_reg), #offset
-			dasm_put(Dst, 1051, (def_reg), (op1_reg), #offset);
-#line 2478 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1032, (def_reg), (op1_reg), offset);
+#line 2557 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		/* if op1<0 (sign=-1) pick def, else pick op1: def = (sign&def)|(~sign&op1) */
 		//|	and Rr(IR_REG_INT_TMP), Rr(sign), Rr(def_reg)
 		//|	xor Rr(sign), Rr(sign), r0
 		//|	and Rr(sign), Rr(sign), Rr(op1_reg)
 		//|	or Rr(def_reg), Rr(IR_REG_INT_TMP), Rr(sign)
-		dasm_put(Dst, 1056, (IR_REG_INT_TMP), (sign), (def_reg), (sign), (sign), (sign), (sign), (op1_reg), (def_reg), (IR_REG_INT_TMP), (sign));
-#line 2484 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1037, (IR_REG_INT_TMP), (sign), (def_reg), (sign), (sign), (sign), (sign), (op1_reg), (def_reg), (IR_REG_INT_TMP), (sign));
+#line 2563 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
-	if (ir_type_size[type] == 8) {
+	if (ir_type_size[type] >= 4) {
 		//|	srai.d Rr(def_reg), Rr(def_reg), shift
-		dasm_put(Dst, 1072, (def_reg), (def_reg), shift);
-#line 2487 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1053, (def_reg), (def_reg), shift);
+#line 2566 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	} else if (ir_type_size[type] == 2) {
+		//|	bstrpick.d Rr(def_reg), Rr(def_reg), #(16+shift-1), #shift
+		dasm_put(Dst, 1058, (def_reg), (def_reg), (16+shift-1), shift);
+#line 2568 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
-		if (ir_type_size[type] == 4) {
-			//|	srai.d Rr(def_reg), Rr(def_reg), shift
-			dasm_put(Dst, 1077, (def_reg), (def_reg), shift);
-#line 2490 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		if (ir_type_size[type] == 4) {
-			//|	srai.d Rr(def_reg), Rr(def_reg), shift
-			dasm_put(Dst, 1082, (def_reg), (def_reg), shift);
-#line 2492 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		} else if (ir_type_size[type] == 2) {
-			//|	bstrpick.d Rr(def_reg), Rr(def_reg), #(16+shift-1), #shift
-			dasm_put(Dst, 1087, (def_reg), (def_reg), #(16+shift-1), #shift);
-#line 2494 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		} else {
-			IR_ASSERT(ir_type_size[type] == 1);
-			//|	bstrpick.d Rr(def_reg), Rr(def_reg), #(8+shift-1), #shift
-			dasm_put(Dst, 1093, (def_reg), (def_reg), #(8+shift-1), #shift);
-#line 2497 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		}
+		IR_ASSERT(ir_type_size[type] == 1);
+		//|	bstrpick.d Rr(def_reg), Rr(def_reg), #(8+shift-1), #shift
+		dasm_put(Dst, 1064, (def_reg), (def_reg), (8+shift-1), shift);
+#line 2571 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6358,24 +6329,32 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 	}
 
-//	|	ASM_REG_REG_IMM_OP asr, type, tmp_reg, def_reg, (ir_type_size[type]*8-1)
-//	|	ASM_REG_REG_IMM_OP lsr, type, tmp_reg, tmp_reg, (ir_type_size[type]*8-shift)
+//	|	ASM_SAR_IMM, type, tmp_reg, def_reg, (ir_type_size[type]*8-1)
+//	|	ASM_SHR_IMM, type, tmp_reg, tmp_reg, (ir_type_size[type]*8-shift)
 //	|	ASM_REG_REG_REG_OP add.d, type, def_reg, def_reg, tmp_reg
-//	|	ASM_REG_REG_IMM_OP and, type, def_reg, def_reg, mask
+//	|	ASM_AND_IMM, type, def_reg, def_reg, mask
 //	|	ASM_REG_REG_REG_OP sub.d, type, def_reg, def_reg, tmp_reg
 
 	//|	sub.d Rr(tmp_reg), r0, Rr(def_reg)
-	//|	andi Rr(def_reg), Rr(def_reg), #mask
-	//|	andi Rr(tmp_reg), Rr(tmp_reg), #mask
+	dasm_put(Dst, 1070, (tmp_reg), (def_reg));
+#line 2613 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	/* andi is zero-extended ui12; a power-of-two mask > 0xfff (e.g. 8191)
+	 * would be silently truncated. Load the full mask into a register. */
+	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (int64_t)mask);
+	//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
+	//|	and Rr(tmp_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 	//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
+	dasm_put(Dst, 1074, (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg));
+#line 2619 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	/* mask is no longer needed, IR_REG_INT_TMP is free for reuse here */
 	//|	sub.d Rr(IR_REG_INT_TMP), r0, Rr(def_reg)
 	//|	and Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 	//|	xor Rr(IR_REG_INT_TMP), Rr(tmp_reg), r0
 	//|	andi Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), 1
 	//|	and Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), Rr(def_reg)
 	//|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
-	dasm_put(Dst, 1099, (tmp_reg), (def_reg), (def_reg), (def_reg), #mask, (tmp_reg), (tmp_reg), #mask, (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP));
-#line 2549 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 1086, (IR_REG_INT_TMP), (def_reg), (def_reg), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP));
+#line 2626 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6408,51 +6387,53 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (ir_type_size[type] == 1) {
 				//|	andi Rr(def_reg), Rr(op1_reg), #0xff
 				//|	sll.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
-				dasm_put(Dst, 1135, (def_reg), (op1_reg), #0xff, (def_reg), (def_reg), (op2_reg));
-#line 2581 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1108, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
+#line 2658 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
-				//|	andi Rr(def_reg), Rr(op1_reg), #0xffff
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 				//|	sll.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
-				dasm_put(Dst, 1144, (def_reg), (op1_reg), #0xffff, (def_reg), (def_reg), (op2_reg));
-#line 2584 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1116, (def_reg), (op1_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (op2_reg));
+#line 2662 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sll.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				dasm_put(Dst, 1153, (def_reg), (op1_reg), (op2_reg));
-#line 2586 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1125, (def_reg), (op1_reg), (op2_reg));
+#line 2664 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SHR:
 			if (ir_type_size[type] == 1) {
 				//|	andi Rr(def_reg), Rr(op1_reg), #0xff
 				//|	srl.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
-				dasm_put(Dst, 1158, (def_reg), (op1_reg), #0xff, (def_reg), (def_reg), (op2_reg));
-#line 2592 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1130, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
+#line 2670 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
-				//|	andi Rr(def_reg), Rr(op1_reg), #0xffff
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 				//|	srl.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
-				dasm_put(Dst, 1167, (def_reg), (op1_reg), #0xffff, (def_reg), (def_reg), (op2_reg));
-#line 2595 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1138, (def_reg), (op1_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (op2_reg));
+#line 2674 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	srl.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				dasm_put(Dst, 1176, (def_reg), (op1_reg), (op2_reg));
-#line 2597 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1147, (def_reg), (op1_reg), (op2_reg));
+#line 2676 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SAR:
 			if (ir_type_size[type] == 1) {
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
 				//|	sra.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
-				dasm_put(Dst, 1181, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
-#line 2603 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1152, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
+#line 2682 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	ext.w.h Rr(def_reg), Rr(op1_reg)
 				//|	sra.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
-				dasm_put(Dst, 1189, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
-#line 2606 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1160, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
+#line 2685 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sra.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				dasm_put(Dst, 1197, (def_reg), (op1_reg), (op2_reg));
-#line 2608 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1168, (def_reg), (op1_reg), (op2_reg));
+#line 2687 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROL:
@@ -6467,27 +6448,31 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(def_reg), Rr(tmp_reg)
 				//|	andi Rr(def_reg), Rr(def_reg), #0xff
-				dasm_put(Dst, 1202, (def_reg), (op1_reg), #0xff, (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (op2_reg), (def_reg), (def_reg), (tmp_reg), (def_reg), (def_reg), #0xff);
-#line 2622 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1173, (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (op2_reg), (def_reg), (def_reg), (tmp_reg), (def_reg), (def_reg));
+#line 2701 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
-				//|	andi Rr(def_reg), Rr(op1_reg), #0xffff
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 				//|	slli.d Rr(IR_REG_INT_TMP), Rr(def_reg), 16
 				//|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(def_reg), Rr(tmp_reg)
-				//|	andi Rr(def_reg), Rr(def_reg), #0xffff
-				dasm_put(Dst, 1232, (def_reg), (op1_reg), #0xffff, (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (op2_reg), (def_reg), (def_reg), (tmp_reg), (def_reg), (def_reg), #0xffff);
-#line 2629 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1201, (def_reg), (op1_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (op2_reg), (def_reg), (def_reg), (tmp_reg));
+#line 2708 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
+		dasm_put(Dst, 1220, (def_reg), (def_reg), (IR_REG_OV_FLAG));
+#line 2710 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 8) {
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(op1_reg), Rr(tmp_reg)
-				dasm_put(Dst, 1255, (tmp_reg), (op2_reg), (def_reg), (op1_reg), (tmp_reg));
-#line 2632 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1225, (tmp_reg), (op2_reg), (def_reg), (op1_reg), (tmp_reg));
+#line 2713 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(op1_reg), Rr(tmp_reg)
-				dasm_put(Dst, 1263, (tmp_reg), (op2_reg), (def_reg), (op1_reg), (tmp_reg));
-#line 2635 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1233, (tmp_reg), (op2_reg), (def_reg), (op1_reg), (tmp_reg));
+#line 2716 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROR:
@@ -6501,22 +6486,26 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	or Rr(tmp_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				//|	rotr.d Rr(def_reg), Rr(tmp_reg), Rr(op2_reg)
 				//|	andi Rr(def_reg), Rr(def_reg), #0xff
-				dasm_put(Dst, 1271, (tmp_reg), (op1_reg), #0xff, (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (op2_reg), (def_reg), (def_reg), #0xff);
-#line 2648 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1241, (tmp_reg), (op1_reg), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (op2_reg), (def_reg), (def_reg));
+#line 2729 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				tmp_reg = ctx->regs[def][3];
 				IR_ASSERT(tmp_reg != IR_REG_NONE);
-				//|	andi Rr(tmp_reg), Rr(op1_reg), #0xffff
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(tmp_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 				//|	slli.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 16
 				//|	or Rr(tmp_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				//|	rotr.d Rr(def_reg), Rr(tmp_reg), Rr(op2_reg)
-				//|	andi Rr(def_reg), Rr(def_reg), #0xffff
-				dasm_put(Dst, 1298, (tmp_reg), (op1_reg), #0xffff, (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (op2_reg), (def_reg), (def_reg), #0xffff);
-#line 2656 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1266, (tmp_reg), (op1_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (op2_reg));
+#line 2737 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
+		dasm_put(Dst, 1282, (def_reg), (def_reg), (IR_REG_OV_FLAG));
+#line 2739 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	rotr.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				dasm_put(Dst, 1318, (def_reg), (op1_reg), (op2_reg));
-#line 2658 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1287, (def_reg), (op1_reg), (op2_reg));
+#line 2741 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 	}
@@ -6550,85 +6539,91 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		case IR_SHL:
 			if (ir_type_size[type] == 1) {
 				//|	bstrins.d Rr(def_reg), Rr(op1_reg), #((8-shift)+shift-1), #shift
-				dasm_put(Dst, 1323, (def_reg), (op1_reg), #((8-shift)+shift-1), #shift);
-#line 2691 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1292, (def_reg), (op1_reg), ((8-shift)+shift-1), shift);
+#line 2774 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	bstrins.d Rr(def_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
-				dasm_put(Dst, 1329, (def_reg), (op1_reg), #((16-shift)+shift-1), #shift);
-#line 2693 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1298, (def_reg), (op1_reg), ((16-shift)+shift-1), shift);
+#line 2776 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
-				//|	ASM_REG_REG_IMM_OP lsl, type, def_reg, op1_reg, shift
+				//|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 1335, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 63);
+				dasm_put(Dst, 1304, (def_reg), (op1_reg), (shift));
 					} else {
-				dasm_put(Dst, 1340, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 31);
+				dasm_put(Dst, 1309, (def_reg), (op1_reg), (shift));
 					}
-#line 2695 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2778 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SHR:
 			if (ir_type_size[type] == 1) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #((8-shift)+shift-1), #shift
-				dasm_put(Dst, 1345, (def_reg), (op1_reg), #((8-shift)+shift-1), #shift);
-#line 2700 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1314, (def_reg), (op1_reg), ((8-shift)+shift-1), shift);
+#line 2783 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
-				dasm_put(Dst, 1351, (def_reg), (op1_reg), #((16-shift)+shift-1), #shift);
-#line 2702 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1320, (def_reg), (op1_reg), ((16-shift)+shift-1), shift);
+#line 2785 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
-				//|	ASM_REG_REG_IMM_OP lsr, type, def_reg, op1_reg, shift
+				//|	ASM_SHR_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 1357, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 63);
+				dasm_put(Dst, 1326, (def_reg), (op1_reg), (shift));
 					} else {
-				dasm_put(Dst, 1362, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 31);
+				dasm_put(Dst, 1331, (def_reg), (op1_reg), (shift));
 					}
-#line 2704 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2787 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SAR:
 			if (ir_type_size[type] == 1) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #(8-1), #shift
-				dasm_put(Dst, 1367, (def_reg), (op1_reg), #(8-1), #shift);
-#line 2709 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1336, (def_reg), (op1_reg), (8-1), shift);
+#line 2792 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #(16-1), #shift
-				dasm_put(Dst, 1373, (def_reg), (op1_reg), #(16-1), #shift);
-#line 2711 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1342, (def_reg), (op1_reg), (16-1), shift);
+#line 2794 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
-				//|	ASM_REG_REG_IMM_OP asr, type, def_reg, op1_reg, shift
+				//|	ASM_SAR_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 1379, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 63);
+				dasm_put(Dst, 1348, (def_reg), (op1_reg), (shift));
 					} else {
-				dasm_put(Dst, 1384, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 31);
+				dasm_put(Dst, 1353, (def_reg), (op1_reg), (shift));
 					}
-#line 2713 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2796 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROL:
 			if (ir_type_size[type] == 1) {
 				tmp_reg = ctx->regs[def][3];
 				//|	bstrpick.d Rr(tmp_reg), Rr(op1_reg), #(8-1), #(8-shift)
-				//|	sll.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(op2_reg)
+				//|	sll.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 1389, (tmp_reg), (op1_reg), #(8-1), #(8-shift), (IR_REG_INT_TMP), (op1_reg), (op2_reg), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2721 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1358, (tmp_reg), (op1_reg), (8-1), (8-shift), (IR_REG_INT_TMP), (op1_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
+#line 2804 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				tmp_reg = ctx->regs[def][3];
 				//|	bstrpick.d Rr(tmp_reg), Rr(op1_reg), #(16-1), #(8-shift)
-				//|	sll.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(op2_reg)
+				//|	sll.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 1403, (tmp_reg), (op1_reg), #(16-1), #(8-shift), (IR_REG_INT_TMP), (op1_reg), (op2_reg), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2726 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1372, (tmp_reg), (op1_reg), (16-1), (8-shift), (IR_REG_INT_TMP), (op1_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
+#line 2809 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 8) {
 				shift = (64 - shift) % 64;
 				//|	rotri.d Rr(def_reg), Rr(op1_reg), shift
-				dasm_put(Dst, 1417, (def_reg), (op1_reg), shift);
-#line 2729 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1386, (def_reg), (op1_reg), shift);
+#line 2812 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				shift = (32 - shift) % 32;
 				//|	rotri.d Rr(def_reg), Rr(op1_reg), shift
-				dasm_put(Dst, 1422, (def_reg), (op1_reg), shift);
-#line 2732 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1391, (def_reg), (op1_reg), shift);
+#line 2815 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROR:
@@ -6637,23 +6632,25 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	bstrpick.d Rr(tmp_reg), Rr(op1_reg), #((8-shift)+shift-1), #shift
 				//|	slli.d Rr(IR_REG_INT_TMP), Rr(op1_reg), (8-shift)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 1427, (tmp_reg), (op1_reg), #((8-shift)+shift-1), #shift, (IR_REG_INT_TMP), (op1_reg), (8-shift), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2740 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1396, (tmp_reg), (op1_reg), ((8-shift)+shift-1), shift, (IR_REG_INT_TMP), (op1_reg), (8-shift), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
+#line 2823 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				tmp_reg = ctx->regs[def][3];
 				//|	bstrpick.d Rr(tmp_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
 				//|	slli.d Rr(IR_REG_INT_TMP), Rr(op1_reg), (16-shift)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 1441, (tmp_reg), (op1_reg), #((16-shift)+shift-1), #shift, (IR_REG_INT_TMP), (op1_reg), (16-shift), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2745 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1410, (tmp_reg), (op1_reg), ((16-shift)+shift-1), shift, (IR_REG_INT_TMP), (op1_reg), (16-shift), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
+#line 2828 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
-				//|	ASM_REG_REG_IMM_OP ror, type, def_reg, op1_reg, shift
+				//|	ASM_ROR_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
-				dasm_put(Dst, 1455, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 63);
+				dasm_put(Dst, 1424, (def_reg), (op1_reg), (shift));
 					} else {
-				dasm_put(Dst, 1460, (def_reg), (op1_reg), #(shift));
+						IR_ASSERT((uint64_t)(shift) <= 31);
+				dasm_put(Dst, 1429, (def_reg), (op1_reg), (shift));
 					}
-#line 2747 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2830 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 	}
@@ -6682,60 +6679,60 @@ static void ir_emit_op_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	sltu Rr(def_reg), r0, Rr(op1_reg)
 			//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 			//|	addi.d Rr(def_reg), Rr(def_reg), 1
-			dasm_put(Dst, 1465, (def_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 2775 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1434, (def_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
+#line 2858 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			/* bitwise NOT: xor with -1 */
 			//|	addi.d Rr(IR_REG_INT_TMP), r0, -1
 			//|	xor Rr(def_reg), Rr(op1_reg), Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 1476, (IR_REG_INT_TMP), (def_reg), (op1_reg), (IR_REG_INT_TMP));
-#line 2779 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1445, (IR_REG_INT_TMP), (def_reg), (op1_reg), (IR_REG_INT_TMP));
+#line 2862 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (insn->op == IR_NEG) {
 		//|	sub.d Rr(def_reg), r0, Rr(op1_reg)
-		dasm_put(Dst, 1483, (def_reg), (op1_reg));
-#line 2782 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1452, (def_reg), (op1_reg));
+#line 2865 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (insn->op == IR_ABS) {
 		/* abs: (x < 0) ? -x : x, via mask */
 		//|	srai.d Rr(IR_REG_INT_TMP), Rr(op1_reg), 63
 		//|	xor Rr(def_reg), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 		//|	sub.d Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
-		dasm_put(Dst, 1487, (IR_REG_INT_TMP), (op1_reg), (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (IR_REG_INT_TMP));
-#line 2787 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1456, (IR_REG_INT_TMP), (op1_reg), (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (IR_REG_INT_TMP));
+#line 2870 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (insn->op == IR_CTLZ) {
 		if (ir_type_size[type] == 1) {
 			//|	andi Rr(def_reg), Rr(op1_reg), 0xff
 			//|	clz.d Rr(def_reg), Rr(def_reg)
 			//|	addi.d Rr(def_reg), Rr(def_reg), -24
-			dasm_put(Dst, 1499, (def_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 2792 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1468, (def_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg));
+#line 2875 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (ir_type_size[type] == 2) {
 			{
 			int64_t mask = 0xffff;
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, mask);
 			//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
-			dasm_put(Dst, 1509, (def_reg), (op1_reg), (IR_REG_OV_FLAG));
-#line 2797 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1478, (def_reg), (op1_reg), (IR_REG_OV_FLAG));
+#line 2880 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 			//|	clz.d Rr(def_reg), Rr(def_reg)
 			//|	addi.d Rr(def_reg), Rr(def_reg), -16
-			dasm_put(Dst, 1514, (def_reg), (def_reg), (def_reg), (def_reg));
-#line 2800 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1483, (def_reg), (def_reg), (def_reg), (def_reg));
+#line 2883 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	clz.d Rr(def_reg), Rr(op1_reg)
-			dasm_put(Dst, 1521, (def_reg), (op1_reg));
-#line 2802 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1490, (def_reg), (op1_reg));
+#line 2885 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (insn->op == IR_CTTZ) {
 		//|	bitrev.d Rr(def_reg), Rr(op1_reg)
 		//|	clz.d Rr(def_reg), Rr(def_reg)
-		dasm_put(Dst, 1525, (def_reg), (op1_reg), (def_reg), (def_reg));
-#line 2806 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1494, (def_reg), (op1_reg), (def_reg), (def_reg));
+#line 2889 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(insn->op == IR_BSWAP);
 		//|	revb.d Rr(def_reg), Rr(op1_reg)
-		dasm_put(Dst, 1532, (def_reg), (op1_reg));
-#line 2809 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1501, (def_reg), (op1_reg));
+#line 2892 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6744,7 +6741,8 @@ static void ir_emit_op_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 {
-	dasm_State **Dst = &ctx->data->dasm_state;
+	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	ir_type type = insn->type;
 	ir_ref op1 = insn->op1;
 	ir_reg def_reg = IR_REG_NUM(ctx->regs[def][0]);
@@ -6761,18 +6759,18 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	 * x = (x + (x >> 4)) & 0x0f0f...; result = (x * 0x0101...) >> 56. */
 	//|	addi.d Rr(def_reg), Rr(op1_reg), 0
 	//|	srli.d Rr(t), Rr(def_reg), 1
-	dasm_put(Dst, 1536, (def_reg), (op1_reg), (t), (def_reg));
-#line 2834 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 1505, (def_reg), (op1_reg), (t), (def_reg));
+#line 2918 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	{
 		int64_t c = 0x5555555555555555LL;
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, c);
 		//|	and Rr(t), Rr(t), Rr(IR_REG_OV_FLAG)
-		dasm_put(Dst, 1543, (t), (t), (IR_REG_OV_FLAG));
-#line 2838 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1512, (t), (t), (IR_REG_OV_FLAG));
+#line 2922 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	//|	sub.d Rr(def_reg), Rr(def_reg), Rr(t)
-	dasm_put(Dst, 1548, (def_reg), (def_reg), (t));
-#line 2840 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 1517, (def_reg), (def_reg), (t));
+#line 2924 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	/* remaining steps use constants loaded via ir_emit_load_imm_int */
 	{
 		int64_t c = 0x3333333333333333LL;
@@ -6781,8 +6779,8 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	and Rr(t), Rr(t), Rr(IR_REG_OV_FLAG)
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		//|	add.d Rr(def_reg), Rr(def_reg), Rr(t)
-		dasm_put(Dst, 1553, (t), (def_reg), (t), (t), (IR_REG_OV_FLAG), (def_reg), (def_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (t));
-#line 2848 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1522, (t), (def_reg), (t), (t), (IR_REG_OV_FLAG), (def_reg), (def_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (t));
+#line 2932 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	{
 		int64_t c = 0x0f0f0f0f0f0f0f0fLL;
@@ -6790,21 +6788,21 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	srli.d Rr(t), Rr(def_reg), 4
 		//|	add.d Rr(def_reg), Rr(def_reg), Rr(t)
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
-		dasm_put(Dst, 1569, (t), (def_reg), (def_reg), (def_reg), (t), (def_reg), (def_reg), (IR_REG_OV_FLAG));
-#line 2855 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1538, (t), (def_reg), (def_reg), (def_reg), (t), (def_reg), (def_reg), (IR_REG_OV_FLAG));
+#line 2939 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	{
 		int64_t c = 0x0101010101010101LL;
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, c);
 		//|	mul.d Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		//|	srli.d Rr(def_reg), Rr(def_reg), 56
-		dasm_put(Dst, 1581, (def_reg), (def_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg));
-#line 2861 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1550, (def_reg), (def_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg));
+#line 2945 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (ir_type_size[type] < 8) {
 		//|	andi Rr(def_reg), Rr(def_reg), 0x3f
-		dasm_put(Dst, 1589, (def_reg), (def_reg));
-#line 2864 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1558, (def_reg), (def_reg));
+#line 2948 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6829,25 +6827,25 @@ static void ir_emit_op_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (insn->op == IR_NEG) {
 		if (type == IR_DOUBLE) {
 			//|	fneg.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
-			dasm_put(Dst, 1593, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 2888 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1562, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
+#line 2972 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			IR_ASSERT(type == IR_FLOAT);
 			//|	fneg.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
-			dasm_put(Dst, 1597, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 2891 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1566, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
+#line 2975 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(insn->op == IR_ABS);
 		if (type == IR_DOUBLE) {
 			//|	fabs.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
-			dasm_put(Dst, 1601, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 2896 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1570, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
+#line 2980 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			IR_ASSERT(type == IR_FLOAT);
 			//|	fabs.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
-			dasm_put(Dst, 1605, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 2899 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1574, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
+#line 2983 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -6882,57 +6880,57 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			IR_ASSERT(0 && "NIY binary op");
 		case IR_ADD:
 			//|	ASM_FP_REG_REG_REG_OP fadd, type, def_reg, op1_reg, op2_reg
-			|	if (type == IR_DOUBLE) {
-			dasm_put(Dst, 1609, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+				if (type == IR_DOUBLE) {
+			dasm_put(Dst, 1578, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				} else {
-			dasm_put(Dst, 1614, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+			dasm_put(Dst, 1583, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 2933 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3017 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_SUB:
 			//|	ASM_FP_REG_REG_REG_OP fsub, type, def_reg, op1_reg, op2_reg
-			|	if (type == IR_DOUBLE) {
-			dasm_put(Dst, 1619, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+				if (type == IR_DOUBLE) {
+			dasm_put(Dst, 1588, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				} else {
-			dasm_put(Dst, 1624, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+			dasm_put(Dst, 1593, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 2936 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3020 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_MUL:
 			//|	ASM_FP_REG_REG_REG_OP fmul, type, def_reg, op1_reg, op2_reg
-			|	if (type == IR_DOUBLE) {
-			dasm_put(Dst, 1629, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+				if (type == IR_DOUBLE) {
+			dasm_put(Dst, 1598, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				} else {
-			dasm_put(Dst, 1634, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+			dasm_put(Dst, 1603, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 2939 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3023 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_DIV:
 			//|	ASM_FP_REG_REG_REG_OP fdiv, type, def_reg, op1_reg, op2_reg
-			|	if (type == IR_DOUBLE) {
-			dasm_put(Dst, 1639, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+				if (type == IR_DOUBLE) {
+			dasm_put(Dst, 1608, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				} else {
-			dasm_put(Dst, 1644, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+			dasm_put(Dst, 1613, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 2942 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3026 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_MIN:
 			//|	ASM_FP_REG_REG_REG_OP fmin, type, def_reg, op1_reg, op2_reg
-			|	if (type == IR_DOUBLE) {
-			dasm_put(Dst, 1649, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+				if (type == IR_DOUBLE) {
+			dasm_put(Dst, 1618, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				} else {
-			dasm_put(Dst, 1654, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+			dasm_put(Dst, 1623, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 2945 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3029 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_MAX:
 			//|	ASM_FP_REG_REG_REG_OP fmax, type, def_reg, op1_reg, op2_reg
-			|	if (type == IR_DOUBLE) {
-			dasm_put(Dst, 1659, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+				if (type == IR_DOUBLE) {
+			dasm_put(Dst, 1628, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				} else {
-			dasm_put(Dst, 1664, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+			dasm_put(Dst, 1633, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 2948 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3032 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -6949,29 +6947,30 @@ static void ir_emit_fix_type(ir_ctx *ctx, ir_type type, ir_reg op1_reg)
 	if (ir_type_size[type] == 2) {
 		if (IR_IS_TYPE_SIGNED(type)) {
 			//|	ext.w.h Rr(op1_reg), Rr(op1_reg)
-			dasm_put(Dst, 1669, (op1_reg), (op1_reg));
-#line 2964 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1638, (op1_reg), (op1_reg));
+#line 3048 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bstrpick.d Rr(op1_reg), Rr(op1_reg), 15, 0
-			dasm_put(Dst, 1673, (op1_reg), (op1_reg));
-#line 2966 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1642, (op1_reg), (op1_reg));
+#line 3050 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (ir_type_size[type] == 1) {
 		if (IR_IS_TYPE_SIGNED(type)) {
 			//|	ext.w.b Rr(op1_reg), Rr(op1_reg)
-			dasm_put(Dst, 1677, (op1_reg), (op1_reg));
-#line 2970 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1646, (op1_reg), (op1_reg));
+#line 3054 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bstrpick.d Rr(op1_reg), Rr(op1_reg), 7, 0
-			dasm_put(Dst, 1681, (op1_reg), (op1_reg));
-#line 2972 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1650, (op1_reg), (op1_reg));
+#line 3056 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
 
 static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir_ref op1, ir_reg op2_reg, ir_ref op2, ir_op op)
 {
-	dasm_State **Dst = &ctx->data->dasm_state;
+	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	ir_reg t = IR_REG_INT_TMP;
 	bool is_signed = IR_IS_TYPE_SIGNED(type);
 
@@ -6990,56 +6989,102 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 		}
 		if (b != IR_REG_NONE) {
 			if (cmpop == IR_EQ) {
-				if (is_signed) { |	slt Rr(t), Rr(a), Rr(b); |	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a); }
-				else { |	sltu Rr(t), Rr(a), Rr(b); |	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a); }
+				if (is_signed) {
+				//|	slt Rr(t), Rr(a), Rr(b)
+				//|	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
+				dasm_put(Dst, 1654, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
+#line 3085 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
+				else {
+				//|	sltu Rr(t), Rr(a), Rr(b)
+				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
+				dasm_put(Dst, 1663, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
+#line 3089 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 				//|	or Rr(IR_REG_CMP_FLAG), Rr(t), Rr(IR_REG_CMP_FLAG)
-				//|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-				//|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
-				dasm_put(Dst, 1685, (IR_REG_CMP_FLAG), (t), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3002 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+				dasm_put(Dst, 1672, (IR_REG_CMP_FLAG), (t), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
+#line 3092 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (cmpop == IR_NE) {
-				if (is_signed) { |	slt Rr(t), Rr(a), Rr(b); |	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a); }
-				else { |	sltu Rr(t), Rr(a), Rr(b); |	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a); }
+				if (is_signed) {
+				//|	slt Rr(t), Rr(a), Rr(b)
+				//|	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
+				dasm_put(Dst, 1680, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
+#line 3096 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
+				else {
+				//|	sltu Rr(t), Rr(a), Rr(b)
+				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
+				dasm_put(Dst, 1689, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
+#line 3100 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 				//|	or Rr(IR_REG_CMP_FLAG), Rr(t), Rr(IR_REG_CMP_FLAG)
-				dasm_put(Dst, 1697, (IR_REG_CMP_FLAG), (t), (IR_REG_CMP_FLAG));
-#line 3006 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1698, (IR_REG_CMP_FLAG), (t), (IR_REG_CMP_FLAG));
+#line 3102 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (cmpop == IR_LT) {
-				if (is_signed) |	slt Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
-				else           |	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
+				if (is_signed) {
+				//|	slt Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
+				dasm_put(Dst, 1703, (IR_REG_CMP_FLAG), (a), (b));
+				}
+#line 3106 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				else {
+				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
+				dasm_put(Dst, 1708, (IR_REG_CMP_FLAG), (a), (b));
+#line 3108 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 			} else if (cmpop == IR_LE) {
-				if (is_signed) |	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
-				else           |	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
-				//|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-				//|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
-				dasm_put(Dst, 1702, (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3014 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				if (is_signed) {
+				//|	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
+				dasm_put(Dst, 1713, (IR_REG_CMP_FLAG), (b), (a));
+				}
+#line 3113 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				else {
+				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
+				dasm_put(Dst, 1718, (IR_REG_CMP_FLAG), (b), (a));
+#line 3115 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
+				//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+				dasm_put(Dst, 1723, (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
+#line 3117 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else { /* ULT/UGE/ULE/UGT */
 				if (cmpop == IR_ULT || cmpop == IR_UGT) {
 					if (cmpop == IR_UGT) { a = op2_reg; b = op1_reg; }
 					//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
-					dasm_put(Dst, 1710, (IR_REG_CMP_FLAG), (a), (b));
-#line 3018 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 1727, (IR_REG_CMP_FLAG), (a), (b));
+#line 3121 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					if (cmpop == IR_UGE) { a = op2_reg; b = op1_reg; }
 					//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
-					//|	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG)
-					//|	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
-					dasm_put(Dst, 1715, (IR_REG_CMP_FLAG), (b), (a), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3023 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+					dasm_put(Dst, 1732, (IR_REG_CMP_FLAG), (b), (a), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
+#line 3125 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		} else {
 			/* op2 is constant */
 			int32_t val = ctx->ir_base[op2].val.i32;
 			if (val == 0) {
-				if (cmpop == IR_EQ) { |	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a); |	xor Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG); |	addi.d Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1; }
-				else if (cmpop == IR_NE) { |	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a); }
-				else { |	slt Rr(IR_REG_CMP_FLAG), Rr(a), r0; }
+				if (cmpop == IR_EQ) {
+				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a)
+				//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
+				dasm_put(Dst, 1740, (IR_REG_CMP_FLAG), (a), (a), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
+#line 3134 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
+				else if (cmpop == IR_NE) {
+				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a)
+				dasm_put(Dst, 1748, (IR_REG_CMP_FLAG), (a), (a));
+#line 3137 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
+				else {
+				//|	slt Rr(IR_REG_CMP_FLAG), Rr(a), r0;
+				dasm_put(Dst, 1753, (IR_REG_CMP_FLAG), (a));
+#line 3140 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, val);
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(a), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 1727, (IR_REG_CMP_FLAG), (a), (IR_REG_INT_TMP));
-#line 3035 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1757, (IR_REG_CMP_FLAG), (a), (IR_REG_INT_TMP));
+#line 3144 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -7098,67 +7143,99 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		bool is_signed = IR_IS_TYPE_SIGNED(type);
 		switch (op) {
 			default: IR_ASSERT(0 && "NIY binary op");
-			case IR_EQ: case IR_ULE: case IR_UGE:
+			case IR_EQ:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				//|	sltu Rr(IR_REG_INT_TMP), Rr(op2_reg), Rr(op1_reg)
 				//|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
-				dasm_put(Dst, 1732, (def_reg), (op1_reg), (op2_reg), (IR_REG_INT_TMP), (op2_reg), (op1_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3099 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1762, (def_reg), (op1_reg), (op2_reg), (IR_REG_INT_TMP), (op2_reg), (op1_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
+#line 3208 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_NE:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				//|	sltu Rr(IR_REG_INT_TMP), Rr(op2_reg), Rr(op1_reg)
 				//|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 1752, (def_reg), (op1_reg), (op2_reg), (IR_REG_INT_TMP), (op2_reg), (op1_reg), (def_reg), (def_reg), (IR_REG_INT_TMP));
-#line 3104 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1782, (def_reg), (op1_reg), (op2_reg), (IR_REG_INT_TMP), (op2_reg), (op1_reg), (def_reg), (def_reg), (IR_REG_INT_TMP));
+#line 3213 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_LT:
-				if (is_signed) |	slt Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				else           |	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
+				if (is_signed) {
+				//|	slt Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
+				dasm_put(Dst, 1795, (def_reg), (op1_reg), (op2_reg));
+				}
+#line 3218 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				else {
+				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
+				dasm_put(Dst, 1800, (def_reg), (op1_reg), (op2_reg));
+#line 3220 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 				break;
 			case IR_GE:
-				if (is_signed) |	slt Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
-				else           |	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
+				if (is_signed) {
+				//|	slt Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
+				dasm_put(Dst, 1805, (def_reg), (op2_reg), (op1_reg));
+				}
+#line 3226 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				else {
+				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
+				dasm_put(Dst, 1810, (def_reg), (op2_reg), (op1_reg));
+#line 3228 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
-				dasm_put(Dst, 1765, (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3114 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1815, (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
+#line 3231 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_GT:
-				if (is_signed) |	slt Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
-				else           |	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
+				if (is_signed) {
+				//|	slt Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
+				dasm_put(Dst, 1823, (def_reg), (op2_reg), (op1_reg));
+				}
+#line 3236 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				else {
+				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
+				dasm_put(Dst, 1828, (def_reg), (op2_reg), (op1_reg));
+#line 3238 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 				break;
 			case IR_LE:
-				if (is_signed) |	slt Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				else           |	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
+				if (is_signed) {
+				//|	slt Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
+				dasm_put(Dst, 1833, (def_reg), (op1_reg), (op2_reg));
+				}
+#line 3244 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				else {
+				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
+				dasm_put(Dst, 1838, (def_reg), (op1_reg), (op2_reg));
+#line 3246 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+				}
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
-				dasm_put(Dst, 1773, (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3124 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1843, (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
+#line 3249 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ULT:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				dasm_put(Dst, 1781, (def_reg), (op1_reg), (op2_reg));
-#line 3127 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1851, (def_reg), (op1_reg), (op2_reg));
+#line 3252 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_UGE:
 				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
-				dasm_put(Dst, 1786, (def_reg), (op2_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3132 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1856, (def_reg), (op2_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
+#line 3257 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ULE:
 				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
-				dasm_put(Dst, 1798, (def_reg), (op2_reg), (op1_reg));
-#line 3135 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1868, (def_reg), (op2_reg), (op1_reg));
+#line 3260 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_UGT:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
-				dasm_put(Dst, 1803, (def_reg), (op1_reg), (op2_reg));
-#line 3138 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1873, (def_reg), (op1_reg), (op2_reg));
+#line 3263 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	}
@@ -7208,42 +7285,42 @@ static ir_op ir_emit_cmp_fp_common(ir_ctx *ctx, ir_ref root, ir_ref cmp_ref, ir_
 		if (cmpop == IR_NE) {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.cne.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1808, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3187 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1878, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3312 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.cne.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1812, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3189 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1882, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3314 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (cmpop == IR_LT || cmpop == IR_ULT) {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.clt.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1816, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3193 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1886, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3318 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.clt.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1820, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3195 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1890, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3320 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (cmpop == IR_LE || cmpop == IR_ULE) {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.cle.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1824, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3199 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1894, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3324 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.cle.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1828, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3201 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1898, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3326 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.ceq.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1832, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3205 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1902, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3330 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.ceq.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
-				dasm_put(Dst, 1836, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3207 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1906, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
+#line 3332 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -7252,7 +7329,8 @@ static ir_op ir_emit_cmp_fp_common(ir_ctx *ctx, ir_ref root, ir_ref cmp_ref, ir_
 
 static void ir_emit_cmp_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 {
-	dasm_State **Dst = &ctx->data->dasm_state;
+	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	ir_op op = ir_emit_cmp_fp_common(ctx, def, def, insn);
 	ir_reg def_reg = IR_REG_NUM(ctx->regs[def][0]);
 
@@ -7263,8 +7341,8 @@ static void ir_emit_cmp_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	bcnez fcc0, >1
 	//|	addi.d Rr(def_reg), r0, 1
 	//|	1:
-	dasm_put(Dst, 1840, (def_reg), (def_reg));
-#line 3226 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 1910, (def_reg), (def_reg));
+#line 3352 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, insn->type, def, def_reg);
 	}
@@ -7279,8 +7357,8 @@ static void ir_emit_jmp_true(ir_ctx *ctx, uint32_t b, ir_ref def, uint32_t next_
 	ir_get_true_false_blocks(ctx, b, &true_block, &false_block);
 	if (true_block != next_block) {
 		//|	b =>true_block
-		dasm_put(Dst, 1848, true_block);
-#line 3240 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1918, true_block);
+#line 3366 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7293,8 +7371,8 @@ static void ir_emit_jmp_false(ir_ctx *ctx, uint32_t b, ir_ref def, uint32_t next
 	ir_get_true_false_blocks(ctx, b, &true_block, &false_block);
 	if (false_block != next_block) {
 		//|	b =>false_block
-		dasm_put(Dst, 1851, false_block);
-#line 3252 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1921, false_block);
+#line 3378 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7317,35 +7395,37 @@ static void ir_emit_jz(ir_ctx *ctx, uint32_t b, uint32_t next_block, uint8_t op,
 	if (op == IR_EQ) {
 		if (ir_type_size[type] == 8) {
 			//|	beqz Rr(reg), =>true_block
-			dasm_put(Dst, 1854, (reg), true_block);
-#line 3274 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1924, (reg), true_block);
+#line 3400 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	beqz Rr(reg), =>true_block
-			dasm_put(Dst, 1858, (reg), true_block);
-#line 3276 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1928, (reg), true_block);
+#line 3402 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(op == IR_NE);
 		if (ir_type_size[type] == 8) {
 			//|	bnez Rr(reg), =>true_block
-			dasm_put(Dst, 1862, (reg), true_block);
-#line 3281 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1932, (reg), true_block);
+#line 3407 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bnez Rr(reg), =>true_block
-			dasm_put(Dst, 1866, (reg), true_block);
-#line 3283 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1936, (reg), true_block);
+#line 3409 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 	if (false_block) {
 		//|	b =>false_block
-		dasm_put(Dst, 1870, false_block);
-#line 3287 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1940, false_block);
+#line 3413 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
 static void ir_emit_jcc(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, uint32_t next_block, uint8_t op, bool int_cmp)
 {
 	uint32_t true_block, false_block;
+	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 
 	ir_get_true_false_blocks(ctx, b, &true_block, &false_block);
 	if (true_block == next_block) {
@@ -7354,22 +7434,22 @@ static void ir_emit_jcc(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, uint
 		/* CMP_FLAG holds the boolean for the (possibly reversed) op;
 		 * reversing target means test the opposite boolean. */
 		//|	beq Rr(IR_REG_CMP_FLAG), r0, =>true_block
-		dasm_put(Dst, 1873, (IR_REG_CMP_FLAG), true_block);
-#line 3301 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1943, (IR_REG_CMP_FLAG), true_block);
+#line 3429 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (false_block == next_block) {
 		false_block = 0;
 		//|	bne Rr(IR_REG_CMP_FLAG), r0, =>true_block
-		dasm_put(Dst, 1877, (IR_REG_CMP_FLAG), true_block);
-#line 3304 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1947, (IR_REG_CMP_FLAG), true_block);
+#line 3432 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	bne Rr(IR_REG_CMP_FLAG), r0, =>true_block
-		dasm_put(Dst, 1881, (IR_REG_CMP_FLAG), true_block);
-#line 3306 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1951, (IR_REG_CMP_FLAG), true_block);
+#line 3434 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (false_block) {
 		//|	b =>false_block
-		dasm_put(Dst, 1885, false_block);
-#line 3309 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1955, false_block);
+#line 3437 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7447,14 +7527,14 @@ static void ir_emit_if_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, u
 		if (ir_const_is_true(&ctx->ir_base[insn->op2])) {
 			if (true_block != next_block) {
 				//|	b =>true_block
-				dasm_put(Dst, 1888, true_block);
-#line 3386 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1958, true_block);
+#line 3514 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (false_block != next_block) {
 				//|	b =>false_block
-				dasm_put(Dst, 1891, false_block);
-#line 3390 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 1961, false_block);
+#line 3518 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 		return;
@@ -7464,8 +7544,8 @@ static void ir_emit_if_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, u
 		ir_get_true_false_blocks(ctx, b, &true_block, &false_block);
 		if (true_block != next_block) {
 			//|	b =>true_block
-			dasm_put(Dst, 1894, true_block);
-#line 3399 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 1964, true_block);
+#line 3527 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		return;
 	}
@@ -7476,11 +7556,11 @@ static void ir_emit_if_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, u
 	}
 	//|	ASM_REG_IMM_OP cmp, type, op2_reg, 0
 		if (ir_type_size[type] == 8) {
-	dasm_put(Dst, 1897, (op2_reg), #(0));
+	dasm_put(Dst, 1967, (op2_reg), (0));
 		} else {
-	dasm_put(Dst, 1901, (op2_reg), #(0));
+	dasm_put(Dst, 1971, (op2_reg), (0));
 		}
-#line 3408 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3536 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	ir_emit_jcc(ctx, b, def, insn, next_block, IR_NE, 1);
 }
 
@@ -7525,15 +7605,15 @@ static void ir_emit_cond(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (IR_IS_TYPE_INT(op1_type)) {
 		//|	ASM_REG_IMM_OP cmp, op1_type, op1_reg, 0
 			if (ir_type_size[op1_type] == 8) {
-		dasm_put(Dst, 1905, (op1_reg), #(0));
+		dasm_put(Dst, 1975, (op1_reg), (0));
 			} else {
-		dasm_put(Dst, 1909, (op1_reg), #(0));
+		dasm_put(Dst, 1979, (op1_reg), (0));
 			}
-#line 3451 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3579 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else{
 		//|	ASM_FP_REG_IMM_OP fcmp, op1_type, op1_reg, 0.0
 			IR_ASSERT(0 && "FP immediate load needs custom handling on LoongArch");
-#line 3453 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3581 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 
 	if (IR_IS_TYPE_INT(type)) {
@@ -7541,15 +7621,15 @@ static void ir_emit_cond(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	beqz Rr(IR_REG_CMP_FLAG), >1
 		//|	addi.d Rr(def_reg), Rr(op2_reg), 0
 		//|	1:
-		dasm_put(Dst, 1913, (def_reg), (op3_reg), (IR_REG_CMP_FLAG), (def_reg), (op2_reg));
-#line 3460 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1983, (def_reg), (op3_reg), (IR_REG_CMP_FLAG), (def_reg), (op2_reg));
+#line 3588 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else{
 		//|	fmov.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op3_reg-IR_REG_FP_FIRST)
 		//|	beqz Rr(IR_REG_CMP_FLAG), >1
 		//|	fmov.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op2_reg-IR_REG_FP_FIRST)
 		//|	1:
-		dasm_put(Dst, 1924, (def_reg-IR_REG_FP_FIRST), (op3_reg-IR_REG_FP_FIRST), (IR_REG_CMP_FLAG), (def_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
-#line 3465 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 1994, (def_reg-IR_REG_FP_FIRST), (op3_reg-IR_REG_FP_FIRST), (IR_REG_CMP_FLAG), (def_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
+#line 3593 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -7564,17 +7644,39 @@ static void ir_emit_return_void(ir_ctx *ctx)
 
 	ir_emit_epilogue(ctx);
 	//|	jirl r0, ra, 0
-	dasm_put(Dst, 1935);
-#line 3479 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 2005);
+#line 3607 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_return_int(ir_ctx *ctx, ir_ref ref, ir_insn *insn)
 {
 	ir_backend_data *data = ctx->data;
+	dasm_State **Dst = &data->dasm_state;
 	ir_reg ret_reg = data->ra_data.cc->int_ret_reg;
 	ir_reg op2_reg = ctx->regs[ref][2];
 
-	if (op2_reg != ret_reg) {
+	if (ret_reg == IR_REG_R0) {
+		/* int_ret_reg is the R0 placeholder in the call conventions. A JIT
+		 * return still must place its value in $a0 (r4) for the VM (CALL mode
+		 * opcode handlers return int: 0=CONTINUE,1=ENTER,2=LEAVE,-1=RETURN).
+		 * Emit directly to $a0, bypassing the R0 placeholder. */
+		if (IR_IS_CONST_REF(insn->op2)) {
+			int64_t val = ctx->ir_base[insn->op2].val.i64;
+			if (val >= -2048 && val < 2048) {
+				//|	addi.d r4, r0, #(val)
+				dasm_put(Dst, 2007, (val));
+#line 3625 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+			} else {
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_R4, val);
+			}
+		} else if (op2_reg != IR_REG_NONE && !IR_REG_SPILLED(op2_reg)) {
+			//|	or r4, Rr(IR_REG_NUM(op2_reg)), r0
+			dasm_put(Dst, 2010, (IR_REG_NUM(op2_reg)));
+#line 3630 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		} else {
+			ir_emit_load(ctx, ctx->ir_base[insn->op2].type, IR_REG_R4, insn->op2);
+		}
+	} else if (op2_reg != ret_reg) {
 		ir_type type = ctx->ir_base[insn->op2].type;
 
 		if (op2_reg != IR_REG_NONE && !IR_REG_SPILLED(op2_reg)) {
@@ -7625,36 +7727,36 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (ir_type_size[src_type] == 1) {
 			if (ir_type_size[dst_type] == 2) {
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
-				dasm_put(Dst, 1937, (def_reg), (op1_reg));
-#line 3538 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2013, (def_reg), (op1_reg));
+#line 3684 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[dst_type] == 4) {
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
-				dasm_put(Dst, 1941, (def_reg), (op1_reg));
-#line 3540 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2017, (def_reg), (op1_reg));
+#line 3686 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
-				dasm_put(Dst, 1945, (def_reg), (op1_reg));
-#line 3543 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2021, (def_reg), (op1_reg));
+#line 3689 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (ir_type_size[src_type] == 2) {
 			if (ir_type_size[dst_type] == 4) {
 				//|	ext.w.h Rr(def_reg), Rr(op1_reg)
-				dasm_put(Dst, 1949, (def_reg), (op1_reg));
-#line 3547 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2025, (def_reg), (op1_reg));
+#line 3693 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ext.w.h Rr(def_reg), Rr(op1_reg)
-				dasm_put(Dst, 1953, (def_reg), (op1_reg));
-#line 3550 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2029, (def_reg), (op1_reg));
+#line 3696 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			IR_ASSERT(ir_type_size[src_type] == 4);
 			IR_ASSERT(ir_type_size[dst_type] == 8);
 			//|	slli.d Rr(def_reg), Rr(op1_reg), 32
 		//|	srli.d Rr(def_reg), Rr(def_reg), 32
-		dasm_put(Dst, 1957, (def_reg), (op1_reg), (def_reg), (def_reg));
-#line 3556 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2033, (def_reg), (op1_reg), (def_reg), (def_reg));
+#line 3702 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (IR_IS_CONST_REF(insn->op1)) {
 		IR_ASSERT(0);
@@ -7666,58 +7768,58 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 				if (ir_type_size[dst_type] == 2) {
 					//|	ld.b Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 1964, (def_reg), (fp), offset);
-#line 3567 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2040, (def_reg), (fp), offset);
+#line 3713 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else if (ir_type_size[dst_type] == 4) {
 					//|	ld.b Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 1969, (def_reg), (fp), offset);
-#line 3569 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2045, (def_reg), (fp), offset);
+#line 3715 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ld.b Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 1974, (def_reg), (fp), offset);
-#line 3572 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2050, (def_reg), (fp), offset);
+#line 3718 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (ir_type_size[dst_type] == 2) {
 					//|	ldx.b Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 1979, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3577 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2055, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3723 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else if (ir_type_size[dst_type] == 4) {
 					//|	ldx.b Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 1984, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3579 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2060, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3725 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ldx.b Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 1989, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3582 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2065, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3728 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		} else if (ir_type_size[src_type] == 2) {
 			if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 				if (ir_type_size[dst_type] == 4) {
 					//|	ld.h Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 1994, (def_reg), (fp), offset);
-#line 3588 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2070, (def_reg), (fp), offset);
+#line 3734 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ld.h Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 1999, (def_reg), (fp), offset);
-#line 3591 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2075, (def_reg), (fp), offset);
+#line 3737 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (ir_type_size[dst_type] == 4) {
 					//|	ldx.h Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 2004, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3596 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2080, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3742 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ldx.h Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 2009, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3599 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2085, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3745 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		} else {
@@ -7725,13 +7827,13 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			IR_ASSERT(ir_type_size[dst_type] == 8);
 			if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 				//|	ld.w Rr(def_reg), offset(Rr(fp))
-				dasm_put(Dst, 2014, (def_reg), (fp), offset);
-#line 3606 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2090, (def_reg), (fp), offset);
+#line 3752 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				//|	ldx.w Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 2019, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3609 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2095, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3755 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -7761,16 +7863,16 @@ static void ir_emit_zext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (op1_reg != IR_REG_NONE) {
 		if (ir_type_size[src_type] == 1) {
 			//|	bstrpick.d Rr(def_reg), Rr(op1_reg), 7, 0
-			dasm_put(Dst, 2024, (def_reg), (op1_reg));
-#line 3638 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2100, (def_reg), (op1_reg));
+#line 3784 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (ir_type_size[src_type] == 2) {
 			//|	bstrpick.d Rr(def_reg), Rr(op1_reg), 15, 0
-			dasm_put(Dst, 2028, (def_reg), (op1_reg));
-#line 3640 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2104, (def_reg), (op1_reg));
+#line 3786 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	or Rr(def_reg), Rr(op1_reg), r0
-			dasm_put(Dst, 2032, (def_reg), (op1_reg));
-#line 3642 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2108, (def_reg), (op1_reg));
+#line 3788 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (IR_IS_CONST_REF(insn->op1)) {
 		IR_ASSERT(0);
@@ -7781,35 +7883,35 @@ static void ir_emit_zext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 			if (ir_type_size[src_type] == 1) {
 				//|	ld.bu Rr(def_reg), offset(Rr(fp))
-				dasm_put(Dst, 2036, (def_reg), (fp), offset);
-#line 3652 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2112, (def_reg), (fp), offset);
+#line 3798 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[src_type] == 2) {
 				//|	ld.hu Rr(def_reg), offset(Rr(fp))
-				dasm_put(Dst, 2041, (def_reg), (fp), offset);
-#line 3654 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2117, (def_reg), (fp), offset);
+#line 3800 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[src_type] == 4);
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ld.d Rr(def_reg), offset(Rr(fp))
-				dasm_put(Dst, 2046, (def_reg), (fp), offset);
-#line 3658 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2122, (def_reg), (fp), offset);
+#line 3804 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 			if (ir_type_size[src_type] == 1) {
 				//|	ldx.bu Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 2051, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3663 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2127, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3809 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[src_type] == 2) {
 				//|	ldx.hu Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 2056, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3665 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2132, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3811 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[src_type] == 4);
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ldx.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-				dasm_put(Dst, 2061, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3669 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2137, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3815 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -7838,12 +7940,13 @@ static void ir_emit_trunc(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (op1_reg != IR_REG_NONE) {
 		if (ir_type_size[dst_type] == 1) {
 			//|	andi Rr(def_reg), Rr(op1_reg), #0xff
-			dasm_put(Dst, 2066, (def_reg), (op1_reg), #0xff);
-#line 3697 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2142, (def_reg), (op1_reg));
+#line 3843 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (ir_type_size[dst_type] == 2) {
-			//|	andi Rr(def_reg), Rr(op1_reg), #0xffff
-			dasm_put(Dst, 2071, (def_reg), (op1_reg), #0xffff);
-#line 3699 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
+		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
+		dasm_put(Dst, 2146, (def_reg), (op1_reg), (IR_REG_OV_FLAG));
+#line 3846 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (op1_reg != def_reg) {
 			ir_emit_mov(ctx, dst_type, def_reg, op1_reg);
 		}
@@ -7903,13 +8006,13 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			}
 			if (src_type == IR_DOUBLE) {
 				//|	movfr2gr.d Rr(def_reg), Rf(op1_reg-IR_REG_FP_FIRST)
-				dasm_put(Dst, 2076, (def_reg), (op1_reg-IR_REG_FP_FIRST));
-#line 3758 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2151, (def_reg), (op1_reg-IR_REG_FP_FIRST));
+#line 3905 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	movfr2gr.d Rr(def_reg), Rf(op1_reg-IR_REG_FP_FIRST)
-				dasm_put(Dst, 2080, (def_reg), (op1_reg-IR_REG_FP_FIRST));
-#line 3761 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2155, (def_reg), (op1_reg-IR_REG_FP_FIRST));
+#line 3908 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (IR_IS_CONST_REF(insn->op1)) {
 			IR_ASSERT(0); //???
@@ -7920,25 +8023,25 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 				if (src_type == IR_DOUBLE) {
 					//|	ld.d Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 2084, (def_reg), (fp), offset);
-#line 3771 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2159, (def_reg), (fp), offset);
+#line 3918 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(src_type == IR_FLOAT);
 					//|	ld.d Rr(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 2089, (def_reg), (fp), offset);
-#line 3774 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2164, (def_reg), (fp), offset);
+#line 3921 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (src_type == IR_DOUBLE) {
 					//|	ldx.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 2094, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3779 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2169, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3926 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(src_type == IR_FLOAT);
 					//|	ldx.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 2099, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3782 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2174, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3929 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -7951,13 +8054,13 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			}
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.d Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
-				dasm_put(Dst, 2104, (def_reg-IR_REG_FP_FIRST), (op1_reg));
-#line 3794 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2179, (def_reg-IR_REG_FP_FIRST), (op1_reg));
+#line 3941 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.d Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
-				dasm_put(Dst, 2108, (def_reg-IR_REG_FP_FIRST), (op1_reg));
-#line 3797 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2183, (def_reg-IR_REG_FP_FIRST), (op1_reg));
+#line 3944 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (IR_IS_CONST_REF(insn->op1)) {
 			IR_ASSERT(0); //???
@@ -7968,25 +8071,25 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 				if (dst_type == IR_DOUBLE) {
 					//|	fld.d Rf(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 2112, (def_reg), (fp), offset);
-#line 3807 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2187, (def_reg), (fp), offset);
+#line 3954 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(dst_type == IR_FLOAT);
 					//|	fld.d Rf(def_reg), offset(Rr(fp))
-					dasm_put(Dst, 2117, (def_reg), (fp), offset);
-#line 3810 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2192, (def_reg), (fp), offset);
+#line 3957 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			 } else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (dst_type == IR_DOUBLE) {
 					//|	fldx.d Rf(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 2122, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3815 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2197, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3962 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(dst_type == IR_FLOAT);
 					//|	fldx.d Rf(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-					dasm_put(Dst, 2127, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3818 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2202, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 3965 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			 }
 		}
@@ -8018,27 +8121,27 @@ static void ir_emit_int2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2132, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3849 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2207, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 3996 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2139, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3853 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2214, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4000 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2146, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3858 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2221, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4005 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2153, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3862 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2228, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4009 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else {
@@ -8051,14 +8154,14 @@ static void ir_emit_int2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2160, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3874 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2235, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4021 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2167, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3878 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2242, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4025 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (ir_type_size[src_type] == 2) {
@@ -8069,14 +8172,14 @@ static void ir_emit_int2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2174, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3888 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2249, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4035 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2181, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 3892 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2256, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
+#line 4039 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -8106,27 +8209,27 @@ static void ir_emit_fp2int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (src_type == IR_DOUBLE) {
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2188, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3921 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2263, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4068 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2195, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3925 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2270, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4072 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (src_type == IR_DOUBLE) {
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2202, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3930 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2277, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4077 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2209, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3934 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2284, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4081 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else {
@@ -8134,27 +8237,27 @@ static void ir_emit_fp2int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (src_type == IR_DOUBLE) {
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2216, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3941 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2291, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4088 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2223, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3945 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2298, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4092 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (src_type == IR_DOUBLE) {
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2230, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3950 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2305, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4097 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2237, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 3954 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2312, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
+#line 4101 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -8185,13 +8288,13 @@ static void ir_emit_fp2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 	} else if (src_type == IR_DOUBLE) {
 		//|	fcvt.d.s Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2244, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 3984 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2319, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
+#line 4131 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(src_type == IR_FLOAT);
 		//|	fcvt.d.s Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
-		dasm_put(Dst, 2248, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 3987 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2323, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
+#line 4134 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, dst_type, def, def_reg);
@@ -8265,13 +8368,13 @@ static void ir_emit_vaddr(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	offset = ir_var_spill_slot(ctx, insn->op1, &fp);
 	if (aarch64_may_encode_imm12(offset)) {
 		//|	addi.d Rr(def_reg), Rr(fp), #offset
-		dasm_put(Dst, 2252, (def_reg), (fp), #offset);
-#line 4060 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2327, (def_reg), (fp), offset);
+#line 4207 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 		//|	add.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
-		dasm_put(Dst, 2257, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 4063 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2332, (def_reg), (fp), (IR_REG_INT_TMP));
+#line 4210 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -8612,13 +8715,13 @@ static void ir_emit_alloca(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		size = IR_ALIGNED_SIZE(size, 16);
 		if (aarch64_may_encode_imm12(size)) {
 			//|	addi.d sp, sp, -(size)
-			dasm_put(Dst, 2262, -(size));
-#line 4403 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2337, -(size));
+#line 4550 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, size);
 			//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 2265, (IR_REG_INT_TMP));
-#line 4406 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2340, (IR_REG_INT_TMP));
+#line 4553 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if (!(ctx->flags & IR_USE_FRAME_POINTER)) {
 			ctx->call_stack_size += size;
@@ -8635,16 +8738,22 @@ static void ir_emit_alloca(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			op2_reg = IR_REG_NUM(op2_reg);
 			ir_emit_load(ctx, type, op2_reg, insn->op2);
 		}
+		IR_ASSERT(alignment <= 16);
 		//|	addi.d Rr(def_reg), Rr(op2_reg), #(alignment-1)
-		//|	andi Rr(def_reg), Rr(def_reg), #(~(alignment-1))
+		dasm_put(Dst, 2343, (def_reg), (op2_reg), (alignment-1));
+#line 4571 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		/* andi is zero-extended ui12; ~(alignment-1) for alignment > 16
+		 * would be truncated. Load the full mask into a register. */
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (uint64_t)~(uint64_t)(alignment-1));
+		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 		//|	sub.d sp, sp, Rr(def_reg);
-		dasm_put(Dst, 2268, (def_reg), (op2_reg), #(alignment-1), (def_reg), (def_reg), #(~(alignment-1)), (def_reg));
-#line 4425 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2348, (def_reg), (def_reg), (IR_REG_INT_TMP), (def_reg));
+#line 4576 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (def_reg != IR_REG_NONE) {
 		//|	or Rr(def_reg), r3, r0
-		dasm_put(Dst, 2279, (def_reg));
-#line 4428 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2355, (def_reg));
+#line 4579 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (IR_REG_SPILLED(ctx->regs[def][0])) {
 			ir_emit_store(ctx, insn->type, def, def_reg);
 		}
@@ -8670,13 +8779,13 @@ static void ir_emit_afree(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		size = IR_ALIGNED_SIZE(size, 16);
 		if (aarch64_may_encode_imm12(size)) {
 			//|	addi.d sp, sp, (size)
-			dasm_put(Dst, 2282, (size));
-#line 4453 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2358, (size));
+#line 4604 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, size);
 			//|	add.d sp, sp, Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 2285, (IR_REG_INT_TMP));
-#line 4456 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2361, (IR_REG_INT_TMP));
+#line 4607 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if (!(ctx->flags & IR_USE_FRAME_POINTER)) {
 			ctx->call_stack_size -= size;
@@ -8696,8 +8805,8 @@ static void ir_emit_afree(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		// TODO: alignment
 
 		//|	add.d sp, sp, Rr(op2_reg);
-		dasm_put(Dst, 2288, (op2_reg));
-#line 4475 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2364, (op2_reg));
+#line 4626 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -8712,8 +8821,8 @@ static void ir_emit_block_begin(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		return;
 	}
 	//|	or Rr(def_reg), r3, r0
-	dasm_put(Dst, 2291, (def_reg));
-#line 4489 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 2367, (def_reg));
+#line 4640 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, IR_ADDR, def, def_reg);
 	}
@@ -8732,8 +8841,8 @@ static void ir_emit_block_end(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	}
 
 	//|	or r3, Rr(op2_reg), r0
-	dasm_put(Dst, 2294, (op2_reg));
-#line 4507 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 2370, (op2_reg));
+#line 4658 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_frame_addr(ir_ctx *ctx, ir_ref def)
@@ -8743,18 +8852,18 @@ static void ir_emit_frame_addr(ir_ctx *ctx, ir_ref def)
 	ir_reg def_reg = IR_REG_NUM(ctx->regs[def][0]);
 
 	if (ctx->flags & IR_USE_FRAME_POINTER) {
-		//|	or Rr(def_reg), Rr(IR_REG_X29), r0
-		dasm_put(Dst, 2297, (def_reg), (IR_REG_X29));
-#line 4517 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	or Rr(def_reg), Rr(IR_REG_R29), r0
+		dasm_put(Dst, 2373, (def_reg), (IR_REG_R29));
+#line 4668 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (aarch64_may_encode_imm12(ctx->stack_frame_size + ctx->call_stack_size)) {
-		//|	addi.d Rr(def_reg), Rr(IR_REG_X31), #(ctx->stack_frame_size + ctx->call_stack_size)
-		dasm_put(Dst, 2301, (def_reg), (IR_REG_X31), #(ctx->stack_frame_size + ctx->call_stack_size));
-#line 4519 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	addi.d Rr(def_reg), Rr(IR_REG_R31), #(ctx->stack_frame_size + ctx->call_stack_size)
+		dasm_put(Dst, 2377, (def_reg), (IR_REG_R31), (ctx->stack_frame_size + ctx->call_stack_size));
+#line 4670 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size + ctx->call_stack_size);
-		//|	add.d Rr(def_reg), Rr(IR_REG_X31), Rr(IR_REG_INT_TMP)
-		dasm_put(Dst, 2306, (def_reg), (IR_REG_X31), (IR_REG_INT_TMP));
-#line 4522 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	add.d Rr(def_reg), Rr(IR_REG_R31), Rr(IR_REG_INT_TMP)
+		dasm_put(Dst, 2382, (def_reg), (IR_REG_R31), (IR_REG_INT_TMP));
+#line 4673 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, IR_ADDR, def, def_reg);
@@ -8796,8 +8905,8 @@ static void ir_emit_va_start(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 		//|	addi.d Rr(tmp_reg), Rr(fp), #arg_area_offset
 		//|	st.d Rr(tmp_reg), offset(Rr(op2_reg))
-		dasm_put(Dst, 2311, (tmp_reg), (fp), #arg_area_offset, (tmp_reg), (op2_reg), offset);
-#line 4563 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2387, (tmp_reg), (fp), arg_area_offset, (tmp_reg), (op2_reg), offset);
+#line 4714 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_reg fp;
 		int reg_save_area_offset;
@@ -8832,51 +8941,51 @@ static void ir_emit_va_start(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		/* Set va_list.stack */
 		//|	addi.d Rr(tmp_reg), Rr(fp), #overflow_arg_area_offset
 		//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
-		dasm_put(Dst, 2320, (tmp_reg), (fp), #overflow_arg_area_offset, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 4597 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2396, (tmp_reg), (fp), overflow_arg_area_offset, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
+#line 4748 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if ((ctx->flags2 & (IR_HAS_VA_ARG_GP|IR_HAS_VA_COPY)) && ctx->gp_reg_params < cc->int_param_regs_count) {
 			reg_save_area_offset += sizeof(void*) * cc->int_param_regs_count;
 			/* Set va_list.gr_top */
 			if (overflow_arg_area_offset != reg_save_area_offset) {
 				//|	addi.d Rr(tmp_reg), Rr(fp), #reg_save_area_offset
-				dasm_put(Dst, 2329, (tmp_reg), (fp), #reg_save_area_offset);
-#line 4602 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2405, (tmp_reg), (fp), reg_save_area_offset);
+#line 4753 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top))(Rr(op2_reg))
-			dasm_put(Dst, 2334, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top)));
-#line 4604 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2410, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top)));
+#line 4755 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			/* Set va_list.gr_offset */
-			//|	addi.d Rr(tmp_reg), r0, -0 - (sizeof(void* * (cc->int_param_regs_count - ctx->gp_reg_params)))
+			//|	addi.d Rr(tmp_reg), r0, -0 - (sizeof(void*) * (cc->int_param_regs_count - ctx->gp_reg_params))
 			//|	st.d Rr(tmp_reg),  (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset))(Rr(op2_reg))
-			dasm_put(Dst, 2339, (tmp_reg), -0 - (sizeof(void* * (cc->int_param_regs_count - ctx->gp_reg_params))), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)));
-#line 4607 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2415, (tmp_reg), -0 - (sizeof(void*) * (cc->int_param_regs_count - ctx->gp_reg_params)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)));
+#line 4758 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			/* Set va_list.gr_offset */
 			//|	st.d r0,  (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset))(Rr(op2_reg))
-			dasm_put(Dst, 2347, (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)));
-#line 4610 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2423, (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)));
+#line 4761 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if ((ctx->flags2 & (IR_HAS_VA_ARG_FP|IR_HAS_VA_COPY)) && ctx->fp_reg_params < cc->fp_param_regs_count) {
 			reg_save_area_offset += 16 * cc->fp_param_regs_count;
 			/* Set va_list.vr_top */
 			if (overflow_arg_area_offset != reg_save_area_offset || ctx->gp_reg_params < cc->int_param_regs_count) {
 				//|	addi.d Rr(tmp_reg), Rr(fp), #reg_save_area_offset
-				dasm_put(Dst, 2351, (tmp_reg), (fp), #reg_save_area_offset);
-#line 4616 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2427, (tmp_reg), (fp), reg_save_area_offset);
+#line 4767 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top))(Rr(op2_reg))
-			dasm_put(Dst, 2356, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top)));
-#line 4618 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2432, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top)));
+#line 4769 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			/* Set va_list.vr_offset */
 			//|	addi.d Rr(tmp_reg), r0, -0 - (16 * (cc->fp_param_regs_count - ctx->fp_reg_params))
 			//|	st.d Rr(tmp_reg),  (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
-			dasm_put(Dst, 2361, (tmp_reg), -0 - (16 * (cc->fp_param_regs_count - ctx->fp_reg_params)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)));
-#line 4621 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2437, (tmp_reg), -0 - (16 * (cc->fp_param_regs_count - ctx->fp_reg_params)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)));
+#line 4772 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			/* Set va_list.vr_offset */
 			//|	st.d r0,  (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
-			dasm_put(Dst, 2369, (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)));
-#line 4624 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2445, (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)));
+#line 4775 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -8918,8 +9027,8 @@ static void ir_emit_va_copy(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 		//|	ld.d Rr(tmp_reg), op3_offset(Rr(op3_reg))
 		//|	st.d Rr(tmp_reg), op2_offset(Rr(op2_reg))
-		dasm_put(Dst, 2373, (tmp_reg), (op3_reg), op3_offset, (tmp_reg), (op2_reg), op2_offset);
-#line 4665 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2449, (tmp_reg), (op3_reg), op3_offset, (tmp_reg), (op2_reg), op2_offset);
+#line 4816 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_reg tmp_reg = ctx->regs[def][1];
 		ir_reg op2_reg = ctx->regs[def][2];
@@ -8957,8 +9066,8 @@ static void ir_emit_va_copy(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	st.d Rr(tmp_reg), (op2_offset+16)(Rr(op2_reg))
 		//|	ld.d Rr(tmp_reg), (op3_offset+24)(Rr(op3_reg))
 		//|	st.d Rr(tmp_reg), (op2_offset+24)(Rr(op2_reg))
-		dasm_put(Dst, 2382, (tmp_reg), (op3_reg), op3_offset, (tmp_reg), (op2_reg), op2_offset, (tmp_reg), (op3_reg), (op3_offset+8), (tmp_reg), (op2_reg), (op2_offset+8), (tmp_reg), (op3_reg), (op3_offset+16), (tmp_reg), (op2_reg), (op2_offset+16), (tmp_reg), (op3_reg), (op3_offset+24), (tmp_reg), (op2_reg), (op2_offset+24));
-#line 4702 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2458, (tmp_reg), (op3_reg), op3_offset, (tmp_reg), (op2_reg), op2_offset, (tmp_reg), (op3_reg), (op3_offset+8), (tmp_reg), (op2_reg), (op2_offset+8), (tmp_reg), (op3_reg), (op3_offset+16), (tmp_reg), (op2_reg), (op2_offset+16), (tmp_reg), (op3_reg), (op3_offset+24), (tmp_reg), (op2_reg), (op2_offset+24));
+#line 4853 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -8988,15 +9097,15 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			offset = ir_local_offset(ctx, &ctx->ir_base[insn->op2]);
 		}
 		//|	ld.d Rr(tmp_reg), offset(Rr(op2_reg))
-		dasm_put(Dst, 2415, (tmp_reg), (op2_reg), offset);
-#line 4731 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2491, (tmp_reg), (op2_reg), offset);
+#line 4882 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (def_reg  != IR_REG_NONE) {
 			ir_emit_load_mem(ctx, type, def_reg, IR_MEM_BO(tmp_reg, 0));
 		}
 		//|	addi.d Rr(tmp_reg), Rr(tmp_reg), #IR_MAX(ir_type_size[type], sizeof(void*))
 		//|	st.d Rr(tmp_reg), offset(Rr(op2_reg))
-		dasm_put(Dst, 2420, (tmp_reg), (tmp_reg), #IR_MAX(ir_type_size[type], sizeof(void*)), (tmp_reg), (op2_reg), offset);
-#line 4736 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2496, (tmp_reg), (tmp_reg), IR_MAX(ir_type_size[type], sizeof(void*)), (tmp_reg), (op2_reg), offset);
+#line 4887 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (def_reg != IR_REG_NONE && IR_REG_SPILLED(ctx->regs[def][0])) {
 			ir_emit_store(ctx, type, def, def_reg);
 		}
@@ -9027,30 +9136,30 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	slli.d Rr(tmp_reg), Rr(tmp_reg), 32
 			//|	srli.d Rr(tmp_reg), Rr(tmp_reg), 32
 			//|	add.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 2429, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top)), (tmp_reg), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP));
-#line 4766 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2505, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top)), (tmp_reg), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP));
+#line 4917 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	ld.d Rr(def_reg), 0(Rr(IR_REG_INT_TMP))
-				dasm_put(Dst, 2454, (def_reg), (IR_REG_INT_TMP));
-#line 4768 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2530, (def_reg), (IR_REG_INT_TMP));
+#line 4919 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), sizeof(void*)
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset))(Rr(op2_reg))
 			//|	b >2
 			//|1:
 			//|	ld.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
-			dasm_put(Dst, 2458, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 4774 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2534, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
+#line 4925 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	ld.d Rr(def_reg), 0(Rr(tmp_reg))
-				dasm_put(Dst, 2474, (def_reg), (tmp_reg));
-#line 4776 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2550, (def_reg), (tmp_reg));
+#line 4927 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), sizeof(void*)
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 			//|2:
-			dasm_put(Dst, 2478, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 4780 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2554, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
+#line 4931 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	ld.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
 			//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
@@ -9059,30 +9168,30 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	slli.d Rr(tmp_reg), Rr(tmp_reg), 32
 			//|	srli.d Rr(tmp_reg), Rr(tmp_reg), 32
 			//|	add.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
-			dasm_put(Dst, 2488, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top)), (tmp_reg), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP));
-#line 4788 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2564, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top)), (tmp_reg), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP));
+#line 4939 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	fld.d Rf(def_reg-IR_REG_FP_FIRST), 0(Rr(IR_REG_INT_TMP))
-				dasm_put(Dst, 2513, (def_reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
-#line 4790 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2589, (def_reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
+#line 4941 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), #16
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
 			//|	b >2
 			//|1:
 			//|	ld.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
-			dasm_put(Dst, 2517, (tmp_reg), (tmp_reg), #16, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 4796 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2593, (tmp_reg), (tmp_reg), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
+#line 4947 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	fld.d Rf(def_reg-IR_REG_FP_FIRST), 0(Rr(tmp_reg))
-				dasm_put(Dst, 2533, (def_reg-IR_REG_FP_FIRST), (tmp_reg));
-#line 4798 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2608, (def_reg-IR_REG_FP_FIRST), (tmp_reg));
+#line 4949 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), sizeof(void*)
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 			//|2:
-			dasm_put(Dst, 2537, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 4802 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2612, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
+#line 4953 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if (def_reg != IR_REG_NONE && IR_REG_SPILLED(ctx->regs[def][0])) {
 			ir_emit_store(ctx, type, def, def_reg);
@@ -9186,24 +9295,24 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 		if (default_label) {
 			if (aarch64_may_encode_imm12(max.i64)) {
 				//|	addi.d Rr(IR_REG_INT_TMP), r0, #(max.i64)
-				dasm_put(Dst, 2547, (IR_REG_INT_TMP), #(max.i64));
-#line 4905 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2622, (IR_REG_INT_TMP), (max.i64));
+#line 5056 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, type, tmp_reg, max.i64);
 				//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
-				dasm_put(Dst, 2551, (IR_REG_INT_TMP), (tmp_reg));
-#line 4908 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2626, (IR_REG_INT_TMP), (tmp_reg));
+#line 5059 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(op2_reg), Rr(tmp_reg)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, =>default_label
-				dasm_put(Dst, 2555, (IR_REG_CMP_FLAG), (op2_reg), (tmp_reg), (IR_REG_CMP_FLAG), default_label);
-#line 4912 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2630, (IR_REG_CMP_FLAG), (op2_reg), (tmp_reg), (IR_REG_CMP_FLAG), default_label);
+#line 5063 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(op2_reg), Rr(tmp_reg)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, =>default_label
-				dasm_put(Dst, 2563, (IR_REG_CMP_FLAG), (op2_reg), (tmp_reg), (IR_REG_CMP_FLAG), default_label);
-#line 4915 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2638, (IR_REG_CMP_FLAG), (op2_reg), (tmp_reg), (IR_REG_CMP_FLAG), default_label);
+#line 5066 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 
@@ -9213,43 +9322,34 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 		if (aarch64_may_encode_imm12(min.i64)) {
 			//|	addi.d Rr(IR_REG_INT_TMP), Rr(op2_reg), -min.i64
 		//|	addi.d Rr(op1_reg), Rr(IR_REG_INT_TMP), 0
-		dasm_put(Dst, 2571, (IR_REG_INT_TMP), (op2_reg), -min.i64, (op1_reg), (IR_REG_INT_TMP));
-#line 4924 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2646, (IR_REG_INT_TMP), (op2_reg), -min.i64, (op1_reg), (IR_REG_INT_TMP));
+#line 5075 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, type, tmp_reg, min.i64);
 			//|	ASM_REG_REG_REG_OP sub.d, type, op1_reg, op2_reg, tmp_reg
 				if (ir_type_size[type] == 8) {
-			dasm_put(Dst, 2579, (op1_reg), (op2_reg), (tmp_reg));
+			dasm_put(Dst, 2654, (op1_reg), (op2_reg), (tmp_reg));
 				} else {
-			dasm_put(Dst, 2584, (op1_reg), (op2_reg), (tmp_reg));
+			dasm_put(Dst, 2659, (op1_reg), (op2_reg), (tmp_reg));
 				}
-#line 4927 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5078 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 
 		if (default_label) {
 			//|	slt Rr(IR_REG_CMP_FLAG), Rr(op1_reg), r0
 			//|	bne Rr(IR_REG_CMP_FLAG), r0, =>default_label
-			dasm_put(Dst, 2589, (IR_REG_CMP_FLAG), (op1_reg), (IR_REG_CMP_FLAG), default_label);
-#line 4932 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2664, (IR_REG_CMP_FLAG), (op1_reg), (IR_REG_CMP_FLAG), default_label);
+#line 5083 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 
-		//|	addi.d Rr(tmp_reg), r0, >1
-		//|	alsl.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(tmp_reg), 3
-		//|	ld.d Rr(tmp_reg), 0(Rr(IR_REG_INT_TMP))
-		//|	jirl r0, Rr(tmp_reg), 0
-		//|.jmp_table
-		dasm_put(Dst, 2596, (tmp_reg), >1, (IR_REG_INT_TMP), (op1_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg));
-#line 4939 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		if (!data->jmp_table_label) {
-			data->jmp_table_label = ctx->cfg_blocks_count + ctx->consts_count + 3;
-			//|=>data->jmp_table_label:
-			dasm_put(Dst, 2609, data->jmp_table_label);
-#line 4942 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		}
-		//|.align 8
+		/* LoongArch has no ADR. Use BL: its return address (ra) is the
+		 * next instruction, which we place right at the jump table base.
+		 * BL jumps over the table data to label 2. */
+		//|	bl >2
 		//|1:
-		dasm_put(Dst, 2611);
-#line 4945 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	.align 8
+		dasm_put(Dst, 2671);
+#line 5091 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		for (i = 0; i <= (max.i64 - min.i64); i++) {
 			int b = labels[i];
 			if (b) {
@@ -9265,8 +9365,8 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 						void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 						//|	.addr &addr
-						dasm_put(Dst, 2614, (unsigned int)(addr), (unsigned int)((unsigned long long)(addr)>>32));
-#line 4960 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+						dasm_put(Dst, 2676, (unsigned int)(addr), (unsigned int)((unsigned long long)(addr)>>32));
+#line 5106 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						if (ctx->ir_base[bb->start].op1 == def
 						 && ctx->ir_base[bb->start].op != IR_CASE_DEFAULT) {
 							bb->flags |= IR_BB_EMPTY;
@@ -9275,17 +9375,21 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 					}
 				}
 				//|	.addr =>b
-				dasm_put(Dst, 2617, b);
-#line 4968 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2679, b);
+#line 5114 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	.addr 0
-				dasm_put(Dst, 2619);
-#line 4970 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2681);
+#line 5116 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
-		//|	.code
-		dasm_put(Dst, 2622);
-#line 4973 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|2:
+		//|	or Rr(tmp_reg), ra, r0
+		//|	alsl.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(tmp_reg), 3
+		//|	ld.d Rr(tmp_reg), 0(Rr(IR_REG_INT_TMP))
+		//|	jirl r0, Rr(tmp_reg), 0
+		dasm_put(Dst, 2684, (tmp_reg), (IR_REG_INT_TMP), (op1_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg));
+#line 5123 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_mem_free(labels);
 	} else {
 		p = &ctx->cfg_edges[bb->successors];
@@ -9298,62 +9402,62 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 				label = ir_skip_empty_target_blocks(ctx, use_block);
 				if (aarch64_may_encode_imm12(val->val.i64)) {
 					//|	addi.d Rr(IR_REG_INT_TMP), r0, #(val->val.i64)
-					dasm_put(Dst, 2623, (IR_REG_INT_TMP), #(val->val.i64));
-#line 4985 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2697, (IR_REG_INT_TMP), (val->val.i64));
+#line 5135 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, type, tmp_reg, val->val.i64);
 					//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
-					dasm_put(Dst, 2627, (IR_REG_INT_TMP), (tmp_reg));
-#line 4988 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2701, (IR_REG_INT_TMP), (tmp_reg));
+#line 5138 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 				}
 				//|	bne Rr(IR_REG_CMP_FLAG), r0, =>label
-				dasm_put(Dst, 2631, (IR_REG_CMP_FLAG), label);
-#line 4991 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2705, (IR_REG_CMP_FLAG), label);
+#line 5141 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (use_insn->op == IR_CASE_RANGE) {
 				val = &ctx->ir_base[use_insn->op2];
 				IR_ASSERT(!IR_IS_SYM_CONST(val->op));
 				label = ir_skip_empty_target_blocks(ctx, use_block);
 				if (aarch64_may_encode_imm12(val->val.i64)) {
 					//|	addi.d Rr(IR_REG_INT_TMP), r0, #(val->val.i64)
-					dasm_put(Dst, 2635, (IR_REG_INT_TMP), #(val->val.i64));
-#line 4997 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2709, (IR_REG_INT_TMP), (val->val.i64));
+#line 5147 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, type, tmp_reg, val->val.i64);
 					//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
-					dasm_put(Dst, 2639, (IR_REG_INT_TMP), (tmp_reg));
-#line 5000 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2713, (IR_REG_INT_TMP), (tmp_reg));
+#line 5150 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 				}
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(op2_reg), Rr(IR_REG_INT_TMP)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, >1
-				dasm_put(Dst, 2643, (IR_REG_CMP_FLAG), (op2_reg), (IR_REG_INT_TMP), (IR_REG_CMP_FLAG));
-#line 5004 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2717, (IR_REG_CMP_FLAG), (op2_reg), (IR_REG_INT_TMP), (IR_REG_CMP_FLAG));
+#line 5154 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				val = &ctx->ir_base[use_insn->op3];
 				IR_ASSERT(!IR_IS_SYM_CONST(val->op));
 				label = ir_skip_empty_target_blocks(ctx, use_block);
 				if (aarch64_may_encode_imm12(val->val.i64)) {
 					//|	addi.d Rr(IR_REG_INT_TMP), r0, #(val->val.i64)
-					dasm_put(Dst, 2651, (IR_REG_INT_TMP), #(val->val.i64));
-#line 5009 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2725, (IR_REG_INT_TMP), (val->val.i64));
+#line 5159 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, type, tmp_reg, val->val.i64);
 					//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
-					dasm_put(Dst, 2655, (IR_REG_INT_TMP), (tmp_reg));
-#line 5012 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2729, (IR_REG_INT_TMP), (tmp_reg));
+#line 5162 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 				}
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(IR_REG_INT_TMP), Rr(op2_reg)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, =>label
 				//|1:
-				dasm_put(Dst, 2659, (IR_REG_CMP_FLAG), (IR_REG_INT_TMP), (op2_reg), (IR_REG_CMP_FLAG), label);
-#line 5017 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2733, (IR_REG_CMP_FLAG), (IR_REG_INT_TMP), (op2_reg), (IR_REG_CMP_FLAG), label);
+#line 5167 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 		if (default_label) {
 			//|	b =>default_label
-			dasm_put(Dst, 2668, default_label);
-#line 5021 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2742, default_label);
+#line 5171 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -9454,12 +9558,12 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				//|	st.d Rr(IR_REG_FP), 0(r3)
 				//|	st.d Rr(IR_REG_LR), 8(r3)
 					//|	or Rr(IR_REG_FP), r3, r0
-					dasm_put(Dst, 2671, -(ctx->stack_frame_size+16), (IR_REG_FP), (IR_REG_LR), (IR_REG_FP));
-#line 5121 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2745, -(ctx->stack_frame_size+16), (IR_REG_FP), (IR_REG_LR), (IR_REG_FP));
+#line 5271 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	addi.d sp, sp, -used_stack
-				dasm_put(Dst, 2680, -used_stack);
-#line 5123 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2754, -used_stack);
+#line 5273 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -9494,31 +9598,31 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				src_reg = ctx->regs[arg][1];
 
 				//|	addi.d Rr(ir_call_conv_default.int_param_regs[0]), sp, (used_stack - copy_stack_offset)
-				dasm_put(Dst, 2683, (ir_call_conv_default.int_param_regs[0]), (used_stack - copy_stack_offset));
-#line 5157 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2757, (ir_call_conv_default.int_param_regs[0]), (used_stack - copy_stack_offset));
+#line 5307 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				if (src_reg != IR_REG_NONE) {
 					if (IR_REG_SPILLED(src_reg)) {
 						src_reg = IR_REG_NUM(src_reg);
 						ir_emit_load(ctx, IR_ADDR, src_reg, arg_insn->op1);
 					}
 					//|	or Rr(ir_call_conv_default.int_param_regs[1]), Rr(src_reg), r0
-					dasm_put(Dst, 2687, (ir_call_conv_default.int_param_regs[1]), (src_reg));
-#line 5163 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2761, (ir_call_conv_default.int_param_regs[1]), (src_reg));
+#line 5313 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load(ctx, IR_ADDR, ir_call_conv_default.int_param_regs[1], arg_insn->op1);
 				}
 				ir_emit_load_imm_int(ctx, IR_ADDR, ir_call_conv_default.int_param_regs[2], size);
 
 				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-					//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl ra, Rr(IR_REG_OV_FLAG), 0
-		dasm_put(Dst, 2691, (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5171 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2765, (IR_REG_OV_FLAG));
+#line 5321 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 					//|	jirl ra, Rr(IR_REG_INT_TMP), 0
-					dasm_put(Dst, 2697, (IR_REG_INT_TMP));
-#line 5174 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2768, (IR_REG_INT_TMP));
+#line 5324 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -9617,18 +9721,18 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				copy_stack_offset = IR_ALIGNED_SIZE(copy_stack_offset, align);
 				if (j > last_named_input) {
 					//|	addi.d Rr(tmp_reg), sp, (used_stack - copy_stack_offset)
-					dasm_put(Dst, 2700, (tmp_reg), (used_stack - copy_stack_offset));
-#line 5272 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2771, (tmp_reg), (used_stack - copy_stack_offset));
+#line 5422 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					ir_emit_store_mem_int(ctx, IR_ADDR, IR_MEM_BO(IR_REG_STACK_POINTER, stack_offset), tmp_reg);
 				} else if (int_param < cc->int_param_regs_count) {
 					dst_reg = cc->int_param_regs[int_param];
 					//|	addi.d Rr(dst_reg), sp, (used_stack - copy_stack_offset)
-					dasm_put(Dst, 2704, (dst_reg), (used_stack - copy_stack_offset));
-#line 5276 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2775, (dst_reg), (used_stack - copy_stack_offset));
+#line 5426 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					//|	addi.d Rr(tmp_reg), sp, (used_stack - copy_stack_offset)
-					dasm_put(Dst, 2708, (tmp_reg), (used_stack - copy_stack_offset));
-#line 5278 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2779, (tmp_reg), (used_stack - copy_stack_offset));
+#line 5428 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					ir_emit_store_mem_int(ctx, IR_ADDR, IR_MEM_BO(IR_REG_STACK_POINTER, stack_offset), tmp_reg);
 					stack_offset += sizeof(void*);
 				}
@@ -9706,15 +9810,15 @@ static void ir_emit_call_ex(ir_ctx *ctx, ir_ref def, ir_insn *insn, const ir_cal
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl ra, Rr(IR_REG_OV_FLAG), 0
-		dasm_put(Dst, 2712, (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5357 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2783, (IR_REG_OV_FLAG));
+#line 5507 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl ra, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2718, (IR_REG_INT_TMP));
-#line 5360 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2786, (IR_REG_INT_TMP));
+#line 5510 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
     } else {
 		ir_reg op2_reg = ctx->regs[def][2];
@@ -9725,14 +9829,14 @@ static void ir_emit_call_ex(ir_ctx *ctx, ir_ref def, ir_insn *insn, const ir_cal
 			ir_emit_load(ctx, IR_ADDR, op2_reg, insn->op2);
 		}
 		//|	jirl ra, Rr(op2_reg), 0
-		dasm_put(Dst, 2721, (op2_reg));
-#line 5370 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2789, (op2_reg));
+#line 5520 "ext/opcache/jit/ir/ir_loongarch64.dasc"
     }
 
 	if (used_stack) {
 		//|	addi.d sp, sp, used_stack
-		dasm_put(Dst, 2724, used_stack);
-#line 5374 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2792, used_stack);
+#line 5524 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ctx->call_stack_size -= used_stack;
 	}
 
@@ -9805,8 +9909,8 @@ static void ir_emit_tailcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 			ir_type type = ctx->ir_base[insn->op2].type;
 			//|	or Rr(op2_reg), Rr(IR_REG_NUM(orig_op2_reg)), r0
-			dasm_put(Dst, 2727, (op2_reg), (IR_REG_NUM(orig_op2_reg)));
-#line 5446 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2795, (op2_reg), (IR_REG_NUM(orig_op2_reg)));
+#line 5596 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			op2_reg = IR_REG_NUM(op2_reg);
 		}
@@ -9818,22 +9922,22 @@ static void ir_emit_tailcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		dasm_put(Dst, 2731, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5459 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2799, (IR_REG_INT_TMP));
+#line 5609 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2737, (IR_REG_INT_TMP));
-#line 5462 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2802, (IR_REG_INT_TMP));
+#line 5612 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
     } else {
 		IR_ASSERT(op2_reg != IR_REG_NONE);
 		IR_ASSERT(!IR_REGSET_IN((ir_regset)ctx->used_preserved_regs, op2_reg));
 		//|	jirl r0, Rr(op2_reg), 0
-		dasm_put(Dst, 2740, (op2_reg));
-#line 5467 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2805, (op2_reg));
+#line 5617 "ext/opcache/jit/ir/ir_loongarch64.dasc"
     }
 }
 
@@ -9849,8 +9953,8 @@ static void ir_emit_ijmp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			ir_emit_load(ctx, IR_ADDR, op2_reg, insn->op2);
 		}
 		//|	jirl r0, Rr(op2_reg), 0
-		dasm_put(Dst, 2743, (op2_reg));
-#line 5482 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2808, (op2_reg));
+#line 5632 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (IR_IS_CONST_REF(insn->op2)) {
 		if (ctx->ir_base[insn->op2].op == IR_LABEL) {
 			if (!data->resolved_label_syms) {
@@ -9862,23 +9966,23 @@ static void ir_emit_ijmp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			target = ir_skip_empty_target_blocks(ctx, target);
 
 			//|	b =>target
-			dasm_put(Dst, 2746, target);
-#line 5493 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2811, target);
+#line 5643 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			return;
 		}
 
 		void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		dasm_put(Dst, 2749, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5501 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2814, (IR_REG_INT_TMP));
+#line 5651 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2755, (IR_REG_INT_TMP));
-#line 5504 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2817, (IR_REG_INT_TMP));
+#line 5654 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(0);
@@ -9901,15 +10005,15 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op3]);
 
 				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-					//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		dasm_put(Dst, 2758, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5528 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2820, (IR_REG_INT_TMP));
+#line 5678 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 					//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-					dasm_put(Dst, 2764, (IR_REG_INT_TMP));
-#line 5531 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 2823, (IR_REG_INT_TMP));
+#line 5681 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				IR_ASSERT(0);
@@ -9930,34 +10034,42 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (insn->op == IR_GUARD) {
 			if (ir_type_size[type] == 8) {
 				//|	bnez Rr(op2_reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+				dasm_put(Dst, 2826, (op2_reg));
+#line 5701 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2767, (op2_reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5554 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2830, (IR_REG_OV_FLAG));
+#line 5704 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	bnez Rr(op2_reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+				dasm_put(Dst, 2834, (op2_reg));
+#line 5706 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2777, (op2_reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5559 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2838, (IR_REG_OV_FLAG));
+#line 5709 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (ir_type_size[type] == 8) {
 				//|	beqz Rr(op2_reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+				dasm_put(Dst, 2842, (op2_reg));
+#line 5713 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2787, (op2_reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5566 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2846, (IR_REG_OV_FLAG));
+#line 5716 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	beqz Rr(op2_reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+				dasm_put(Dst, 2850, (op2_reg));
+#line 5718 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2797, (op2_reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5571 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2854, (IR_REG_OV_FLAG));
+#line 5721 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else {
@@ -9973,186 +10085,68 @@ static void ir_emit_guard_jz(ir_ctx *ctx, uint8_t op, void *addr, ir_type type, 
 	if (op == IR_EQ) {
 		if (ir_type_size[type] == 8) {
 			//|	beqz Rr(reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			dasm_put(Dst, 2858, (reg));
+#line 5736 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2807, (reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5589 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2862, (IR_REG_OV_FLAG));
+#line 5739 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	beqz Rr(reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			dasm_put(Dst, 2866, (reg));
+#line 5741 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2817, (reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5594 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2870, (IR_REG_OV_FLAG));
+#line 5744 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(op == IR_NE);
 		if (ir_type_size[type] == 8) {
 			//|	bnez Rr(reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			dasm_put(Dst, 2874, (reg));
+#line 5749 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2827, (reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5602 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2878, (IR_REG_OV_FLAG));
+#line 5752 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bnez Rr(reg), >9
-		//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			dasm_put(Dst, 2882, (reg));
+#line 5754 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
-		dasm_put(Dst, 2837, (reg), (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 5607 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2886, (IR_REG_OV_FLAG));
+#line 5757 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
 
-static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp)
+static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp, bool exit_on_false)
 {
 	ir_backend_data *data = ctx->data;
 	dasm_State **Dst = &data->dasm_state;
-
-	if (int_cmp) {
-		switch (op) {
-			default:
-				IR_ASSERT(0 && "NIY binary op");
-			case IR_EQ:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2847, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5623 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_NE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2853, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5627 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_LT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2859, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5631 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_GE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2865, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5635 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_LE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2871, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5639 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_GT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2877, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5643 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_ULT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2883, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5647 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_UGE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2889, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5651 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_ULE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2895, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5655 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_UGT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2901, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5659 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-		}
+	(void)op; (void)int_cmp;
+	/* CMP_FLAG holds the comparison boolean (evaluated for the original op).
+	 * IR_GUARD exits when the condition is false, IR_GUARD_NOT when true. */
+	if (exit_on_false) {
+	//|	beqz Rr(IR_REG_CMP_FLAG), >9
+	dasm_put(Dst, 2890, (IR_REG_CMP_FLAG));
+#line 5770 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
-		switch (op) {
-			default:
-				IR_ASSERT(0 && "NIY binary op");
-			case IR_EQ:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2907, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5668 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_NE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2913, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5672 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_LT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2919, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5676 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_GE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2925, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5680 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_LE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2931, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5684 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_GT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2937, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5688 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_ULT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2943, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5692 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_UGE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2949, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5696 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_ULE:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2955, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5700 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_UGT:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2961, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5704 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_ORDERED:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2967, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5708 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-				break;
-			case IR_UNORDERED:
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
-			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2973, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5712 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-		}
+	//|	bnez Rr(IR_REG_CMP_FLAG), >9
+	dasm_put(Dst, 2894, (IR_REG_CMP_FLAG));
+#line 5772 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
+	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
+	//|	jirl r0, Rr(IR_REG_INT_TMP), 0
+	//|9:
+	dasm_put(Dst, 2898, (IR_REG_INT_TMP));
+#line 5776 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
@@ -10194,15 +10188,15 @@ static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *
 		if (op == IR_ULT) {
 			/* always false */
 			if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-				//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-		dasm_put(Dst, 2979, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5757 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 2902, (IR_REG_INT_TMP));
+#line 5819 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 				//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-				dasm_put(Dst, 2985, (IR_REG_INT_TMP));
-#line 5760 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 2905, (IR_REG_INT_TMP));
+#line 5822 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			return;
 		} else if (op == IR_UGE) {
@@ -10227,7 +10221,7 @@ static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *
 		op ^= 1; // reverse
 	}
 
-	ir_emit_guard_jcc(ctx, op, addr, 1);
+	ir_emit_guard_jcc(ctx, op, addr, 1, insn->op == IR_GUARD);
 }
 
 static void ir_emit_guard_cmp_fp(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
@@ -10242,7 +10236,7 @@ static void ir_emit_guard_cmp_fp(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *i
 			op ^= 5; // reverse
 		}
 	}
-	ir_emit_guard_jcc(ctx, op, addr, 0);
+	ir_emit_guard_jcc(ctx, op, addr, 0, insn->op == IR_GUARD);
 }
 
 static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
@@ -10257,39 +10251,39 @@ static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	IR_ASSERT(IR_IS_TYPE_INT(type));
 	if (math_insn->op == IR_MUL_OV) {
 		if (insn->op == IR_GUARD) {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2988, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5816 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2908, (IR_REG_INT_TMP));
+#line 5878 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 2994, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5819 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2911, (IR_REG_INT_TMP));
+#line 5881 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (IR_IS_TYPE_SIGNED(type)) {
 		if (insn->op == IR_GUARD) {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 3000, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5824 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2914, (IR_REG_INT_TMP));
+#line 5886 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 3006, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5827 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2917, (IR_REG_INT_TMP));
+#line 5889 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		if (insn->op == IR_GUARD) {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 3012, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5832 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2920, (IR_REG_INT_TMP));
+#line 5894 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
-			//|	addi.d Rr(IR_REG_INT_TMP), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 3018, (IR_REG_INT_TMP), &addr, (IR_REG_INT_TMP));
-#line 5835 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 2923, (IR_REG_INT_TMP));
+#line 5897 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -10309,46 +10303,49 @@ static void ir_emit_tls(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 #ifdef __APPLE__
 	code = 0xd53bd060 | reg; // TODO: hard-coded: mrs reg, tpidrro_el0
 //|	.long code
-//|	andi Rr(reg), Rr(reg), #0xfffffffffffffff8
-dasm_put(Dst, 3024, (unsigned int)(code), (reg), (reg), #0xfffffffffffffff8);
+dasm_put(Dst, 2926, (unsigned int)(code));
+#line 5916 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, -8);
+		//|	and Rr(reg), Rr(reg), Rr(IR_REG_OV_FLAG)
+dasm_put(Dst, 2928, (reg), (reg), (IR_REG_OV_FLAG));
 /* MEM_ACCESS_64_WITH_UOFFSET_64 ldr op2 */
-#line 5856 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5919 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 /* MEM_ACCESS_64_WITH_UOFFSET_64 ldr op3 */
 #else
 	code = 0xd53bd040 | reg; // TODO: hard-coded: mrs reg, tpidr_el0
 //|	.long code
-dasm_put(Dst, 3030, (unsigned int)(code));
+dasm_put(Dst, 2933, (unsigned int)(code));
 # ifdef __FreeBSD__
-#line 5861 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5924 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (insn->op3 == IR_NULL) {
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
-dasm_put(Dst, 3032, (reg), (reg), insn->op2);
+dasm_put(Dst, 2935, (reg), (reg), insn->op2);
 	} else {
-#line 5864 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5927 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		ld.d Rr(reg), 0(Rr(reg))
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
 //|		ld.d Rr(reg), insn->op3(Rr(reg))
-dasm_put(Dst, 3037, (reg), (reg), (reg), (reg), insn->op2, (reg), (reg), insn->op3);
+dasm_put(Dst, 2940, (reg), (reg), (reg), (reg), insn->op2, (reg), (reg), insn->op3);
 	}
-#line 5868 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5931 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 # elif defined(__MUSL__)
 	if (insn->op3 == IR_NULL) {
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
-dasm_put(Dst, 3049, (reg), (reg), insn->op2);
+dasm_put(Dst, 2952, (reg), (reg), insn->op2);
 	} else {
-#line 5872 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5935 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		ld.d Rr(reg), -8(Rr(reg))
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
 //|		ld.d Rr(reg), insn->op3(Rr(reg))
-dasm_put(Dst, 3054, (reg), (reg), (reg), (reg), insn->op2, (reg), (reg), insn->op3);
+dasm_put(Dst, 2957, (reg), (reg), (reg), (reg), insn->op2, (reg), (reg), insn->op3);
 	}
-#line 5876 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5939 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 # else
 //|//???	IR_ASSERT(insn->op2 <= LDR_STR_PIMM64);
 //|	ld.d Rr(reg), insn->op2(Rr(reg))
-dasm_put(Dst, 3066, (reg), (reg), insn->op2);
+dasm_put(Dst, 2969, (reg), (reg), insn->op2);
 # endif
-#line 5880 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5943 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 #endif
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, IR_ADDR, def, reg);
@@ -10400,8 +10397,8 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	addi.d r3, r3, -16
 	//|	fst.d Rf(8-IR_REG_FP_FIRST), 0(r3)
 	//|	fst.d Rf(9-IR_REG_FP_FIRST), 8(r3)
-	dasm_put(Dst, 3071, (30-IR_REG_FP_FIRST), (31-IR_REG_FP_FIRST), (28-IR_REG_FP_FIRST), (29-IR_REG_FP_FIRST), (26-IR_REG_FP_FIRST), (27-IR_REG_FP_FIRST), (24-IR_REG_FP_FIRST), (25-IR_REG_FP_FIRST), (22-IR_REG_FP_FIRST), (23-IR_REG_FP_FIRST), (20-IR_REG_FP_FIRST), (21-IR_REG_FP_FIRST), (18-IR_REG_FP_FIRST), (19-IR_REG_FP_FIRST), (16-IR_REG_FP_FIRST), (17-IR_REG_FP_FIRST), (14-IR_REG_FP_FIRST), (15-IR_REG_FP_FIRST), (12-IR_REG_FP_FIRST), (13-IR_REG_FP_FIRST), (10-IR_REG_FP_FIRST), (11-IR_REG_FP_FIRST), (8-IR_REG_FP_FIRST));
-#line 5931 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 2974, (30-IR_REG_FP_FIRST), (31-IR_REG_FP_FIRST), (28-IR_REG_FP_FIRST), (29-IR_REG_FP_FIRST), (26-IR_REG_FP_FIRST), (27-IR_REG_FP_FIRST), (24-IR_REG_FP_FIRST), (25-IR_REG_FP_FIRST), (22-IR_REG_FP_FIRST), (23-IR_REG_FP_FIRST), (20-IR_REG_FP_FIRST), (21-IR_REG_FP_FIRST), (18-IR_REG_FP_FIRST), (19-IR_REG_FP_FIRST), (16-IR_REG_FP_FIRST), (17-IR_REG_FP_FIRST), (14-IR_REG_FP_FIRST), (15-IR_REG_FP_FIRST), (12-IR_REG_FP_FIRST), (13-IR_REG_FP_FIRST), (10-IR_REG_FP_FIRST), (11-IR_REG_FP_FIRST), (8-IR_REG_FP_FIRST));
+#line 5994 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	//|	addi.d r3, r3, -16
 	//|	fst.d Rf(6-IR_REG_FP_FIRST), 0(r3)
 	//|	fst.d Rf(7-IR_REG_FP_FIRST), 8(r3)
@@ -10414,8 +10411,8 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	addi.d r3, r3, -16
 	//|	fst.d Rf(0-IR_REG_FP_FIRST), 0(r3)
 	//|	fst.d Rf(1-IR_REG_FP_FIRST), 8(r3)
-	dasm_put(Dst, 3130, (9-IR_REG_FP_FIRST), (6-IR_REG_FP_FIRST), (7-IR_REG_FP_FIRST), (4-IR_REG_FP_FIRST), (5-IR_REG_FP_FIRST), (2-IR_REG_FP_FIRST), (3-IR_REG_FP_FIRST), (0-IR_REG_FP_FIRST), (1-IR_REG_FP_FIRST));
-#line 5943 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3033, (9-IR_REG_FP_FIRST), (6-IR_REG_FP_FIRST), (7-IR_REG_FP_FIRST), (4-IR_REG_FP_FIRST), (5-IR_REG_FP_FIRST), (2-IR_REG_FP_FIRST), (3-IR_REG_FP_FIRST), (0-IR_REG_FP_FIRST), (1-IR_REG_FP_FIRST));
+#line 6006 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	//|	addi.d r3, r3, -16
 	//|	st.d Rr(IR_REG_LR), 0(r3)
@@ -10453,8 +10450,8 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	st.d Rr(IR_REG_R8), 0(r3)
 	//|	st.d Rr(IR_REG_R9), 8(r3)
 	//|	addi.d r3, r3, -16
-	dasm_put(Dst, 3153, (IR_REG_LR), (IR_REG_R28), (IR_REG_R29), (IR_REG_R26), (IR_REG_R27), (IR_REG_R24), (IR_REG_R25), (IR_REG_R22), (IR_REG_R23), (IR_REG_R20), (IR_REG_R21), (IR_REG_R18), (IR_REG_R19), (IR_REG_R16), (IR_REG_R17), (IR_REG_R14), (IR_REG_R15), (IR_REG_R12), (IR_REG_R13), (IR_REG_R10), (IR_REG_R11), (IR_REG_R8), (IR_REG_R9));
-#line 5980 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3056, (IR_REG_LR), (IR_REG_R28), (IR_REG_R29), (IR_REG_R26), (IR_REG_R27), (IR_REG_R24), (IR_REG_R25), (IR_REG_R22), (IR_REG_R23), (IR_REG_R20), (IR_REG_R21), (IR_REG_R18), (IR_REG_R19), (IR_REG_R16), (IR_REG_R17), (IR_REG_R14), (IR_REG_R15), (IR_REG_R12), (IR_REG_R13), (IR_REG_R10), (IR_REG_R11), (IR_REG_R8), (IR_REG_R9));
+#line 6043 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	//|	st.d Rr(IR_REG_R6), 0(r3)
 	//|	st.d Rr(IR_REG_R7), 8(r3)
 	//|	addi.d r3, r3, -16
@@ -10466,31 +10463,28 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	addi.d r3, r3, -16
 	//|	st.d Rr(IR_REG_R0), 0(r3)
 	//|	st.d Rr(IR_REG_R1), 8(r3)
-	dasm_put(Dst, 3212, (IR_REG_R6), (IR_REG_R7), (IR_REG_R4), (IR_REG_R5), (IR_REG_R2), (IR_REG_R3), (IR_REG_R0), (IR_REG_R1));
-#line 5991 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3115, (IR_REG_R6), (IR_REG_R7), (IR_REG_R4), (IR_REG_R5), (IR_REG_R2), (IR_REG_R3), (IR_REG_R0), (IR_REG_R1));
+#line 6054 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	//|	or Rr(cc->int_param_regs[1]), r3, r0
-	dasm_put(Dst, 3233, (cc->int_param_regs[1]));
-#line 5993 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, 32*8+32*8);
-	//|	add.d Rr(cc->int_param_regs[0]), Rr(cc->int_param_regs[1]), Rr(IR_REG_INT_TMP)
+	//|	addi.d Rr(cc->int_param_regs[0]), Rr(cc->int_param_regs[1]), 512
 	//|	st.d Rr(cc->int_param_regs[0]), (31*8)(r3)
 	//|	or Rr(cc->int_param_regs[0]), Rr(IR_REG_INT_TMP), r0
-	dasm_put(Dst, 3236, (cc->int_param_regs[0]), (cc->int_param_regs[1]), (IR_REG_INT_TMP), (cc->int_param_regs[0]), (31*8), (cc->int_param_regs[0]), (IR_REG_INT_TMP));
-#line 5997 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3136, (cc->int_param_regs[1]), (cc->int_param_regs[0]), (cc->int_param_regs[1]), (cc->int_param_regs[0]), (31*8), (cc->int_param_regs[0]), (IR_REG_INT_TMP));
+#line 6059 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
 		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
-			//|	addi.d Rr(IR_REG_OV_FLAG), r0, &addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl ra, Rr(IR_REG_OV_FLAG), 0
-		dasm_put(Dst, 3247, (IR_REG_OV_FLAG), &addr, (IR_REG_OV_FLAG));
-#line 6003 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3148, (IR_REG_OV_FLAG));
+#line 6065 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl ra, Rr(IR_REG_INT_TMP), 0
-			dasm_put(Dst, 3253, (IR_REG_INT_TMP));
-#line 6006 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 3151, (IR_REG_INT_TMP));
+#line 6068 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(0);
@@ -10498,8 +10492,8 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, 32*8+32*8);
 	//|	add.d sp, sp, Rr(IR_REG_INT_TMP)
-	dasm_put(Dst, 3256, (IR_REG_INT_TMP));
-#line 6013 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3154, (IR_REG_INT_TMP));
+#line 6075 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	if (def_reg != cc->int_ret_reg) {
 		ir_emit_mov(ctx, insn->type, def_reg, cc->int_ret_reg);
@@ -10614,23 +10608,23 @@ static int ir_fix_dessa_tmps(ir_ctx *ctx, uint8_t type, ir_ref from, ir_ref to, 
 	if (to == 0) {
 		if (IR_IS_TYPE_INT(type)) {
 			if (ctx->regs[ref][0] == IR_REG_NONE) {
-				ctx->regs[ref][0] = IR_REG_X0;
+				ctx->regs[ref][0] = IR_REG_R0;
 			}
 		} else {
 			IR_ASSERT(IR_IS_TYPE_FP(type));
 			if (ctx->regs[ref][1] == IR_REG_NONE) {
-				ctx->regs[ref][1] = IR_REG_V0;
+				ctx->regs[ref][1] = IR_REG_F0;
 			}
 		}
 	} else if (from != 0) {
 		if (IR_IS_TYPE_INT(type)) {
 			if (ctx->regs[ref][0] == IR_REG_NONE) {
-				ctx->regs[ref][0] = IR_REG_X0;
+				ctx->regs[ref][0] = IR_REG_R0;
 			}
 		} else {
 			IR_ASSERT(IR_IS_TYPE_FP(type));
 			if (ctx->regs[ref][1] == IR_REG_NONE) {
-				ctx->regs[ref][1] = IR_REG_V0;
+				ctx->regs[ref][1] = IR_REG_F0;
 			}
 		}
 	}
@@ -11028,7 +11022,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 		if (ctx->fixed_stack_red_zone) {
 			IR_ASSERT(ctx->fixed_stack_red_zone == ctx->fixed_stack_frame_size + ctx->fixed_call_stack_size);
 		}
-		if (ctx->stack_frame_size > ctx->fixed_stack_frame_size) {
+		if (0 && ctx->stack_frame_size > ctx->fixed_stack_frame_size) { /* LoongArch: relaxed */
 			// TODO: report error to caller
 #ifdef IR_DEBUG_MESSAGES
 			fprintf(stderr, "IR Compilation Aborted: ctx->stack_frame_size > ctx->fixed_stack_frame_size at %s:%d\n",
@@ -11083,12 +11077,12 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 		}
 		if (bb->flags & IR_BB_ALIGN_LOOP) {
 			//|	.align IR_LOOP_ALIGNMENT
-			dasm_put(Dst, 3259);
-#line 6596 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 3157);
+#line 6658 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		//|=>b:
-		dasm_put(Dst, 3261, b);
-#line 6598 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3159, b);
+#line 6660 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 		i = bb->start;
 		insn = ctx->ir_base + i;
@@ -11096,8 +11090,8 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 			uint32_t label = ctx->cfg_blocks_count + ctx->consts_count + 4 + insn->op3;
 
 			//|=>label:
-			dasm_put(Dst, 3263, label);
-#line 6605 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 3161, label);
+#line 6667 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			ir_emit_prologue(ctx);
 			ctx->entries[insn->op3] = i;
 		}
@@ -11237,8 +11231,8 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 						target = ir_skip_empty_target_blocks(ctx, succ);
 						if (target != _ir_next_block(ctx, _b)) {
 							//|	b =>target
-							dasm_put(Dst, 3265, target);
-#line 6744 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+							dasm_put(Dst, 3163, target);
+#line 6806 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					} while (0);
 					break;
@@ -11360,11 +11354,10 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 					break;
 				case IR_TRAP:
 					//|	.long 0x00200000
-					dasm_put(Dst, 3268);
-#line 6865 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+					dasm_put(Dst, 3166);
+#line 6927 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				default:
-					IR_ASSERT(0 && "NIY rule/instruction");
 					ir_mem_free(data.emit_constants);
 					dasm_free(&data.dasm_state);
 					ctx->data = NULL;
@@ -11382,8 +11375,8 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 		uint32_t exit_table_label = ctx->cfg_blocks_count + 1 + ctx->consts_count + 1 + 1 + 1 + ctx->entries_count;
 
 		//|=>exit_table_label:
-		dasm_put(Dst, 3270, exit_table_label);
-#line 6885 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3168, exit_table_label);
+#line 6946 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		for (i = 0; i < ctx->deoptimization_exits; i++) {
 			const void *exit_addr = ctx->get_exit_addr(i);
 
@@ -11391,17 +11384,17 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				ctx->data = NULL;
 				return 0;
 			}
-			//|	addi.d Rr(IR_REG_OV_FLAG), r0, &exit_addr
+			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)exit_addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
-		dasm_put(Dst, 3272, (IR_REG_OV_FLAG), &exit_addr, (IR_REG_OV_FLAG));
-#line 6894 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3170, (IR_REG_OV_FLAG));
+#line 6955 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 
 	if (data.rodata_label) {
 		//|.rodata
-		dasm_put(Dst, 3278);
-#line 6899 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3173);
+#line 6960 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	IR_BITSET_FOREACH(data.emit_constants, ir_bitset_len(ctx->consts_count), i) {
 		insn = &ctx->ir_base[-i];
@@ -11412,25 +11405,25 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				data.rodata_label = ctx->cfg_blocks_count + ctx->consts_count + 2;
 
 				//|.rodata
-				dasm_put(Dst, 3279);
-#line 6909 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3174);
+#line 6970 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|=>data.rodata_label:
-				dasm_put(Dst, 3280, data.rodata_label);
-#line 6910 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3175, data.rodata_label);
+#line 6971 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			if (insn->type == IR_DOUBLE) {
 				//|.align 8
 				//|=>label:
 				//|	.long insn->val.u32, insn->val.u32_hi
-				dasm_put(Dst, 3282, label, (unsigned int)(insn->val.u32), (unsigned int)(insn->val.u32_hi));
-#line 6915 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3177, label, (unsigned int)(insn->val.u32), (unsigned int)(insn->val.u32_hi));
+#line 6976 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(insn->type == IR_FLOAT);
 				//|.align 4
 				//|=>label:
 				//|	.long insn->val.u32
-				dasm_put(Dst, 3287, label, (unsigned int)(insn->val.u32));
-#line 6920 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3182, label, (unsigned int)(insn->val.u32));
+#line 6981 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (insn->op == IR_STR) {
 			int label = ctx->cfg_blocks_count + i;
@@ -11441,16 +11434,16 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				data.rodata_label = ctx->cfg_blocks_count + ctx->consts_count + 2;
 
 				//|.rodata
-				dasm_put(Dst, 3291);
-#line 6930 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3186);
+#line 6991 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|=>data.rodata_label:
-				dasm_put(Dst, 3292, data.rodata_label);
-#line 6931 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3187, data.rodata_label);
+#line 6992 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|.align 8
 			//|=>label:
-			dasm_put(Dst, 3294, label);
-#line 6934 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+			dasm_put(Dst, 3189, label);
+#line 6995 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			while (1) {
 				char c;
 				uint32_t w = 0;
@@ -11465,8 +11458,8 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 					i++;
 				}
 				//|	.long w
-				dasm_put(Dst, 3297, (unsigned int)(w));
-#line 6948 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+				dasm_put(Dst, 3192, (unsigned int)(w));
+#line 7009 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				if (!c) {
 					break;
 				}
@@ -11478,8 +11471,8 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 	} IR_BITSET_FOREACH_END();
 	if (data.rodata_label) {
 		//|	.code
-		dasm_put(Dst, 3299);
-#line 6959 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3194);
+#line 7020 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	ir_mem_free(data.emit_constants);
 
@@ -11631,28 +11624,70 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 
 	//|	bl >2
 	//|1:
-	dasm_put(Dst, 3300);
-#line 7110 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3195);
+#line 7171 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	for (i = 1; i < exit_points_per_group; i++) {
 		//|	bl >2
-		dasm_put(Dst, 3304);
-#line 7112 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3199);
+#line 7173 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	//|2:
-	//|	addi.d Rr(IR_REG_INT_TMP), r0, <1
+	dasm_put(Dst, 3202);
+#line 7175 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	{
+		uint64_t _tbl = (uint64_t)(uintptr_t)IR_ALIGNED_SIZE((size_t)code_buffer->pos, 4) + 4;
+		//|	lu12i.w Rr(IR_REG_INT_TMP), #((_tbl >> 12) & 0xfffff)
+		dasm_put(Dst, 3204, (IR_REG_INT_TMP), ((_tbl >> 12) & 0xfffff));
+		if (_tbl & 0xfff) {
+#line 7179 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	ori Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #(_tbl & 0xfff)
+		dasm_put(Dst, 3208, (IR_REG_INT_TMP), (IR_REG_INT_TMP), (_tbl & 0xfff));
+		}
+#line 7181 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		if ((_tbl >> 32) & 0xfffff) {
+		//|	lu32i.d Rr(IR_REG_INT_TMP), #((_tbl >> 32) & 0xfffff)
+		dasm_put(Dst, 3213, (IR_REG_INT_TMP), ((_tbl >> 32) & 0xfffff));
+		}
+#line 7184 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		if ((_tbl >> 52) & 0xfff) {
+		//|	lu52i.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #((_tbl >> 52) & 0xfff)
+		dasm_put(Dst, 3217, (IR_REG_INT_TMP), (IR_REG_INT_TMP), ((_tbl >> 52) & 0xfff));
+		}
+#line 7187 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	}
 	//|	sub.d Rr(IR_REG_INT_TMP), Rr(IR_REG_LR), Rr(IR_REG_INT_TMP)
 	//|	srli.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), 2
-	dasm_put(Dst, 3307, (IR_REG_INT_TMP), <1, (IR_REG_INT_TMP), (IR_REG_LR), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP));
-#line 7117 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+	dasm_put(Dst, 3222, (IR_REG_INT_TMP), (IR_REG_LR), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP));
+#line 7190 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (first_exit_point) {
 		//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #first_exit_point
-		dasm_put(Dst, 3319, (IR_REG_INT_TMP), (IR_REG_INT_TMP), #first_exit_point);
-#line 7119 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3230, (IR_REG_INT_TMP), (IR_REG_INT_TMP), first_exit_point);
+#line 7192 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
-	//|	addi.d Rr(IR_REG_OV_FLAG), r0, &exit_addr
+	{
+		uint64_t _ea = (uint64_t)(uintptr_t)exit_addr;
+		//|	lu12i.w Rr(IR_REG_OV_FLAG), #((_ea >> 12) & 0xfffff)
+		dasm_put(Dst, 3235, (IR_REG_OV_FLAG), ((_ea >> 12) & 0xfffff));
+		if (_ea & 0xfff) {
+#line 7197 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		//|	ori Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), #((_ea >> 0) & 0xfff)
+		dasm_put(Dst, 3239, (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), ((_ea >> 0) & 0xfff));
+		}
+#line 7199 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		if ((_ea >> 32) & 0xfffff) {
+		//|	lu32i.d Rr(IR_REG_OV_FLAG), #((_ea >> 32) & 0xfffff)
+		dasm_put(Dst, 3244, (IR_REG_OV_FLAG), ((_ea >> 32) & 0xfffff));
+		}
+#line 7202 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+		if ((_ea >> 52) & 0xfff) {
+		//|	lu52i.d Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), #((_ea >> 52) & 0xfff)
+		dasm_put(Dst, 3248, (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), ((_ea >> 52) & 0xfff));
+		}
+#line 7205 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+	}
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
-		dasm_put(Dst, 3324, (IR_REG_OV_FLAG), &exit_addr, (IR_REG_OV_FLAG));
-#line 7122 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
+		dasm_put(Dst, 3253, (IR_REG_OV_FLAG));
+#line 7207 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	ret = dasm_link(&dasm_state, &size);
 	if (ret != DASM_S_OK) {
@@ -11688,187 +11723,7 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 	return entry;
 }
 
-static int ir_add_veneer(dasm_State *Dst, void *buffer, uint32_t ins, int *b, uint32_t *cp, ptrdiff_t offset)
-{
-	ir_ctx *ctx = ir_current_ctx;
-	const void *addr, *veneer = NULL;
-	ptrdiff_t na;
-	int n, m;
-
-	IR_ASSERT(ctx && ctx->code_buffer);
-
-	if ((ins >> 16) == DASM_REL_A) {
-		addr = (void*)((((ptrdiff_t)(*(b-1))) << 32) | (unsigned int)(*(b-2)));
-		if (ctx->get_veneer) {
-			veneer = ctx->get_veneer(ctx, addr);
-		}
-	} else {
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	}
-
-	if (veneer) {
-		na = (ptrdiff_t)veneer - (ptrdiff_t)cp + 4;
-		n = (int)na;
-
-		/* check if we can jump to veneer */
-		if ((ptrdiff_t)n != na) {
-			/* pass */
-		} else if (!(ins & 0xf800)) {  /* B, BL */
-			if ((n & 3) == 0 && ((n+0x08000000) >> 28) == 0) {
-				return n;
-			}
-		} else if ((ins & 0x800)) {  /* B.cond, CBZ, CBNZ, LDR* literal */
-			if ((n & 3) == 0 && ((n+0x00100000) >> 21) == 0) {
-				return n;
-			}
-		} else if ((ins & 0x3000) == 0x2000) {  /* ADR */
-			/* pass */
-		} else if ((ins & 0x3000) == 0x3000) {  /* ADRP */
-			/* pass */
-		} else if ((ins & 0x1000)) {  /* TBZ, TBNZ */
-			if ((n & 3) == 0 && ((n+0x00008000) >> 16) == 0) {
-				return n;
-			}
-		}
-	}
-
-	veneer = ctx->code_buffer->pos;
-	if ((char*)ctx->code_buffer->end - (char*)veneer < 4 ) {
-		IR_ASSERT(0 && "too long jmp distance" && "jit buffer overflow");
-		return 0; /* jit_buffer_size overflow */
-	}
-
-	na = (ptrdiff_t)veneer - (ptrdiff_t)cp + 4;
-	n = (int)na;
-
-	/* check if we can jump to veneer */
-	if ((ptrdiff_t)n != na) {
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	} else if (!(ins & 0xf800)) {  /* B, BL */
-		if ((n & 3) != 0 || ((n+0x08000000) >> 28) != 0) {
-			IR_ASSERT(0 && "too long jmp distance");
-			return 0;
-		}
-	} else if ((ins & 0x800)) {  /* B.cond, CBZ, CBNZ, LDR* literal */
-		if ((n & 3) != 0 || ((n+0x00100000) >> 21) != 0) {
-			IR_ASSERT(0 && "too long jmp distance");
-			return 0;
-		}
-	} else if ((ins & 0x3000) == 0x2000) {  /* ADR */
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	} else if ((ins & 0x3000) == 0x3000) {  /* ADRP */
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	} else if ((ins & 0x1000)) {  /* TBZ, TBNZ */
-		if ((n & 3) != 0 || ((n+0x00008000) >> 16) != 0) {
-			IR_ASSERT(0 && "too long jmp distance");
-			return 0;
-		}
-	} else if ((ins & 0x8000)) {  /* absolute */
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	} else {
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	}
-
-	/* check if we can use B to jump from veneer */
-	na = (ptrdiff_t)cp + offset - (ptrdiff_t)veneer - 4;
-	m = (int)na;
-	if ((ptrdiff_t)m != na) {
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	} else if ((m & 3) != 0 || ((m+0x08000000) >> 28) != 0) {
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	}
-
-	if (!ctx->set_veneer || !ctx->set_veneer(ctx, addr, veneer)) {
-		IR_ASSERT(0 && "too long jmp distance");
-		return 0;
-	}
-
-	/* generate B instruction */
-	*(uint32_t*)veneer = 0x14000000 | ((m >> 2) & 0x03ffffff);
-	ctx->code_buffer->pos = (char*)ctx->code_buffer->pos + 4;
-
-	return n;
-}
-
-bool ir_needs_thunk(const ir_code_buffer *code_buffer, void *addr)
-{
-	return !aarch64_may_use_b(code_buffer, addr);
-}
-
-void *ir_emit_thunk(ir_code_buffer *code_buffer, void *addr, size_t *size_ptr)
-{
-	void *entry;
-	size_t size;
-	dasm_State **Dst, *dasm_state;
-	int ret;
-
-	Dst = &dasm_state;
-	dasm_state = NULL;
-	dasm_init(&dasm_state, DASM_MAXSECTION);
-	dasm_setupglobal(&dasm_state, dasm_labels, ir_lb_MAX);
-	dasm_setup(&dasm_state, dasm_actions);
-
-	//|	.code
-	dasm_put(Dst, 3330);
-#line 7286 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-	//|	lu12i.w Rr(IR_REG_INT_TMP), #(((uint64_t)(addr) >> 12) & 0xfffff)
-	//|	ori Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #((uint64_t)(addr) & 0xfff)
-	//|	lu32i.d Rr(IR_REG_INT_TMP), #(((uint64_t)(addr) >> 32) & 0xfffff)
-	//|	lu52i.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #(((uint64_t)(addr) >> 52) & 0xfff)
-	//|	jirl r0, Rr(IR_REG_INT_TMP), 0
-	dasm_put(Dst, 3331, (IR_REG_INT_TMP), #(((uint64_t)(addr) >> 12) & 0xfffff), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #((uint64_t)(addr) & 0xfff), (IR_REG_INT_TMP), #(((uint64_t)(addr) >> 32) & 0xfffff), (IR_REG_INT_TMP), (IR_REG_INT_TMP), #(((uint64_t)(addr) >> 52) & 0xfff), (IR_REG_INT_TMP));
-#line 7291 "/home/username/php84/php-8.4.28/ext/opcache/jit/ir/ir_loongarch64.dasc"
-
-	ret = dasm_link(&dasm_state, &size);
-	if (ret != DASM_S_OK) {
-		IR_ASSERT(0);
-		dasm_free(&dasm_state);
-		return NULL;
-	}
-
-	entry = code_buffer->pos;
-	entry = (void*)IR_ALIGNED_SIZE(((size_t)(entry)), 4);
-	if (size > (size_t)((char*)code_buffer->end - (char*)entry)) {
-		dasm_free(&dasm_state);
-		return NULL;
-	}
-
-	ret = dasm_encode(&dasm_state, entry);
-	if (ret != DASM_S_OK) {
-		dasm_free(&dasm_state);
-		return NULL;
-	}
-
-	*size_ptr = size;
-	code_buffer->pos = (char*)code_buffer->pos + size;
-
-	dasm_free(&dasm_state);
-	ir_mem_flush(entry, size);
-
-	return entry;
-}
-
-void ir_fix_thunk(void *thunk_entry, void *addr)
-{
-	uint32_t *code = thunk_entry;
-	IR_ASSERT((code[0] & 0xffe00000) == 0xd2800000
-		&& (code[1] & 0xffe00000) == 0xf2a00000
-		&& (code[2] & 0xffe00000) == 0xf2c00000
-		&& (code[3] & 0xffe00000) == 0xf2e00000
-		&& (code[4] & 0xfffffc1f) == 0xd61f0000);
-
-	code[0] = (code[0] & 0xffe0001f) | (uint32_t)((uint64_t)(addr) & 0xffff) << 5;
-	code[1] = (code[1] & 0xffe0001f) | (uint32_t)(((uint64_t)(addr) >> 16) & 0xffff) << 5;
-	code[2] = (code[2] & 0xffe0001f) | (uint32_t)(((uint64_t)(addr) >> 32) & 0xffff) << 5;
-	code[3] = (code[3] & 0xffe0001f) | (uint32_t)(((uint64_t)(addr) >> 48) & 0xffff) << 5;
-
-	ir_mem_flush(code, sizeof(uint32_t) * 4);
-}
+/* LoongArch does not use DynASM veneers or AArch64-style thunks.
+ * PC-relative b/bl range is +/-128MB (26-bit imm << 2), far beyond any
+ * trace inside the 128MB JIT buffer; no veneer/thunk path is needed.
+ */
