@@ -14,6 +14,7 @@
  # define DASM_ADD_VENEER ir_add_veneer
  # include "dynasm/dasm_arm64.h"
 +#elif defined(IR_TARGET_LOONGARCH64)
++/* LoongArch does not use DynASM veneers: no DASM_ADD_VENEER is defined. */
 +# include "dynasm/dasm_proto.h"
 +# include "dynasm/dasm_loongarch64.h"
  #else
