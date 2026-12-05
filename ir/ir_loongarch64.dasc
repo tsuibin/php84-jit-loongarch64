@@ -2542,9 +2542,13 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 //	|	ASM_REG_REG_REG_OP sub.d, type, def_reg, def_reg, tmp_reg
 
 	|	sub.d Rr(tmp_reg), r0, Rr(def_reg)
-	|	andi Rr(def_reg), Rr(def_reg), #mask
-	|	andi Rr(tmp_reg), Rr(tmp_reg), #mask
+	/* andi is zero-extended ui12; a power-of-two mask > 0xfff (e.g. 8191)
+	 * would be silently truncated. Load the full mask into a register. */
+	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (int64_t)mask);
+	|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
+	|	and Rr(tmp_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 	|	slt Rr(tmp_reg), Rr(tmp_reg), r0
+	/* mask is no longer needed, IR_REG_INT_TMP is free for reuse here */
 	|	sub.d Rr(IR_REG_INT_TMP), r0, Rr(def_reg)
 	|	and Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 	|	xor Rr(IR_REG_INT_TMP), Rr(tmp_reg), r0
@@ -4494,8 +4498,12 @@ static void ir_emit_alloca(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			op2_reg = IR_REG_NUM(op2_reg);
 			ir_emit_load(ctx, type, op2_reg, insn->op2);
 		}
+		IR_ASSERT(alignment <= 16);
 		|	addi.d Rr(def_reg), Rr(op2_reg), #(alignment-1)
-		|	andi Rr(def_reg), Rr(def_reg), #(~(alignment-1))
+		/* andi is zero-extended ui12; ~(alignment-1) for alignment > 16
+		 * would be truncated. Load the full mask into a register. */
+		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (uint64_t)~(uint64_t)(alignment-1));
+		|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 		|	sub.d sp, sp, Rr(def_reg);
 	}
 	if (def_reg != IR_REG_NONE) {
