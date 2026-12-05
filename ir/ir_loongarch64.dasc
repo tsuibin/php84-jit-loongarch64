@@ -164,12 +164,16 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	}
 |.endmacro
 
-/* 32-bit IR ops follow AArch64 w-register semantics: the result is
- * zero-extended to GRLEN. LoongArch .w computes 32 bits but sign-extends,
- * so explicitly zero-extend bits[31:0] with bstrpick.d afterwards. */
+/* 32-bit IR representation by signedness:
+ *   IR_I32 -> register holds the sign-extended 32-bit result
+ *   IR_U32 -> register holds the zero-extended 32-bit result
+ * LoongArch .w already sign-extends, so I32 needs no extra normalization;
+ * U32 additionally clears bits[63:32] with bstrpick.d. */
 |.macro ASM_ADD_REG, type, dst, src1, src2
 ||	if (ir_type_size[type] == 8) {
 |		add.d Rr(dst), Rr(src1), Rr(src2)
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
+|		add.w Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
 |		add.w Rr(dst), Rr(src1), Rr(src2)
 |		bstrpick.d Rr(dst), Rr(dst), 31, 0
@@ -179,6 +183,8 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 |.macro ASM_SUB_REG, type, dst, src1, src2
 ||	if (ir_type_size[type] == 8) {
 |		sub.d Rr(dst), Rr(src1), Rr(src2)
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
+|		sub.w Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
 |		sub.w Rr(dst), Rr(src1), Rr(src2)
 |		bstrpick.d Rr(dst), Rr(dst), 31, 0
@@ -188,6 +194,8 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 |.macro ASM_MUL_REG, type, dst, src1, src2
 ||	if (ir_type_size[type] == 8) {
 |		mul.d Rr(dst), Rr(src1), Rr(src2)
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
+|		mul.w Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
 |		mul.w Rr(dst), Rr(src1), Rr(src2)
 |		bstrpick.d Rr(dst), Rr(dst), 31, 0
@@ -199,7 +207,6 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 |		or Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
 |		or Rr(dst), Rr(src1), Rr(src2)
-|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -208,7 +215,6 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 |		and Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
 |		and Rr(dst), Rr(src1), Rr(src2)
-|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -217,7 +223,6 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 |		xor Rr(dst), Rr(src1), Rr(src2)
 ||	} else {
 |		xor Rr(dst), Rr(src1), Rr(src2)
-|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -227,6 +232,14 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 
 |.macro ASM_REG_REG_REG_REG_OP, op, type, dst, src1, src2, src3
 ||	IR_ASSERT(0 && "4-operand op not supported on LoongArch");
+|.endmacro
+
+/* DynASM loongarch64 has no integer msub encoding. msub rd,rj,rk,ra computes
+ * ra - rj*rk; emit it as mul + sub using IR_REG_INT_TMP as the product temp.
+ * Normalization follows ASM_MUL_REG/ASM_SUB_REG (signedness-aware). */
+|.macro ASM_MSUB, type, dst, quot, op2, op1
+|	ASM_MUL_REG, type, IR_REG_INT_TMP, quot, op2
+|	ASM_SUB_REG, type, dst, op1, IR_REG_INT_TMP
 |.endmacro
 
 /* LoongArch immediate operands differ by opcode class. DynASM macro
@@ -269,9 +282,13 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	if (ir_type_size[type] == 8) {
 ||		IR_ASSERT((uint64_t)(val) <= 63);
 |		slli.d Rr(dst), Rr(src1), #(val)
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		slli.w Rr(dst), Rr(src1), #(val)
 ||	} else {
 ||		IR_ASSERT((uint64_t)(val) <= 31);
 |		slli.w Rr(dst), Rr(src1), #(val)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -279,9 +296,13 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	if (ir_type_size[type] == 8) {
 ||		IR_ASSERT((uint64_t)(val) <= 63);
 |		srli.d Rr(dst), Rr(src1), #(val)
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		srli.w Rr(dst), Rr(src1), #(val)
 ||	} else {
 ||		IR_ASSERT((uint64_t)(val) <= 31);
 |		srli.w Rr(dst), Rr(src1), #(val)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -289,9 +310,12 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	if (ir_type_size[type] == 8) {
 ||		IR_ASSERT((uint64_t)(val) <= 63);
 |		srai.d Rr(dst), Rr(src1), #(val)
-||	} else {
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
 ||		IR_ASSERT((uint64_t)(val) <= 31);
 |		srai.w Rr(dst), Rr(src1), #(val)
+||	} else {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+||		IR_ASSERT(0 && "IR_SAR on unsigned 32-bit type");
 ||	}
 |.endmacro
 
@@ -299,9 +323,13 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	if (ir_type_size[type] == 8) {
 ||		IR_ASSERT((uint64_t)(val) <= 63);
 |		rotri.d Rr(dst), Rr(src1), #(val)
+||	} else if (IR_IS_TYPE_SIGNED(type)) {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		rotri.w Rr(dst), Rr(src1), #(val)
 ||	} else {
 ||		IR_ASSERT((uint64_t)(val) <= 31);
 |		rotri.w Rr(dst), Rr(src1), #(val)
+|		bstrpick.d Rr(dst), Rr(dst), 31, 0
 ||	}
 |.endmacro
 
@@ -2309,14 +2337,14 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 ||	} else {
 |		div.w Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 ||	}
-					|	ASM_REG_REG_REG_REG_OP msub, type, def_reg, tmp_reg, op2_reg, op1_reg
+					|	ASM_MSUB, type, def_reg, tmp_reg, op2_reg, op1_reg
 				} else {
 					||	if (ir_type_size[type] == 8) {
 |		div.du Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 ||	} else {
 |		div.wu Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 ||	}
-					|	ASM_REG_REG_REG_REG_OP msub, type, def_reg, tmp_reg, op2_reg, op1_reg
+					|	ASM_MSUB, type, def_reg, tmp_reg, op2_reg, op1_reg
 				}
 				break;
 			case IR_OR:
