@@ -158,11 +158,79 @@ static bool aarch64_may_encode_addr_offset(int64_t offset, uint32_t type_size)
 ||	IR_ASSERT(0 && "4-operand op not supported on LoongArch");
 |.endmacro
 
-|.macro ASM_REG_REG_IMM_OP, op, type, dst, src1, val
+/* LoongArch immediate operands differ by opcode class. DynASM macro
+ * parameters are tokens, so split by semantic class instead of comparing
+ * the `op` token as a string. */
+|.macro ASM_ADD_IMM, type, dst, src1, val
+||	IR_ASSERT((int64_t)(val) >= -2048 && (int64_t)(val) <= 2047);
 ||	if (ir_type_size[type] == 8) {
 |		addi.d Rr(dst), Rr(src1), #(val)
 ||	} else {
 |		addi.w Rr(dst), Rr(src1), #(val)
+||	}
+|.endmacro
+
+|.macro ASM_SUB_IMM, type, dst, src1, val
+||	IR_ASSERT(-(int64_t)(val) >= -2048 && -(int64_t)(val) <= 2047);
+||	if (ir_type_size[type] == 8) {
+|		addi.d Rr(dst), Rr(src1), #(-(int64_t)(val))
+||	} else {
+|		addi.w Rr(dst), Rr(src1), #(-(int64_t)(val))
+||	}
+|.endmacro
+
+|.macro ASM_OR_IMM, type, dst, src1, val
+||	IR_ASSERT((uint64_t)(val) <= 0xfff);
+|		ori Rr(dst), Rr(src1), #(val)
+|.endmacro
+
+|.macro ASM_AND_IMM, type, dst, src1, val
+||	IR_ASSERT((uint64_t)(val) <= 0xfff);
+|		andi Rr(dst), Rr(src1), #(val)
+|.endmacro
+
+|.macro ASM_XOR_IMM, type, dst, src1, val
+||	IR_ASSERT((uint64_t)(val) <= 0xfff);
+|		xori Rr(dst), Rr(src1), #(val)
+|.endmacro
+
+|.macro ASM_SHL_IMM, type, dst, src1, val
+||	if (ir_type_size[type] == 8) {
+||		IR_ASSERT((uint64_t)(val) <= 63);
+|		slli.d Rr(dst), Rr(src1), #(val)
+||	} else {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		slli.w Rr(dst), Rr(src1), #(val)
+||	}
+|.endmacro
+
+|.macro ASM_SHR_IMM, type, dst, src1, val
+||	if (ir_type_size[type] == 8) {
+||		IR_ASSERT((uint64_t)(val) <= 63);
+|		srli.d Rr(dst), Rr(src1), #(val)
+||	} else {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		srli.w Rr(dst), Rr(src1), #(val)
+||	}
+|.endmacro
+
+|.macro ASM_SAR_IMM, type, dst, src1, val
+||	if (ir_type_size[type] == 8) {
+||		IR_ASSERT((uint64_t)(val) <= 63);
+|		srai.d Rr(dst), Rr(src1), #(val)
+||	} else {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		srai.w Rr(dst), Rr(src1), #(val)
+||	}
+|.endmacro
+
+|.macro ASM_ROR_IMM, type, dst, src1, val
+||	if (ir_type_size[type] == 8) {
+||		IR_ASSERT((uint64_t)(val) <= 63);
+|		rotri.d Rr(dst), Rr(src1), #(val)
+||	} else {
+||		IR_ASSERT((uint64_t)(val) <= 31);
+|		rotri.w Rr(dst), Rr(src1), #(val)
 ||	}
 |.endmacro
 
@@ -2192,43 +2260,43 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_ADD:
-				|	ASM_REG_REG_IMM_OP add, type, def_reg, op1_reg, val
+				|	ASM_ADD_IMM, type, def_reg, op1_reg, val
 				break;
 			case IR_ADD_OV:
-				|	ASM_REG_REG_IMM_OP add, type, def_reg, op1_reg, val
+				|	ASM_ADD_IMM, type, def_reg, op1_reg, val
 				|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), r0
 				break;
 			case IR_SUB:
-				|	ASM_REG_REG_IMM_OP sub, type, def_reg, op1_reg, val
+				|	ASM_SUB_IMM, type, def_reg, op1_reg, val
 				break;
 			case IR_SUB_OV:
-				|	ASM_REG_REG_IMM_OP sub, type, def_reg, op1_reg, val
+				|	ASM_SUB_IMM, type, def_reg, op1_reg, val
 				|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), r0
 				break;
 			case IR_OR:
 				if (ir_type_size[type] == 8) {
 					uint64_t val = ctx->ir_base[op2].val.u64;
-					|	ASM_REG_REG_IMM_OP orr, type, def_reg, op1_reg, val
+					|	ASM_OR_IMM, type, def_reg, op1_reg, val
 				} else {
-					|	ASM_REG_REG_IMM_OP orr, type, def_reg, op1_reg, val
+					|	ASM_OR_IMM, type, def_reg, op1_reg, val
 				}
 				break;
 			case IR_AND:
 				if (ir_type_size[type] == 8) {
 					uint64_t val = ctx->ir_base[op2].val.u64;
-					|	ASM_REG_REG_IMM_OP and, type, def_reg, op1_reg, val
+					|	ASM_AND_IMM, type, def_reg, op1_reg, val
 				} else {
-					|	ASM_REG_REG_IMM_OP and, type, def_reg, op1_reg, val
+					|	ASM_AND_IMM, type, def_reg, op1_reg, val
 				}
 				break;
 			case IR_XOR:
 				if (ir_type_size[type] == 8) {
 					uint64_t val = ctx->ir_base[op2].val.u64;
-					|	ASM_REG_REG_IMM_OP eor, type, def_reg, op1_reg, val
+					|	ASM_XOR_IMM, type, def_reg, op1_reg, val
 				} else {
-					|	ASM_REG_REG_IMM_OP eor, type, def_reg, op1_reg, val
+					|	ASM_XOR_IMM, type, def_reg, op1_reg, val
 				}
 				break;
 		}
@@ -2366,19 +2434,19 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			default:
 				IR_ASSERT(0 && "NIY binary op");
 			case IR_ADD:
-				|	ASM_REG_REG_IMM_OP add, type, reg, reg, val->i32
+				|	ASM_ADD_IMM, type, reg, reg, val->i32
 				break;
 			case IR_SUB:
-				|	ASM_REG_REG_IMM_OP sub, type, reg, reg, val->i32
+				|	ASM_SUB_IMM, type, reg, reg, val->i32
 				break;
 			case IR_OR:
-				|	ASM_REG_REG_IMM_OP orr, type, reg, reg, val->i32
+				|	ASM_OR_IMM, type, reg, reg, val->i32
 				break;
 			case IR_AND:
-				|	ASM_REG_REG_IMM_OP and, type, reg, reg, val->i32
+				|	ASM_AND_IMM, type, reg, reg, val->i32
 				break;
 			case IR_XOR:
-				|	ASM_REG_REG_IMM_OP eor, type, reg, reg, val->i32
+				|	ASM_XOR_IMM, type, reg, reg, val->i32
 				break;
 		}
 	} else {
@@ -2433,15 +2501,15 @@ static void ir_emit_mul_div_mod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (shift == 1) {
 			|	ASM_REG_REG_REG_OP add.d, type, def_reg, op1_reg, op1_reg
 		} else {
-			|	ASM_REG_REG_IMM_OP lsl, type, def_reg, op1_reg, shift
+			|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 		}
 	} else if (insn->op == IR_DIV) {
 		uint32_t shift = IR_LOG2(ctx->ir_base[insn->op2].val.u64);
-		|	ASM_REG_REG_IMM_OP lsr, type, def_reg, op1_reg, shift
+		|	ASM_SHR_IMM, type, def_reg, op1_reg, shift
 	} else {
 		IR_ASSERT(insn->op == IR_MOD);
 		uint64_t mask = ctx->ir_base[insn->op2].val.u64 - 1;
-		|	ASM_REG_REG_IMM_OP and, type, def_reg, op1_reg, mask
+		|	ASM_AND_IMM, type, def_reg, op1_reg, mask
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -2535,10 +2603,10 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 	}
 
-//	|	ASM_REG_REG_IMM_OP asr, type, tmp_reg, def_reg, (ir_type_size[type]*8-1)
-//	|	ASM_REG_REG_IMM_OP lsr, type, tmp_reg, tmp_reg, (ir_type_size[type]*8-shift)
+//	|	ASM_SAR_IMM, type, tmp_reg, def_reg, (ir_type_size[type]*8-1)
+//	|	ASM_SHR_IMM, type, tmp_reg, tmp_reg, (ir_type_size[type]*8-shift)
 //	|	ASM_REG_REG_REG_OP add.d, type, def_reg, def_reg, tmp_reg
-//	|	ASM_REG_REG_IMM_OP and, type, def_reg, def_reg, mask
+//	|	ASM_AND_IMM, type, def_reg, def_reg, mask
 //	|	ASM_REG_REG_REG_OP sub.d, type, def_reg, def_reg, tmp_reg
 
 	|	sub.d Rr(tmp_reg), r0, Rr(def_reg)
@@ -2706,7 +2774,7 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			} else if (ir_type_size[type] == 2) {
 				|	bstrins.d Rr(def_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
 			} else {
-				|	ASM_REG_REG_IMM_OP lsl, type, def_reg, op1_reg, shift
+				|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 			}
 			break;
 		case IR_SHR:
@@ -2715,7 +2783,7 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			} else if (ir_type_size[type] == 2) {
 				|	bstrpick.d Rr(def_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
 			} else {
-				|	ASM_REG_REG_IMM_OP lsr, type, def_reg, op1_reg, shift
+				|	ASM_SHR_IMM, type, def_reg, op1_reg, shift
 			}
 			break;
 		case IR_SAR:
@@ -2724,7 +2792,7 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			} else if (ir_type_size[type] == 2) {
 				|	bstrpick.d Rr(def_reg), Rr(op1_reg), #(16-1), #shift
 			} else {
-				|	ASM_REG_REG_IMM_OP asr, type, def_reg, op1_reg, shift
+				|	ASM_SAR_IMM, type, def_reg, op1_reg, shift
 			}
 			break;
 		case IR_ROL:
@@ -2758,7 +2826,7 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				|	slli.d Rr(IR_REG_INT_TMP), Rr(op1_reg), (16-shift)
 				|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 			} else {
-				|	ASM_REG_REG_IMM_OP ror, type, def_reg, op1_reg, shift
+				|	ASM_ROR_IMM, type, def_reg, op1_reg, shift
 			}
 			break;
 	}
