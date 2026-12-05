@@ -3530,11 +3530,11 @@ IR_ALWAYS_INLINE ir_mem IR_MEM(ir_reg base, int32_t offset, ir_reg index, int32_
 		((offset) + (int32_t)sizeof(void*) * 2) : \
 		((offset) + ctx->call_stack_size))
 
-#define B_IMM           (1<<27)        // signed imm26 * 4
+#define B_IMM           (1<<17)        /* LoongArch conditional branch simm16 << 2 (+/-128KB) */
 #define ADR_IMM         (1<<20)        // signed imm21
 #define ADRP_IMM        (1LL<<32)      // signed imm21 * 4096
 
-static bool aarch64_may_use_b(const ir_code_buffer *code_buffer, const void *addr)
+static bool ir_may_use_direct_branch(const ir_code_buffer *code_buffer, const void *addr)
 {
 	if (code_buffer) {
 		if (addr >= code_buffer->start && (char*)addr < (char*)code_buffer->end) {
@@ -3548,35 +3548,7 @@ static bool aarch64_may_use_b(const ir_code_buffer *code_buffer, const void *add
 	return 0;
 }
 
-#if 0
-static bool aarch64_may_use_adr(ir_code_buffer *code_buffer, const void *addr)
-{
-	if (code_buffer) {
-		if (addr >= code_buffer->start && (char*)addr < (char*)code_buffer->end) {
-			return (((char*)code_buffer->end - (char*)code_buffer->start) < ADR_IMM);
-		} else if ((char*)addr >= (char*)code_buffer->end) {
-			return (((char*)addr - (char*)code_buffer->start) < ADR_IMM);
-		} else if (addr < code_buffer->start) {
-			return (((char*)code_buffer->end - (char*)addr) < ADR_IMM);
-		}
-	}
-	return 0;
-}
 
-static bool aarch64_may_use_adrp(ir_code_buffer *code_buffer, const void *addr)
-{
-	if (code_buffer) {
-		if (addr >= code_buffer->start && (char*)addr < (char*)code_buffer->end) {
-			return (((char*)code_buffer->end - (char*)code_buffer->start) < ADRP_IMM);
-		} else if ((char*)addr >= (char*)code_buffer->end) {
-			return (((char*)addr - (char*)code_buffer->start) < ADRP_IMM);
-		} else if (addr < code_buffer->start) {
-			return (((char*)code_buffer->end - (char*)addr) < ADRP_IMM);
-		}
-	}
-	return 0;
-}
-#endif
 
 /* LoongArch immediate encoders. These are the authoritative range checks for
  * the RA fallback decisions; the IR_ASSERTs in the macros are debug-only backstops. */
@@ -4990,27 +4962,27 @@ static void ir_emit_load_imm_int(ir_ctx *ctx, ir_type type, ir_reg reg, int64_t 
 	if ((int64_t)v >= -2048 && (int64_t)v < 2048) {
 		//|	addi.d Rr(reg), r0, #((int32_t)v)
 		dasm_put(Dst, 0, (reg), ((int32_t)v));
-#line 1518 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1490 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		return;
 	}
 	//|	lu12i.w Rr(reg), #((v >> 12) & 0xfffff)
 	dasm_put(Dst, 4, (reg), ((v >> 12) & 0xfffff));
 	if (v & 0xfff) {
-#line 1522 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1494 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	//|	ori Rr(reg), Rr(reg), #((v >> 0) & 0xfff)
 	dasm_put(Dst, 8, (reg), (reg), ((v >> 0) & 0xfff));
 	}
-#line 1524 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1496 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (((v >> 32) & 0xfffff) || (v & 0x80000000ULL)) {
 	//|	lu32i.d Rr(reg), #((v >> 32) & 0xfffff)
 	dasm_put(Dst, 13, (reg), ((v >> 32) & 0xfffff));
 	}
-#line 1527 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1499 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (((v >> 52) & 0xfff) || (v & 0x80000000ULL)) {
 	//|	lu52i.d Rr(reg), Rr(reg), #((v >> 52) & 0xfff)
 	dasm_put(Dst, 17, (reg), (reg), ((v >> 52) & 0xfff));
 	}
-#line 1530 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1502 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_load_mem_int(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem mem)
@@ -5029,39 +5001,39 @@ static void ir_emit_load_mem_int(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem m
 				case 8:
 					//|	ld.d Rr(reg), offset(Rr(base_reg))
 					dasm_put(Dst, 22, (reg), (base_reg), offset);
-#line 1547 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1519 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 4:
 					if (IR_IS_TYPE_SIGNED(type)) {
 						//|	ld.w Rr(reg), offset(Rr(base_reg))
 						dasm_put(Dst, 27, (reg), (base_reg), offset);
-#line 1551 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1523 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	ld.wu Rr(reg), offset(Rr(base_reg))
 						dasm_put(Dst, 32, (reg), (base_reg), offset);
-#line 1553 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1525 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					break;
 				case 2:
 					if (IR_IS_TYPE_SIGNED(type)) {
 						//|	ld.h Rr(reg), offset(Rr(base_reg))
 						dasm_put(Dst, 37, (reg), (base_reg), offset);
-#line 1558 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1530 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	ld.hu Rr(reg), offset(Rr(base_reg))
 						dasm_put(Dst, 42, (reg), (base_reg), offset);
-#line 1560 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1532 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					break;
 				case 1:
 					if (IR_IS_TYPE_SIGNED(type)) {
 						//|	ld.b Rr(reg), offset(Rr(base_reg))
 						dasm_put(Dst, 47, (reg), (base_reg), offset);
-#line 1565 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1537 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	ld.bu Rr(reg), offset(Rr(base_reg))
 						dasm_put(Dst, 52, (reg), (base_reg), offset);
-#line 1567 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1539 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					break;
 			}
@@ -5081,39 +5053,39 @@ static void ir_emit_load_mem_int(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem m
 		case 8:
 			//|	ldx.d Rr(reg), Rr(base_reg), Rr(index_reg)
 			dasm_put(Dst, 57, (reg), (base_reg), (index_reg));
-#line 1585 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1557 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 4:
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	ldx.w Rr(reg), Rr(base_reg), Rr(index_reg)
 				dasm_put(Dst, 62, (reg), (base_reg), (index_reg));
-#line 1589 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1561 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ldx.wu Rr(reg), Rr(base_reg), Rr(index_reg)
 				dasm_put(Dst, 67, (reg), (base_reg), (index_reg));
-#line 1591 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1563 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case 2:
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	ldx.h Rr(reg), Rr(base_reg), Rr(index_reg)
 				dasm_put(Dst, 72, (reg), (base_reg), (index_reg));
-#line 1596 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1568 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ldx.hu Rr(reg), Rr(base_reg), Rr(index_reg)
 				dasm_put(Dst, 77, (reg), (base_reg), (index_reg));
-#line 1598 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1570 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case 1:
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	ldx.b Rr(reg), Rr(base_reg), Rr(index_reg)
 				dasm_put(Dst, 82, (reg), (base_reg), (index_reg));
-#line 1603 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1575 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ldx.bu Rr(reg), Rr(base_reg), Rr(index_reg)
 				dasm_put(Dst, 87, (reg), (base_reg), (index_reg));
-#line 1605 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1577 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 	}
@@ -5128,11 +5100,11 @@ static void ir_emit_load_imm_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_ref sr
 	if (type == IR_FLOAT && insn->val.u32 == 0) {
 		//|	movgr2fr.w Rf(reg-IR_REG_FP_FIRST), r0
 		dasm_put(Dst, 92, (reg-IR_REG_FP_FIRST));
-#line 1618 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1590 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (type == IR_DOUBLE && insn->val.u64 == 0) {
 		//|	movgr2fr.d Rf(reg-IR_REG_FP_FIRST), r0
 		dasm_put(Dst, 95, (reg-IR_REG_FP_FIRST));
-#line 1620 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1592 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		/* Load the IEEE-754 bit pattern into a GP temp, then move to FP.
 		 * Avoids rodata label loads (not supported by LoongArch DynASM disp). */
@@ -5140,13 +5112,13 @@ static void ir_emit_load_imm_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_ref sr
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, insn->val.u64);
 			//|	movgr2fr.d Rf(reg-IR_REG_FP_FIRST), Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 98, (reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
-#line 1626 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1598 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			IR_ASSERT(type == IR_FLOAT);
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, insn->val.u32);
 			//|	movgr2fr.w Rf(reg-IR_REG_FP_FIRST), Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 102, (reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
-#line 1630 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1602 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -5164,12 +5136,12 @@ static void ir_emit_load_mem_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem me
 			if (type == IR_DOUBLE) {
 				//|	fld.d Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
 				dasm_put(Dst, 106, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1646 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1618 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(type == IR_FLOAT);
 				//|	fld.s Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
 				dasm_put(Dst, 111, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1649 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1621 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			index_reg = IR_REG_INT_TMP; /* reserved temporary register */
@@ -5184,12 +5156,12 @@ static void ir_emit_load_mem_fp(ir_ctx *ctx, ir_type type, ir_reg reg, ir_mem me
 	if (type == IR_DOUBLE) {
 		//|	fldx.d Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
 		dasm_put(Dst, 116, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1662 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1634 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(type == IR_FLOAT);
 		//|	fldx.s Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
 		dasm_put(Dst, 121, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1665 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1637 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5225,12 +5197,12 @@ static void ir_load_local_addr(ir_ctx *ctx, ir_reg reg, ir_ref src)
 	if (aarch64_may_encode_imm12(offset)) {
 		//|	addi.d Rr(reg), Rr(base), #offset
 		dasm_put(Dst, 126, (reg), (base), offset);
-#line 1699 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1671 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 		//|	add.d Rr(reg), Rr(base), Rr(IR_REG_INT_TMP)
 		dasm_put(Dst, 131, (reg), (base), (IR_REG_INT_TMP));
-#line 1702 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1674 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5314,22 +5286,22 @@ static void ir_emit_store_mem_int(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg 
 				case 8:
 					//|	st.d Rr(reg), offset(Rr(base_reg))
 					dasm_put(Dst, 136, (reg), (base_reg), offset);
-#line 1784 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1756 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 4:
 					//|	st.w Rr(reg), offset(Rr(base_reg))
 					dasm_put(Dst, 141, (reg), (base_reg), offset);
-#line 1787 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1759 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 2:
 					//|	st.h Rr(reg), offset(Rr(base_reg))
 					dasm_put(Dst, 146, (reg), (base_reg), offset);
-#line 1790 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1762 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				case 1:
 					//|	st.b Rr(reg), offset(Rr(base_reg))
 					dasm_put(Dst, 151, (reg), (base_reg), offset);
-#line 1793 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1765 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 			}
 			return;
@@ -5348,22 +5320,22 @@ static void ir_emit_store_mem_int(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg 
 		case 8:
 			//|	stx.d Rr(reg), Rr(base_reg), Rr(index_reg)
 			dasm_put(Dst, 156, (reg), (base_reg), (index_reg));
-#line 1810 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1782 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 4:
 			//|	stx.w Rr(reg), Rr(base_reg), Rr(index_reg)
 			dasm_put(Dst, 161, (reg), (base_reg), (index_reg));
-#line 1813 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1785 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 2:
 			//|	stx.h Rr(reg), Rr(base_reg), Rr(index_reg)
 			dasm_put(Dst, 166, (reg), (base_reg), (index_reg));
-#line 1816 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1788 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case 1:
 			//|	stx.b Rr(reg), Rr(base_reg), Rr(index_reg)
 			dasm_put(Dst, 171, (reg), (base_reg), (index_reg));
-#line 1819 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1791 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 	}
 }
@@ -5381,12 +5353,12 @@ static void ir_emit_store_mem_fp(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg r
 			if (type == IR_DOUBLE) {
 				//|	fst.d Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
 				dasm_put(Dst, 176, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1835 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1807 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(type == IR_FLOAT);
 				//|	fst.s Rf(reg-IR_REG_FP_FIRST), offset(Rr(base_reg))
 				dasm_put(Dst, 181, (reg-IR_REG_FP_FIRST), (base_reg), offset);
-#line 1838 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1810 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			index_reg = IR_REG_INT_TMP; /* reserved temporary register */
@@ -5401,12 +5373,12 @@ static void ir_emit_store_mem_fp(ir_ctx *ctx, ir_type type, ir_mem mem, ir_reg r
 	if (type == IR_DOUBLE) {
 		//|	fstx.d Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
 		dasm_put(Dst, 186, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1851 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1823 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(type == IR_FLOAT);
 		//|	fstx.s Rf(reg-IR_REG_FP_FIRST), Rr(base_reg), Rr(index_reg)
 		dasm_put(Dst, 191, (reg-IR_REG_FP_FIRST), (base_reg), (index_reg));
-#line 1854 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1826 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5434,20 +5406,20 @@ static void ir_emit_mov(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
 		if (dst == IR_REG_STACK_POINTER) {
 			//|	or r3, Rr(src), r0
 			dasm_put(Dst, 196, (src));
-#line 1880 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1852 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (src == IR_REG_STACK_POINTER) {
 			//|	or Rr(dst), r3, r0
 			dasm_put(Dst, 199, (dst));
-#line 1882 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1854 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	or Rr(dst), Rr(src), r0
 			dasm_put(Dst, 202, (dst), (src));
-#line 1884 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1856 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		//|	or Rr(dst), Rr(src), r0
 		dasm_put(Dst, 206, (dst), (src));
-#line 1887 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1859 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5459,11 +5431,11 @@ static void ir_emit_mov_ext(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
 	if (ir_type_size[type] == 8) {
 		//|	or Rr(dst), Rr(src), r0
 		dasm_put(Dst, 210, (dst), (src));
-#line 1897 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1869 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	or Rr(dst), Rr(src), r0
 		dasm_put(Dst, 214, (dst), (src));
-#line 1899 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1871 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 static void ir_emit_fp_mov(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
@@ -5474,11 +5446,11 @@ static void ir_emit_fp_mov(ir_ctx *ctx, ir_type type, ir_reg dst, ir_reg src)
 	if (ir_type_size[type] == 8) {
 		//|	fmov.d Rf(dst-IR_REG_FP_FIRST), Rf(src-IR_REG_FP_FIRST)
 		dasm_put(Dst, 218, (dst-IR_REG_FP_FIRST), (src-IR_REG_FP_FIRST));
-#line 1908 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1880 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	fmov.d Rf(dst-IR_REG_FP_FIRST), Rf(src-IR_REG_FP_FIRST)
 		dasm_put(Dst, 222, (dst-IR_REG_FP_FIRST), (src-IR_REG_FP_FIRST));
-#line 1910 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1882 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -5495,34 +5467,34 @@ static void ir_emit_prologue(ir_ctx *ctx)
 			//|	st.d Rr(IR_REG_FP), 0(r3)
 			//|	st.d Rr(IR_REG_LR), 8(r3)
 			dasm_put(Dst, 226, offset, (IR_REG_FP), (IR_REG_LR));
-#line 1925 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1897 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (aarch64_may_encode_imm12(ctx->stack_frame_size+16)) {
 			//|	addi.d sp, sp, -(ctx->stack_frame_size+16)
 			//|	st.d Rr(IR_REG_FP), 0(r3)
 			//|	st.d Rr(IR_REG_LR), 8(r3)
 			dasm_put(Dst, 233, -(ctx->stack_frame_size+16), (IR_REG_FP), (IR_REG_LR));
-#line 1929 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1901 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size+16);
 			//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
 			//|	st.d Rr(IR_REG_FP), 0(r3)
 			//|	st.d Rr(IR_REG_LR), 8(r3)
 			dasm_put(Dst, 240, (IR_REG_INT_TMP), (IR_REG_FP), (IR_REG_LR));
-#line 1934 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1906 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		//|	or Rr(IR_REG_FP), r3, r0
 		dasm_put(Dst, 247, (IR_REG_FP));
-#line 1936 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1908 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (ctx->call_stack_size) {
 			if (aarch64_may_encode_imm12(ctx->call_stack_size)) {
 				//|	addi.d sp, sp, -(ctx->call_stack_size)
 				dasm_put(Dst, 250, -(ctx->call_stack_size));
-#line 1939 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1911 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->call_stack_size);
 				//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 253, (IR_REG_INT_TMP));
-#line 1942 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1914 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else if (ctx->stack_frame_size + ctx->call_stack_size) {
@@ -5531,12 +5503,12 @@ static void ir_emit_prologue(ir_ctx *ctx)
 		} else if (aarch64_may_encode_imm12(ctx->stack_frame_size + ctx->call_stack_size)) {
 			//|	addi.d sp, sp, -(ctx->stack_frame_size + ctx->call_stack_size)
 			dasm_put(Dst, 256, -(ctx->stack_frame_size + ctx->call_stack_size));
-#line 1949 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1921 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size + ctx->call_stack_size);
 			//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 259, (IR_REG_INT_TMP));
-#line 1952 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1924 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 	if (ctx->used_preserved_regs) {
@@ -5562,19 +5534,19 @@ static void ir_emit_prologue(ir_ctx *ctx)
 						//|	st.d Rr(prev), offset(Rr(fp))
 						//|	st.d Rr(i), (offset+8)(Rr(fp))
 						dasm_put(Dst, 262, (prev), (fp), offset, (i), (fp), (offset+8));
-#line 1976 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1948 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						//|	st.d Rr(prev), offset(Rr(fp))
 						//|	st.d Rr(i), (offset+8)(Rr(fp))
 						dasm_put(Dst, 271, (prev), (fp), offset, (i), (fp), (offset+8));
-#line 1979 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1951 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 						//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 						//|	stx.d Rr(i), Rr(fp), Rr(IR_REG_INT_TMP)
 						dasm_put(Dst, 280, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i), (fp), (IR_REG_INT_TMP));
-#line 1984 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1956 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					prev = IR_REG_NONE;
 				} else {
@@ -5583,11 +5555,11 @@ static void ir_emit_prologue(ir_ctx *ctx)
 						if (aarch64_may_encode_addr_offset(offset, 8)) {
 							//|	st.d Rr(prev), offset(Rr(fp))
 							dasm_put(Dst, 292, (prev), (fp), offset);
-#line 1991 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1963 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 							offset -= sizeof(void*);
 							//|	fst.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
 							dasm_put(Dst, 297, (i-IR_REG_FP_FIRST), (fp), offset);
-#line 1993 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1965 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							offset -= sizeof(void*);
@@ -5595,7 +5567,7 @@ static void ir_emit_prologue(ir_ctx *ctx)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), -8
 							//|	fstx.d Rf(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							dasm_put(Dst, 302, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 1999 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1971 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					} else {
 						offset -= sizeof(void*) * 2;
@@ -5603,19 +5575,19 @@ static void ir_emit_prologue(ir_ctx *ctx)
 							//|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							//|	fst.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
 							dasm_put(Dst, 314, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
-#line 2005 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1977 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							//|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							//|	fst.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
 							dasm_put(Dst, 323, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
-#line 2008 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1980 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	fstx.d Rf(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 							//|	fstx.d Rf(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							dasm_put(Dst, 332, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2013 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1985 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					}
 					prev = IR_REG_NONE;
@@ -5628,24 +5600,24 @@ static void ir_emit_prologue(ir_ctx *ctx)
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	st.d Rr(prev), offset(Rr(fp))
 					dasm_put(Dst, 344, (prev), (fp), offset);
-#line 2024 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1996 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 349, (prev), (fp), (IR_REG_INT_TMP));
-#line 2027 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 1999 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				offset -= sizeof(void*);
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	fst.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 					dasm_put(Dst, 354, (prev-IR_REG_FP_FIRST), (fp), offset);
-#line 2032 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2004 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	fstx.d Rf(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 359, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2035 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2007 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -5679,19 +5651,19 @@ static void ir_emit_prologue(ir_ctx *ctx)
 							//|	st.d Rr(prev), offset(Rr(fp))
 							//|	st.d Rr(cc->int_param_regs[i]), (offset+8)(Rr(fp))
 							dasm_put(Dst, 364, (prev), (fp), offset, (cc->int_param_regs[i]), (fp), (offset+8));
-#line 2067 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2039 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							//|	st.d Rr(prev), offset(Rr(fp))
 							//|	st.d Rr(cc->int_param_regs[i]), (offset+8)(Rr(fp))
 							dasm_put(Dst, 373, (prev), (fp), offset, (cc->int_param_regs[i]), (fp), (offset+8));
-#line 2070 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2042 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 							//|	stx.d Rr(cc->int_param_regs[i]), Rr(fp), Rr(IR_REG_INT_TMP)
 							dasm_put(Dst, 382, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (cc->int_param_regs[i]), (fp), (IR_REG_INT_TMP));
-#line 2075 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2047 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 						prev = IR_REG_NONE;
 						offset += sizeof(void*) * 2;
@@ -5703,12 +5675,12 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						//|	st.d Rr(prev), offset(Rr(fp))
 						dasm_put(Dst, 394, (prev), (fp), offset);
-#line 2085 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2057 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	stx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 						dasm_put(Dst, 399, (prev), (fp), (IR_REG_INT_TMP));
-#line 2088 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2060 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					offset += sizeof(void*);
 				}
@@ -5721,12 +5693,12 @@ static void ir_emit_prologue(ir_ctx *ctx)
 					if (aarch64_may_encode_addr_offset(offset, 8)) {
 						//|	fst.d Rf(cc->fp_param_regs[i]-IR_REG_FP_FIRST), offset(Rr(fp))
 						dasm_put(Dst, 404, (cc->fp_param_regs[i]-IR_REG_FP_FIRST), (fp), offset);
-#line 2099 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2071 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	fstx.d Rf(cc->fp_param_regs[i]-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 						dasm_put(Dst, 409, (cc->fp_param_regs[i]-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2102 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2074 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					offset += 16;
 				}
@@ -5762,19 +5734,19 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 						//|	ld.d Rr(prev), offset(Rr(fp))
 						//|	ld.d Rr(i), (offset+8)(Rr(fp))
 						dasm_put(Dst, 414, (prev), (fp), offset, (i), (fp), (offset+8));
-#line 2136 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2108 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 						//|	ld.d Rr(prev), offset(Rr(fp))
 						//|	ld.d Rr(i), (offset+8)(Rr(fp))
 						dasm_put(Dst, 423, (prev), (fp), offset, (i), (fp), (offset+8));
-#line 2139 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2111 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 						//|	ldx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 						//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 						//|	ldx.d Rr(i), Rr(fp), Rr(IR_REG_INT_TMP)
 						dasm_put(Dst, 432, (prev), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i), (fp), (IR_REG_INT_TMP));
-#line 2144 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2116 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 					prev = IR_REG_NONE;
 				} else {
@@ -5783,23 +5755,23 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 						if (aarch64_may_encode_addr_offset(offset, 8)) {
 							//|	ld.d Rr(prev), offset(Rr(fp))
 							dasm_put(Dst, 444, (prev), (fp), offset);
-#line 2151 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2123 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	ldx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 							dasm_put(Dst, 449, (prev), (fp), (IR_REG_INT_TMP));
-#line 2154 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2126 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 						offset -= sizeof(void*);
 						if (aarch64_may_encode_addr_offset(offset, 8)) {
 							//|	fld.d Rf(i-IR_REG_FP_FIRST), offset(Rr(fp))
 							dasm_put(Dst, 454, (i-IR_REG_FP_FIRST), (fp), offset);
-#line 2158 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2130 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	fldx.d Rf(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							dasm_put(Dst, 459, (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2161 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2133 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					} else {
 						offset -= sizeof(void*) * 2;
@@ -5807,19 +5779,19 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 							//|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							//|	fld.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
 							dasm_put(Dst, 464, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
-#line 2167 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2139 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else if (aarch64_may_encode_addr_offset(offset + 8, 8)) {
 							//|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 							//|	fld.d Rf(i-IR_REG_FP_FIRST), (offset+8)(Rr(fp))
 							dasm_put(Dst, 473, (prev-IR_REG_FP_FIRST), (fp), offset, (i-IR_REG_FP_FIRST), (fp), (offset+8));
-#line 2170 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2142 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						} else {
 							ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 							//|	ldx.d Rr(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #8
 							//|	ldx.d Rr(i-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 							dasm_put(Dst, 482, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (i-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2175 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2147 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					}
 					prev = IR_REG_NONE;
@@ -5832,24 +5804,24 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	ld.d Rr(prev), offset(Rr(fp))
 					dasm_put(Dst, 494, (prev), (fp), offset);
-#line 2186 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2158 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	ldx.d Rr(prev), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 499, (prev), (fp), (IR_REG_INT_TMP));
-#line 2189 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2161 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				offset -= sizeof(void*);
 				if (aarch64_may_encode_addr_offset(offset, 8)) {
 					//|	fld.d Rf(prev-IR_REG_FP_FIRST), offset(Rr(fp))
 					dasm_put(Dst, 504, (prev-IR_REG_FP_FIRST), (fp), offset);
-#line 2194 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2166 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 					//|	fldx.d Rf(prev-IR_REG_FP_FIRST), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 509, (prev-IR_REG_FP_FIRST), (fp), (IR_REG_INT_TMP));
-#line 2197 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2169 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -5859,22 +5831,22 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 		if (ctx->call_stack_size || (ctx->flags2 & IR_HAS_ALLOCA)) {
 			//|	or r3, Rr(IR_REG_FP), r0
 			dasm_put(Dst, 514, (IR_REG_FP));
-#line 2205 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2177 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		/* Restore FP/LR from stack, then restore SP. */
 		//|	ld.d Rr(IR_REG_FP), 0(r3)
 		//|	ld.d Rr(IR_REG_LR), 8(r3)
 		dasm_put(Dst, 517, (IR_REG_FP), (IR_REG_LR));
-#line 2209 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2181 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (aarch64_may_encode_imm12(ctx->stack_frame_size+16)) {
 			//|	addi.d r3, r3, #(ctx->stack_frame_size+16)
 			dasm_put(Dst, 522, (ctx->stack_frame_size+16));
-#line 2211 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2183 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size+16);
 			//|	add.d r3, r3, Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 525, (IR_REG_INT_TMP));
-#line 2214 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2186 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (ctx->stack_frame_size + ctx->call_stack_size) {
 		if (ctx->fixed_stack_red_zone) {
@@ -5882,12 +5854,12 @@ static void ir_emit_epilogue(ir_ctx *ctx)
 		} else if (aarch64_may_encode_imm12(ctx->stack_frame_size + ctx->call_stack_size)) {
 			//|	addi.d r3, r3, #(ctx->stack_frame_size + ctx->call_stack_size)
 			dasm_put(Dst, 528, (ctx->stack_frame_size + ctx->call_stack_size));
-#line 2220 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2192 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size + ctx->call_stack_size);
 			//|	add.d r3, r3, Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 531, (IR_REG_INT_TMP));
-#line 2223 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2195 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -5932,7 +5904,7 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 544, (def_reg), (op1_reg), (op2_reg), (def_reg), (def_reg));
 					}
-#line 2260 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2232 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ADD_OV:
 				//|	ASM_ADD_REG, type, def_reg, op1_reg, op2_reg
@@ -5943,14 +5915,14 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 562, (def_reg), (op1_reg), (op2_reg), (def_reg), (def_reg));
 					}
-#line 2263 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2235 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				/* overflow = ((op1 ^ res) & (op2 ^ res)) < 0 */
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				//|	xor Rr(IR_REG_OV_FLAG), Rr(op2_reg), Rr(def_reg)
 				//|	and Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), Rr(IR_REG_OV_FLAG)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), r0
 				dasm_put(Dst, 570, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (op2_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG));
-#line 2268 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2240 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
 				//|	ASM_SUB_REG, type, def_reg, op1_reg, op2_reg
@@ -5961,7 +5933,7 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 596, (def_reg), (op1_reg), (op2_reg), (def_reg), (def_reg));
 					}
-#line 2271 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2243 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB_OV:
 				//|	ASM_SUB_REG, type, def_reg, op1_reg, op2_reg
@@ -5972,14 +5944,14 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 614, (def_reg), (op1_reg), (op2_reg), (def_reg), (def_reg));
 					}
-#line 2274 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2246 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				/* overflow = ((op1 ^ op2) & (op1 ^ res)) < 0 */
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(op2_reg)
 				//|	xor Rr(IR_REG_OV_FLAG), Rr(op1_reg), Rr(def_reg)
 				//|	and Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), Rr(IR_REG_OV_FLAG)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), r0
 				dasm_put(Dst, 622, (IR_REG_INT_TMP), (op1_reg), (op2_reg), (IR_REG_OV_FLAG), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), (IR_REG_OV_FLAG));
-#line 2279 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2251 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_MUL:
 				//|	ASM_MUL_REG, type, def_reg, op1_reg, op2_reg
@@ -5990,7 +5962,7 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 648, (def_reg), (op1_reg), (op2_reg), (def_reg), (def_reg));
 					}
-#line 2282 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2254 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_MUL_OV:
 				if (ir_type_size[type] == 8) {
@@ -6003,7 +5975,7 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 						//|	addi.d Rr(IR_REG_OV_FLAG), Rr(tmp_reg), 0
 						dasm_put(Dst, 656, (tmp_reg), (op1_reg), (op2_reg), (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg), (IR_REG_OV_FLAG), (tmp_reg));
-#line 2293 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2265 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						tmp_reg = ctx->regs[def][3];
 						IR_ASSERT(tmp_reg != IR_REG_NONE);
@@ -6012,7 +5984,7 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 						//|	addi.d Rr(IR_REG_OV_FLAG), Rr(tmp_reg), 0
 						dasm_put(Dst, 674, (tmp_reg), (op1_reg), (op2_reg), (def_reg), (op1_reg), (op2_reg), (tmp_reg), (tmp_reg), (IR_REG_OV_FLAG), (tmp_reg));
-#line 2300 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2272 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 				} else {
 					if (IR_IS_TYPE_SIGNED(type)) {
@@ -6023,13 +5995,13 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						//|	srai.d Rr(tmp_reg), Rr(def_reg), 31
 						//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 						dasm_put(Dst, 689, (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg));
-#line 2309 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2281 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					} else {
 						//|	mulw.d.wu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 						//|	srl.d Rr(tmp_reg), Rr(def_reg), r0
 					//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 					dasm_put(Dst, 703, (def_reg), (op1_reg), (op2_reg), (tmp_reg), (def_reg), (tmp_reg), (tmp_reg));
-#line 2313 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2285 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					}
 				}
 				break;
@@ -6039,21 +6011,21 @@ static void ir_emit_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 //|		div.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 714, (def_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2321 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2293 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.w Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 719, (def_reg), (op1_reg), (op2_reg));
 	}
-#line 2323 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2295 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 						if (ir_type_size[type] == 8) {
 //|		div.du Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 724, (def_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2327 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2299 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.wu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 729, (def_reg), (op1_reg), (op2_reg));
 	}
-#line 2329 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2301 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_MOD:
@@ -6064,11 +6036,11 @@ dasm_put(Dst, 729, (def_reg), (op1_reg), (op2_reg));
 //|		div.d Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 734, (tmp_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2338 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2310 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.w Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 739, (tmp_reg), (op1_reg), (op2_reg));
 	}
-#line 2340 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2312 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					//|	ASM_MSUB, type, def_reg, tmp_reg, op2_reg, op1_reg
 						if (ir_type_size[type] == 8) {
 					dasm_put(Dst, 744, (IR_REG_INT_TMP), (tmp_reg), (op2_reg));
@@ -6084,17 +6056,17 @@ dasm_put(Dst, 739, (tmp_reg), (op1_reg), (op2_reg));
 						} else {
 					dasm_put(Dst, 772, (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg));
 						}
-#line 2341 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2313 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 						if (ir_type_size[type] == 8) {
 //|		div.du Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 780, (tmp_reg), (op1_reg), (op2_reg));
 	} else {
-#line 2345 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2317 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		div.wu Rr(tmp_reg), Rr(op1_reg), Rr(op2_reg)
 dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 	}
-#line 2347 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2319 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					//|	ASM_MSUB, type, def_reg, tmp_reg, op2_reg, op1_reg
 						if (ir_type_size[type] == 8) {
 					dasm_put(Dst, 790, (IR_REG_INT_TMP), (tmp_reg), (op2_reg));
@@ -6110,7 +6082,7 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 						} else {
 					dasm_put(Dst, 818, (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg));
 						}
-#line 2348 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2320 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_OR:
@@ -6120,7 +6092,7 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 831, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2352 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2324 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_AND:
 				//|	ASM_AND_REG, type, def_reg, op1_reg, op2_reg
@@ -6129,7 +6101,7 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 841, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2355 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2327 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_XOR:
 				//|	ASM_XOR_REG, type, def_reg, op1_reg, op2_reg
@@ -6138,7 +6110,7 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 851, (def_reg), (op1_reg), (op2_reg));
 					}
-#line 2358 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2330 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	} else {
@@ -6156,7 +6128,7 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 861, (def_reg), (op1_reg), (val));
 					}
-#line 2369 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2341 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ADD_OV:
 				//|	ASM_ADD_IMM, type, def_reg, op1_reg, val
@@ -6166,11 +6138,11 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 871, (def_reg), (op1_reg), (val));
 					}
-#line 2372 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2344 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), r0
 				dasm_put(Dst, 876, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP));
-#line 2374 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2346 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
 				//|	ASM_SUB_IMM, type, def_reg, op1_reg, val
@@ -6180,7 +6152,7 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 889, (def_reg), (op1_reg), (-(int64_t)(val)));
 					}
-#line 2377 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2349 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB_OV:
 				//|	ASM_SUB_IMM, type, def_reg, op1_reg, val
@@ -6190,11 +6162,11 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					} else {
 				dasm_put(Dst, 899, (def_reg), (op1_reg), (-(int64_t)(val)));
 					}
-#line 2380 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2352 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|	xor Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(def_reg)
 				//|	slt Rr(IR_REG_OV_FLAG), Rr(IR_REG_INT_TMP), r0
 				dasm_put(Dst, 904, (IR_REG_INT_TMP), (op1_reg), (def_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP));
-#line 2382 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2354 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_OR:
 				if (ir_type_size[type] == 8) {
@@ -6202,12 +6174,12 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					//|	ASM_OR_IMM, type, def_reg, op1_reg, val
 						IR_ASSERT((uint64_t)(val) <= 0xfff);
 					dasm_put(Dst, 912, (def_reg), (op1_reg), (val));
-#line 2387 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2359 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					//|	ASM_OR_IMM, type, def_reg, op1_reg, val
 						IR_ASSERT((uint64_t)(val) <= 0xfff);
 					dasm_put(Dst, 917, (def_reg), (op1_reg), (val));
-#line 2389 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2361 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_AND:
@@ -6216,12 +6188,12 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					//|	ASM_AND_IMM, type, def_reg, op1_reg, val
 						IR_ASSERT((uint64_t)(val) <= 0xfff);
 					dasm_put(Dst, 922, (def_reg), (op1_reg), (val));
-#line 2395 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2367 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					//|	ASM_AND_IMM, type, def_reg, op1_reg, val
 						IR_ASSERT((uint64_t)(val) <= 0xfff);
 					dasm_put(Dst, 927, (def_reg), (op1_reg), (val));
-#line 2397 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2369 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_XOR:
@@ -6230,12 +6202,12 @@ dasm_put(Dst, 785, (tmp_reg), (op1_reg), (op2_reg));
 					//|	ASM_XOR_IMM, type, def_reg, op1_reg, val
 						IR_ASSERT((uint64_t)(val) <= 0xfff);
 					dasm_put(Dst, 932, (def_reg), (op1_reg), (val));
-#line 2403 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2375 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					//|	ASM_XOR_IMM, type, def_reg, op1_reg, val
 						IR_ASSERT((uint64_t)(val) <= 0xfff);
 					dasm_put(Dst, 937, (def_reg), (op1_reg), (val));
-#line 2405 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2377 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 		}
@@ -6283,11 +6255,11 @@ static void ir_emit_min_max_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	slt Rr(tmp), Rr(op2_reg), Rr(op1_reg)
 			dasm_put(Dst, 942, (tmp), (op2_reg), (op1_reg));
 			}
-#line 2451 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2423 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			else {
 			//|	sltu Rr(tmp), Rr(op2_reg), Rr(op1_reg)
 			dasm_put(Dst, 947, (tmp), (op2_reg), (op1_reg));
-#line 2453 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2425 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			/* want op1 if op1>=op2 else op2: cond = (op1 < op2) */
@@ -6295,24 +6267,24 @@ static void ir_emit_min_max_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	slt Rr(tmp), Rr(op1_reg), Rr(op2_reg)
 			dasm_put(Dst, 952, (tmp), (op1_reg), (op2_reg));
 			}
-#line 2459 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2431 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			else {
 			//|	sltu Rr(tmp), Rr(op1_reg), Rr(op2_reg)
 			dasm_put(Dst, 957, (tmp), (op1_reg), (op2_reg));
-#line 2461 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2433 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 		/* tmp = 0/1; negate to mask (0 or -1) */
 		//|	sub.d Rr(tmp), r0, Rr(tmp)
 		dasm_put(Dst, 962, (tmp), (tmp));
-#line 2465 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2437 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		/* def = (tmp & op1) | (~tmp & op2) */
 		//|	and Rr(def_reg), Rr(tmp), Rr(op1_reg)
 		//|	xor Rr(tmp), Rr(tmp), r0
 		//|	and Rr(tmp), Rr(tmp), Rr(op2_reg)
 		//|	or Rr(def_reg), Rr(def_reg), Rr(tmp)
 		dasm_put(Dst, 966, (def_reg), (tmp), (op1_reg), (tmp), (tmp), (tmp), (tmp), (op2_reg), (def_reg), (def_reg), (tmp));
-#line 2470 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2442 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -6329,7 +6301,7 @@ static void ir_emit_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	/* Overflow flag was computed into IR_REG_OV_FLAG by the preceding *_OV op. */
 	//|	addi.d Rr(def_reg), Rr(IR_REG_OV_FLAG), 0
 	dasm_put(Dst, 982, (def_reg), (IR_REG_OV_FLAG));
-#line 2485 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2457 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, insn->type, def, def_reg);
 	}
@@ -6358,16 +6330,16 @@ static void ir_emit_overflow_and_branch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_
 	if (reverse) {
 		//|	beq Rr(IR_REG_OV_FLAG), r0, =>true_block
 		dasm_put(Dst, 986, (IR_REG_OV_FLAG), true_block);
-#line 2512 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2484 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	bne Rr(IR_REG_OV_FLAG), r0, =>true_block
 		dasm_put(Dst, 990, (IR_REG_OV_FLAG), true_block);
-#line 2514 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2486 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (false_block) {
 		//|	b =>false_block
 		dasm_put(Dst, 994, false_block);
-#line 2517 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2489 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -6400,7 +6372,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1002, (reg), (reg), (val->i32));
 					}
-#line 2543 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2515 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
 				//|	ASM_SUB_IMM, type, reg, reg, val->i32
@@ -6410,25 +6382,25 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1012, (reg), (reg), (-(int64_t)(val->i32)));
 					}
-#line 2546 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2518 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_OR:
 				//|	ASM_OR_IMM, type, reg, reg, val->i32
 					IR_ASSERT((uint64_t)(val->i32) <= 0xfff);
 				dasm_put(Dst, 1017, (reg), (reg), (val->i32));
-#line 2549 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2521 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_AND:
 				//|	ASM_AND_IMM, type, reg, reg, val->i32
 					IR_ASSERT((uint64_t)(val->i32) <= 0xfff);
 				dasm_put(Dst, 1022, (reg), (reg), (val->i32));
-#line 2552 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2524 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_XOR:
 				//|	ASM_XOR_IMM, type, reg, reg, val->i32
 					IR_ASSERT((uint64_t)(val->i32) <= 0xfff);
 				dasm_put(Dst, 1027, (reg), (reg), (val->i32));
-#line 2555 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2527 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	} else {
@@ -6448,7 +6420,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1042, (reg), (reg), (op2_reg), (reg), (reg));
 					}
-#line 2567 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2539 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_SUB:
 				//|	ASM_SUB_REG, type, reg, reg, op2_reg
@@ -6459,7 +6431,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1060, (reg), (reg), (op2_reg), (reg), (reg));
 					}
-#line 2570 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2542 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_MUL:
 				//|	ASM_MUL_REG, type, reg, reg, op2_reg
@@ -6470,7 +6442,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1078, (reg), (reg), (op2_reg), (reg), (reg));
 					}
-#line 2573 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2545 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_OR:
 				//|	ASM_OR_REG, type, reg, reg, op2_reg
@@ -6479,7 +6451,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1091, (reg), (reg), (op2_reg));
 					}
-#line 2576 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2548 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_AND:
 				//|	ASM_AND_REG, type, reg, reg, op2_reg
@@ -6488,7 +6460,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1101, (reg), (reg), (op2_reg));
 					}
-#line 2579 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2551 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_XOR:
 				//|	ASM_XOR_REG, type, reg, reg, op2_reg
@@ -6497,7 +6469,7 @@ static void ir_emit_reg_binop_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					} else {
 				dasm_put(Dst, 1111, (reg), (reg), (op2_reg));
 					}
-#line 2582 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2554 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	}
@@ -6531,7 +6503,7 @@ static void ir_emit_mul_div_mod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1126, (def_reg), (op1_reg), (op1_reg), (def_reg), (def_reg));
 				}
-#line 2608 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2580 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 				if (ir_type_size[type] == 8) {
@@ -6544,7 +6516,7 @@ static void ir_emit_mul_div_mod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 					IR_ASSERT((uint64_t)(shift) <= 31);
 			dasm_put(Dst, 1144, (def_reg), (op1_reg), (shift), (def_reg), (def_reg));
 				}
-#line 2610 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2582 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (insn->op == IR_DIV) {
 		uint32_t shift = IR_LOG2(ctx->ir_base[insn->op2].val.u64);
@@ -6559,14 +6531,14 @@ static void ir_emit_mul_div_mod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				IR_ASSERT((uint64_t)(shift) <= 31);
 		dasm_put(Dst, 1162, (def_reg), (op1_reg), (shift), (def_reg), (def_reg));
 			}
-#line 2614 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2586 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(insn->op == IR_MOD);
 		uint64_t mask = ctx->ir_base[insn->op2].val.u64 - 1;
 		//|	ASM_AND_IMM, type, def_reg, op1_reg, mask
 			IR_ASSERT((uint64_t)(mask) <= 0xfff);
 		dasm_put(Dst, 1170, (def_reg), (op1_reg), (mask));
-#line 2618 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2590 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6605,20 +6577,20 @@ static void ir_emit_sdiv_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	srai.d Rr(sign), r0, 0
 		//|	add.d Rr(sign), r0, r0
 		dasm_put(Dst, 1175, (sign), (sign));
-#line 2655 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2627 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		/* sign = (op1 < 0) ? -1 : 0 ; use slt then negate */
 		//|	slt Rr(sign), Rr(op1_reg), r0
 		//|	sub.d Rr(sign), r0, Rr(sign)
 		dasm_put(Dst, 1180, (sign), (op1_reg), (sign), (sign));
-#line 2658 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2630 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (op2_reg != IR_REG_NONE) {
 			//|	add.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 			dasm_put(Dst, 1187, (def_reg), (op1_reg), (op2_reg));
-#line 2660 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2632 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	addi.d Rr(def_reg), Rr(op1_reg), #offset
 			dasm_put(Dst, 1192, (def_reg), (op1_reg), offset);
-#line 2662 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2634 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		/* if op1<0 (sign=-1) pick def, else pick op1: def = (sign&def)|(~sign&op1) */
 		//|	and Rr(IR_REG_INT_TMP), Rr(sign), Rr(def_reg)
@@ -6626,21 +6598,21 @@ static void ir_emit_sdiv_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	and Rr(sign), Rr(sign), Rr(op1_reg)
 		//|	or Rr(def_reg), Rr(IR_REG_INT_TMP), Rr(sign)
 		dasm_put(Dst, 1197, (IR_REG_INT_TMP), (sign), (def_reg), (sign), (sign), (sign), (sign), (op1_reg), (def_reg), (IR_REG_INT_TMP), (sign));
-#line 2668 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2640 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (ir_type_size[type] >= 4) {
 		//|	srai.d Rr(def_reg), Rr(def_reg), shift
 		dasm_put(Dst, 1213, (def_reg), (def_reg), shift);
-#line 2671 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2643 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (ir_type_size[type] == 2) {
 		//|	bstrpick.d Rr(def_reg), Rr(def_reg), #(16+shift-1), #shift
 		dasm_put(Dst, 1218, (def_reg), (def_reg), (16+shift-1), shift);
-#line 2673 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2645 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(ir_type_size[type] == 1);
 		//|	bstrpick.d Rr(def_reg), Rr(def_reg), #(8+shift-1), #shift
 		dasm_put(Dst, 1224, (def_reg), (def_reg), (8+shift-1), shift);
-#line 2676 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2648 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6684,7 +6656,7 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 	//|	sub.d Rr(tmp_reg), r0, Rr(def_reg)
 	dasm_put(Dst, 1230, (tmp_reg), (def_reg));
-#line 2718 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2690 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	/* andi is zero-extended ui12; a power-of-two mask > 0xfff (e.g. 8191)
 	 * would be silently truncated. Load the full mask into a register. */
 	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (int64_t)mask);
@@ -6692,7 +6664,7 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	and Rr(tmp_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 	//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
 	dasm_put(Dst, 1234, (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg));
-#line 2724 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2696 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	/* mask is no longer needed, IR_REG_INT_TMP is free for reuse here */
 	//|	sub.d Rr(IR_REG_INT_TMP), r0, Rr(def_reg)
 	//|	and Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
@@ -6701,7 +6673,7 @@ static void ir_emit_smod_pwr2(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	and Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), Rr(def_reg)
 	//|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 	dasm_put(Dst, 1246, (IR_REG_INT_TMP), (def_reg), (def_reg), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP));
-#line 2731 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2703 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -6735,17 +6707,17 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	andi Rr(def_reg), Rr(op1_reg), #0xff
 				//|	sll.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
 				dasm_put(Dst, 1268, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
-#line 2763 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2735 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
 		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 				//|	sll.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
 				dasm_put(Dst, 1276, (def_reg), (op1_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (op2_reg));
-#line 2767 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2739 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sll.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 1285, (def_reg), (op1_reg), (op2_reg));
-#line 2769 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2741 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SHR:
@@ -6753,17 +6725,17 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	andi Rr(def_reg), Rr(op1_reg), #0xff
 				//|	srl.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
 				dasm_put(Dst, 1290, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
-#line 2775 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2747 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
 		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 				//|	srl.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
 				dasm_put(Dst, 1298, (def_reg), (op1_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (op2_reg));
-#line 2779 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2751 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	srl.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 1307, (def_reg), (op1_reg), (op2_reg));
-#line 2781 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2753 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SAR:
@@ -6771,16 +6743,16 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
 				//|	sra.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
 				dasm_put(Dst, 1312, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
-#line 2787 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2759 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	ext.w.h Rr(def_reg), Rr(op1_reg)
 				//|	sra.d Rr(def_reg), Rr(def_reg), Rr(op2_reg)
 				dasm_put(Dst, 1320, (def_reg), (op1_reg), (def_reg), (def_reg), (op2_reg));
-#line 2790 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2762 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sra.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 1328, (def_reg), (op1_reg), (op2_reg));
-#line 2792 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2764 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROL:
@@ -6796,7 +6768,7 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	rotr.d Rr(def_reg), Rr(def_reg), Rr(tmp_reg)
 				//|	andi Rr(def_reg), Rr(def_reg), #0xff
 				dasm_put(Dst, 1333, (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (op2_reg), (def_reg), (def_reg), (tmp_reg), (def_reg), (def_reg));
-#line 2806 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2778 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
 		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
@@ -6805,21 +6777,21 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(def_reg), Rr(tmp_reg)
 				dasm_put(Dst, 1361, (def_reg), (op1_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (tmp_reg), (op2_reg), (def_reg), (def_reg), (tmp_reg));
-#line 2813 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2785 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		dasm_put(Dst, 1380, (def_reg), (def_reg), (IR_REG_OV_FLAG));
-#line 2815 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2787 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 8) {
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(op1_reg), Rr(tmp_reg)
 				dasm_put(Dst, 1385, (tmp_reg), (op2_reg), (def_reg), (op1_reg), (tmp_reg));
-#line 2818 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2790 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sub.d Rr(tmp_reg), r0, Rr(op2_reg)
 				//|	rotr.d Rr(def_reg), Rr(op1_reg), Rr(tmp_reg)
 				dasm_put(Dst, 1393, (tmp_reg), (op2_reg), (def_reg), (op1_reg), (tmp_reg));
-#line 2821 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2793 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROR:
@@ -6834,7 +6806,7 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	rotr.d Rr(def_reg), Rr(tmp_reg), Rr(op2_reg)
 				//|	andi Rr(def_reg), Rr(def_reg), #0xff
 				dasm_put(Dst, 1401, (tmp_reg), (op1_reg), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (op2_reg), (def_reg), (def_reg));
-#line 2834 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2806 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				tmp_reg = ctx->regs[def][3];
 				IR_ASSERT(tmp_reg != IR_REG_NONE);
@@ -6844,15 +6816,15 @@ static void ir_emit_shift(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	or Rr(tmp_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				//|	rotr.d Rr(def_reg), Rr(tmp_reg), Rr(op2_reg)
 				dasm_put(Dst, 1426, (tmp_reg), (op1_reg), (IR_REG_OV_FLAG), (IR_REG_INT_TMP), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (op2_reg));
-#line 2842 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2814 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		dasm_put(Dst, 1442, (def_reg), (def_reg), (IR_REG_OV_FLAG));
-#line 2844 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2816 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	rotr.d Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 1447, (def_reg), (op1_reg), (op2_reg));
-#line 2846 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2818 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 	}
@@ -6887,11 +6859,11 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (ir_type_size[type] == 1) {
 				//|	bstrins.d Rr(def_reg), Rr(op1_reg), #((8-shift)+shift-1), #shift
 				dasm_put(Dst, 1452, (def_reg), (op1_reg), ((8-shift)+shift-1), shift);
-#line 2879 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2851 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	bstrins.d Rr(def_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
 				dasm_put(Dst, 1458, (def_reg), (op1_reg), ((16-shift)+shift-1), shift);
-#line 2881 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2853 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ASM_SHL_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
@@ -6904,18 +6876,18 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						IR_ASSERT((uint64_t)(shift) <= 31);
 				dasm_put(Dst, 1474, (def_reg), (op1_reg), (shift), (def_reg), (def_reg));
 					}
-#line 2883 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2855 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SHR:
 			if (ir_type_size[type] == 1) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #((8-shift)+shift-1), #shift
 				dasm_put(Dst, 1482, (def_reg), (op1_reg), ((8-shift)+shift-1), shift);
-#line 2888 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2860 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
 				dasm_put(Dst, 1488, (def_reg), (op1_reg), ((16-shift)+shift-1), shift);
-#line 2890 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2862 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ASM_SHR_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
@@ -6928,18 +6900,18 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						IR_ASSERT((uint64_t)(shift) <= 31);
 				dasm_put(Dst, 1504, (def_reg), (op1_reg), (shift), (def_reg), (def_reg));
 					}
-#line 2892 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2864 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_SAR:
 			if (ir_type_size[type] == 1) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #(8-1), #shift
 				dasm_put(Dst, 1512, (def_reg), (op1_reg), (8-1), shift);
-#line 2897 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2869 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				//|	bstrpick.d Rr(def_reg), Rr(op1_reg), #(16-1), #shift
 				dasm_put(Dst, 1518, (def_reg), (op1_reg), (16-1), shift);
-#line 2899 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2871 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ASM_SAR_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
@@ -6952,7 +6924,7 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						IR_ASSERT((uint64_t)(shift) <= 31);
 						IR_ASSERT(0 && "IR_SAR on unsigned 32-bit type");
 					}
-#line 2901 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2873 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROL:
@@ -6962,24 +6934,24 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	sll.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 1534, (tmp_reg), (op1_reg), (8-1), (8-shift), (IR_REG_INT_TMP), (op1_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2909 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2881 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				tmp_reg = ctx->regs[def][3];
 				//|	bstrpick.d Rr(tmp_reg), Rr(op1_reg), #(16-1), #(8-shift)
 				//|	sll.d Rr(IR_REG_INT_TMP), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 1548, (tmp_reg), (op1_reg), (16-1), (8-shift), (IR_REG_INT_TMP), (op1_reg), (IR_REG_INT_TMP), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2914 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2886 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 8) {
 				shift = (64 - shift) % 64;
 				//|	rotri.d Rr(def_reg), Rr(op1_reg), shift
 				dasm_put(Dst, 1562, (def_reg), (op1_reg), shift);
-#line 2917 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2889 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				shift = (32 - shift) % 32;
 				//|	rotri.d Rr(def_reg), Rr(op1_reg), shift
 				dasm_put(Dst, 1567, (def_reg), (op1_reg), shift);
-#line 2920 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2892 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 		case IR_ROR:
@@ -6989,14 +6961,14 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	slli.d Rr(IR_REG_INT_TMP), Rr(op1_reg), (8-shift)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 1572, (tmp_reg), (op1_reg), ((8-shift)+shift-1), shift, (IR_REG_INT_TMP), (op1_reg), (8-shift), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2928 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2900 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[type] == 2) {
 				tmp_reg = ctx->regs[def][3];
 				//|	bstrpick.d Rr(tmp_reg), Rr(op1_reg), #((16-shift)+shift-1), #shift
 				//|	slli.d Rr(IR_REG_INT_TMP), Rr(op1_reg), (16-shift)
 				//|	or Rr(def_reg), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 1586, (tmp_reg), (op1_reg), ((16-shift)+shift-1), shift, (IR_REG_INT_TMP), (op1_reg), (16-shift), (def_reg), (tmp_reg), (IR_REG_INT_TMP));
-#line 2933 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2905 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	ASM_ROR_IMM, type, def_reg, op1_reg, shift
 					if (ir_type_size[type] == 8) {
@@ -7009,7 +6981,7 @@ static void ir_emit_shift_const(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 						IR_ASSERT((uint64_t)(shift) <= 31);
 				dasm_put(Dst, 1610, (def_reg), (op1_reg), (shift), (def_reg), (def_reg));
 					}
-#line 2935 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2907 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			break;
 	}
@@ -7039,59 +7011,59 @@ static void ir_emit_op_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 			//|	addi.d Rr(def_reg), Rr(def_reg), 1
 			dasm_put(Dst, 1618, (def_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 2963 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2935 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			/* bitwise NOT: xor with -1 */
 			//|	addi.d Rr(IR_REG_INT_TMP), r0, -1
 			//|	xor Rr(def_reg), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 1629, (IR_REG_INT_TMP), (def_reg), (op1_reg), (IR_REG_INT_TMP));
-#line 2967 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2939 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (insn->op == IR_NEG) {
 		//|	sub.d Rr(def_reg), r0, Rr(op1_reg)
 		dasm_put(Dst, 1636, (def_reg), (op1_reg));
-#line 2970 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2942 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (insn->op == IR_ABS) {
 		/* abs: (x < 0) ? -x : x, via mask */
 		//|	srai.d Rr(IR_REG_INT_TMP), Rr(op1_reg), 63
 		//|	xor Rr(def_reg), Rr(op1_reg), Rr(IR_REG_INT_TMP)
 		//|	sub.d Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 		dasm_put(Dst, 1640, (IR_REG_INT_TMP), (op1_reg), (def_reg), (op1_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (IR_REG_INT_TMP));
-#line 2975 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2947 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (insn->op == IR_CTLZ) {
 		if (ir_type_size[type] == 1) {
 			//|	andi Rr(def_reg), Rr(op1_reg), 0xff
 			//|	clz.d Rr(def_reg), Rr(def_reg)
 			//|	addi.d Rr(def_reg), Rr(def_reg), -24
 			dasm_put(Dst, 1652, (def_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 2980 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2952 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (ir_type_size[type] == 2) {
 			{
 			int64_t mask = 0xffff;
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, mask);
 			//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 			dasm_put(Dst, 1662, (def_reg), (op1_reg), (IR_REG_OV_FLAG));
-#line 2985 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2957 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 			//|	clz.d Rr(def_reg), Rr(def_reg)
 			//|	addi.d Rr(def_reg), Rr(def_reg), -16
 			dasm_put(Dst, 1667, (def_reg), (def_reg), (def_reg), (def_reg));
-#line 2988 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2960 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	clz.d Rr(def_reg), Rr(op1_reg)
 			dasm_put(Dst, 1674, (def_reg), (op1_reg));
-#line 2990 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2962 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (insn->op == IR_CTTZ) {
 		//|	bitrev.d Rr(def_reg), Rr(op1_reg)
 		//|	clz.d Rr(def_reg), Rr(def_reg)
 		dasm_put(Dst, 1678, (def_reg), (op1_reg), (def_reg), (def_reg));
-#line 2994 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2966 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(insn->op == IR_BSWAP);
 		//|	revb.d Rr(def_reg), Rr(op1_reg)
 		dasm_put(Dst, 1685, (def_reg), (op1_reg));
-#line 2997 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2969 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -7119,17 +7091,17 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	addi.d Rr(def_reg), Rr(op1_reg), 0
 	//|	srli.d Rr(t), Rr(def_reg), 1
 	dasm_put(Dst, 1689, (def_reg), (op1_reg), (t), (def_reg));
-#line 3023 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2995 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	{
 		int64_t c = 0x5555555555555555LL;
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, c);
 		//|	and Rr(t), Rr(t), Rr(IR_REG_OV_FLAG)
 		dasm_put(Dst, 1696, (t), (t), (IR_REG_OV_FLAG));
-#line 3027 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 2999 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	//|	sub.d Rr(def_reg), Rr(def_reg), Rr(t)
 	dasm_put(Dst, 1701, (def_reg), (def_reg), (t));
-#line 3029 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3001 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	/* remaining steps use constants loaded via ir_emit_load_imm_int */
 	{
 		int64_t c = 0x3333333333333333LL;
@@ -7139,7 +7111,7 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		//|	add.d Rr(def_reg), Rr(def_reg), Rr(t)
 		dasm_put(Dst, 1706, (t), (def_reg), (t), (t), (IR_REG_OV_FLAG), (def_reg), (def_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg), (t));
-#line 3037 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3009 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	{
 		int64_t c = 0x0f0f0f0f0f0f0f0fLL;
@@ -7148,7 +7120,7 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	add.d Rr(def_reg), Rr(def_reg), Rr(t)
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		dasm_put(Dst, 1722, (t), (def_reg), (def_reg), (def_reg), (t), (def_reg), (def_reg), (IR_REG_OV_FLAG));
-#line 3044 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3016 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	{
 		int64_t c = 0x0101010101010101LL;
@@ -7156,12 +7128,12 @@ static void ir_emit_ctpop(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	mul.d Rr(def_reg), Rr(def_reg), Rr(IR_REG_OV_FLAG)
 		//|	srli.d Rr(def_reg), Rr(def_reg), 56
 		dasm_put(Dst, 1734, (def_reg), (def_reg), (IR_REG_OV_FLAG), (def_reg), (def_reg));
-#line 3050 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3022 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (ir_type_size[type] < 8) {
 		//|	andi Rr(def_reg), Rr(def_reg), 0x3f
 		dasm_put(Dst, 1742, (def_reg), (def_reg));
-#line 3053 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3025 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -7187,24 +7159,24 @@ static void ir_emit_op_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (type == IR_DOUBLE) {
 			//|	fneg.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 			dasm_put(Dst, 1746, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 3077 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3049 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			IR_ASSERT(type == IR_FLOAT);
 			//|	fneg.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 			dasm_put(Dst, 1750, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 3080 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3052 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(insn->op == IR_ABS);
 		if (type == IR_DOUBLE) {
 			//|	fabs.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 			dasm_put(Dst, 1754, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 3085 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3057 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			IR_ASSERT(type == IR_FLOAT);
 			//|	fabs.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 			dasm_put(Dst, 1758, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 3088 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3060 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -7244,7 +7216,7 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1767, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 3122 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3094 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_SUB:
 			//|	ASM_FP_REG_REG_REG_OP fsub, type, def_reg, op1_reg, op2_reg
@@ -7253,7 +7225,7 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1777, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 3125 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3097 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_MUL:
 			//|	ASM_FP_REG_REG_REG_OP fmul, type, def_reg, op1_reg, op2_reg
@@ -7262,7 +7234,7 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1787, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 3128 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3100 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_DIV:
 			//|	ASM_FP_REG_REG_REG_OP fdiv, type, def_reg, op1_reg, op2_reg
@@ -7271,7 +7243,7 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1797, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 3131 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3103 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_MIN:
 			//|	ASM_FP_REG_REG_REG_OP fmin, type, def_reg, op1_reg, op2_reg
@@ -7280,7 +7252,7 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1807, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 3134 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3106 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 		case IR_MAX:
 			//|	ASM_FP_REG_REG_REG_OP fmax, type, def_reg, op1_reg, op2_reg
@@ -7289,7 +7261,7 @@ static void ir_emit_binop_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 1817, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
 				}
-#line 3137 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3109 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			break;
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -7307,21 +7279,21 @@ static void ir_emit_fix_type(ir_ctx *ctx, ir_type type, ir_reg op1_reg)
 		if (IR_IS_TYPE_SIGNED(type)) {
 			//|	ext.w.h Rr(op1_reg), Rr(op1_reg)
 			dasm_put(Dst, 1822, (op1_reg), (op1_reg));
-#line 3153 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3125 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bstrpick.d Rr(op1_reg), Rr(op1_reg), 15, 0
 			dasm_put(Dst, 1826, (op1_reg), (op1_reg));
-#line 3155 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3127 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (ir_type_size[type] == 1) {
 		if (IR_IS_TYPE_SIGNED(type)) {
 			//|	ext.w.b Rr(op1_reg), Rr(op1_reg)
 			dasm_put(Dst, 1830, (op1_reg), (op1_reg));
-#line 3159 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3131 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bstrpick.d Rr(op1_reg), Rr(op1_reg), 7, 0
 			dasm_put(Dst, 1834, (op1_reg), (op1_reg));
-#line 3161 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3133 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -7352,71 +7324,71 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 				//|	slt Rr(t), Rr(a), Rr(b)
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				dasm_put(Dst, 1838, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
-#line 3190 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3162 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				else {
 				//|	sltu Rr(t), Rr(a), Rr(b)
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				dasm_put(Dst, 1847, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
-#line 3194 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3166 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	or Rr(IR_REG_CMP_FLAG), Rr(t), Rr(IR_REG_CMP_FLAG)
 				//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 				dasm_put(Dst, 1856, (IR_REG_CMP_FLAG), (t), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3197 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3169 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (cmpop == IR_NE) {
 				if (is_signed) {
 				//|	slt Rr(t), Rr(a), Rr(b)
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				dasm_put(Dst, 1864, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
-#line 3201 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3173 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				else {
 				//|	sltu Rr(t), Rr(a), Rr(b)
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				dasm_put(Dst, 1873, (t), (a), (b), (IR_REG_CMP_FLAG), (b), (a));
-#line 3205 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3177 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	or Rr(IR_REG_CMP_FLAG), Rr(t), Rr(IR_REG_CMP_FLAG)
 				dasm_put(Dst, 1882, (IR_REG_CMP_FLAG), (t), (IR_REG_CMP_FLAG));
-#line 3207 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3179 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (cmpop == IR_LT) {
 				if (is_signed) {
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
 				dasm_put(Dst, 1887, (IR_REG_CMP_FLAG), (a), (b));
 				}
-#line 3211 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3183 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				else {
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
 				dasm_put(Dst, 1892, (IR_REG_CMP_FLAG), (a), (b));
-#line 3213 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3185 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else if (cmpop == IR_LE) {
 				if (is_signed) {
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				dasm_put(Dst, 1897, (IR_REG_CMP_FLAG), (b), (a));
 				}
-#line 3218 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3190 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				else {
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 				dasm_put(Dst, 1902, (IR_REG_CMP_FLAG), (b), (a));
-#line 3220 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3192 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 				dasm_put(Dst, 1907, (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3222 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3194 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else { /* ULT/UGE/ULE/UGT */
 				if (cmpop == IR_ULT || cmpop == IR_UGT) {
 					if (cmpop == IR_UGT) { a = op2_reg; b = op1_reg; }
 					//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(b)
 					dasm_put(Dst, 1911, (IR_REG_CMP_FLAG), (a), (b));
-#line 3226 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3198 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					if (cmpop == IR_UGE) { a = op2_reg; b = op1_reg; }
 					//|	sltu Rr(IR_REG_CMP_FLAG), Rr(b), Rr(a)
 					//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 					dasm_put(Dst, 1916, (IR_REG_CMP_FLAG), (b), (a), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3230 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3202 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		} else {
@@ -7427,23 +7399,23 @@ static void ir_emit_cmp_int_common(ir_ctx *ctx, ir_type type, ir_reg op1_reg, ir
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a)
 				//|	xori Rr(IR_REG_CMP_FLAG), Rr(IR_REG_CMP_FLAG), 1
 				dasm_put(Dst, 1924, (IR_REG_CMP_FLAG), (a), (a), (IR_REG_CMP_FLAG), (IR_REG_CMP_FLAG));
-#line 3239 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3211 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				else if (cmpop == IR_NE) {
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(a), Rr(a)
 				dasm_put(Dst, 1932, (IR_REG_CMP_FLAG), (a), (a));
-#line 3242 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3214 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				else {
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(a), r0;
 				dasm_put(Dst, 1937, (IR_REG_CMP_FLAG), (a));
-#line 3245 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3217 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, val);
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(a), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 1941, (IR_REG_CMP_FLAG), (a), (IR_REG_INT_TMP));
-#line 3249 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3221 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -7509,25 +7481,25 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
 				dasm_put(Dst, 1946, (def_reg), (op1_reg), (op2_reg), (IR_REG_INT_TMP), (op2_reg), (op1_reg), (def_reg), (def_reg), (IR_REG_INT_TMP), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3313 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3285 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_NE:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				//|	sltu Rr(IR_REG_INT_TMP), Rr(op2_reg), Rr(op1_reg)
 				//|	or Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 1966, (def_reg), (op1_reg), (op2_reg), (IR_REG_INT_TMP), (op2_reg), (op1_reg), (def_reg), (def_reg), (IR_REG_INT_TMP));
-#line 3318 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3290 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_LT:
 				if (is_signed) {
 				//|	slt Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 1979, (def_reg), (op1_reg), (op2_reg));
 				}
-#line 3323 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3295 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				else {
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 1984, (def_reg), (op1_reg), (op2_reg));
-#line 3325 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3297 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_GE:
@@ -7535,27 +7507,27 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	slt Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				dasm_put(Dst, 1989, (def_reg), (op2_reg), (op1_reg));
 				}
-#line 3331 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3303 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				else {
 				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				dasm_put(Dst, 1994, (def_reg), (op2_reg), (op1_reg));
-#line 3333 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3305 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
 				dasm_put(Dst, 1999, (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3336 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3308 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_GT:
 				if (is_signed) {
 				//|	slt Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				dasm_put(Dst, 2007, (def_reg), (op2_reg), (op1_reg));
 				}
-#line 3341 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3313 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				else {
 				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				dasm_put(Dst, 2012, (def_reg), (op2_reg), (op1_reg));
-#line 3343 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3315 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				break;
 			case IR_LE:
@@ -7563,38 +7535,38 @@ static void ir_emit_cmp_int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	slt Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 2017, (def_reg), (op1_reg), (op2_reg));
 				}
-#line 3349 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3321 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				else {
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 2022, (def_reg), (op1_reg), (op2_reg));
-#line 3351 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3323 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
 				dasm_put(Dst, 2027, (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3354 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3326 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ULT:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 2035, (def_reg), (op1_reg), (op2_reg));
-#line 3357 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3329 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_UGE:
 				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				//|	xor Rr(def_reg), Rr(def_reg), Rr(def_reg)
 				//|	addi.d Rr(def_reg), Rr(def_reg), 1
 				dasm_put(Dst, 2040, (def_reg), (op2_reg), (op1_reg), (def_reg), (def_reg), (def_reg), (def_reg), (def_reg));
-#line 3362 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3334 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_ULE:
 				//|	sltu Rr(def_reg), Rr(op2_reg), Rr(op1_reg)
 				dasm_put(Dst, 2052, (def_reg), (op2_reg), (op1_reg));
-#line 3365 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3337 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 			case IR_UGT:
 				//|	sltu Rr(def_reg), Rr(op1_reg), Rr(op2_reg)
 				dasm_put(Dst, 2057, (def_reg), (op1_reg), (op2_reg));
-#line 3368 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3340 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				break;
 		}
 	}
@@ -7645,41 +7617,41 @@ static ir_op ir_emit_cmp_fp_common(ir_ctx *ctx, ir_ref root, ir_ref cmp_ref, ir_
 			if (type == IR_DOUBLE) {
 				//|	fcmp.cne.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2062, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3417 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3389 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.cne.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2066, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3419 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3391 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (cmpop == IR_LT || cmpop == IR_ULT) {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.clt.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2070, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3423 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3395 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.clt.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2074, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3425 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3397 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (cmpop == IR_LE || cmpop == IR_ULE) {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.cle.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2078, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3429 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3401 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.cle.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2082, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3431 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3403 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (type == IR_DOUBLE) {
 				//|	fcmp.ceq.d fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2086, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3435 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3407 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	fcmp.ceq.s fcc0, Rf(a-IR_REG_FP_FIRST), Rf(b-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2090, (a-IR_REG_FP_FIRST), (b-IR_REG_FP_FIRST));
-#line 3437 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3409 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -7701,7 +7673,7 @@ static void ir_emit_cmp_fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	addi.d Rr(def_reg), r0, 1
 	//|	1:
 	dasm_put(Dst, 2094, (def_reg), (def_reg));
-#line 3457 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3429 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, insn->type, def, def_reg);
 	}
@@ -7717,7 +7689,7 @@ static void ir_emit_jmp_true(ir_ctx *ctx, uint32_t b, ir_ref def, uint32_t next_
 	if (true_block != next_block) {
 		//|	b =>true_block
 		dasm_put(Dst, 2102, true_block);
-#line 3471 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3443 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7731,7 +7703,7 @@ static void ir_emit_jmp_false(ir_ctx *ctx, uint32_t b, ir_ref def, uint32_t next
 	if (false_block != next_block) {
 		//|	b =>false_block
 		dasm_put(Dst, 2105, false_block);
-#line 3483 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3455 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7755,28 +7727,28 @@ static void ir_emit_jz(ir_ctx *ctx, uint32_t b, uint32_t next_block, uint8_t op,
 		if (ir_type_size[type] == 8) {
 			//|	beqz Rr(reg), =>true_block
 			dasm_put(Dst, 2108, (reg), true_block);
-#line 3505 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3477 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	beqz Rr(reg), =>true_block
 			dasm_put(Dst, 2112, (reg), true_block);
-#line 3507 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3479 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(op == IR_NE);
 		if (ir_type_size[type] == 8) {
 			//|	bnez Rr(reg), =>true_block
 			dasm_put(Dst, 2116, (reg), true_block);
-#line 3512 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3484 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bnez Rr(reg), =>true_block
 			dasm_put(Dst, 2120, (reg), true_block);
-#line 3514 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3486 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 	if (false_block) {
 		//|	b =>false_block
 		dasm_put(Dst, 2124, false_block);
-#line 3518 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3490 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7794,21 +7766,21 @@ static void ir_emit_jcc(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, uint
 		 * reversing target means test the opposite boolean. */
 		//|	beq Rr(IR_REG_CMP_FLAG), r0, =>true_block
 		dasm_put(Dst, 2127, (IR_REG_CMP_FLAG), true_block);
-#line 3534 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3506 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (false_block == next_block) {
 		false_block = 0;
 		//|	bne Rr(IR_REG_CMP_FLAG), r0, =>true_block
 		dasm_put(Dst, 2131, (IR_REG_CMP_FLAG), true_block);
-#line 3537 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3509 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		//|	bne Rr(IR_REG_CMP_FLAG), r0, =>true_block
 		dasm_put(Dst, 2135, (IR_REG_CMP_FLAG), true_block);
-#line 3539 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3511 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (false_block) {
 		//|	b =>false_block
 		dasm_put(Dst, 2139, false_block);
-#line 3542 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3514 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -7887,13 +7859,13 @@ static void ir_emit_if_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, u
 			if (true_block != next_block) {
 				//|	b =>true_block
 				dasm_put(Dst, 2142, true_block);
-#line 3619 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3591 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (false_block != next_block) {
 				//|	b =>false_block
 				dasm_put(Dst, 2145, false_block);
-#line 3623 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3595 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 		return;
@@ -7904,7 +7876,7 @@ static void ir_emit_if_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, u
 		if (true_block != next_block) {
 			//|	b =>true_block
 			dasm_put(Dst, 2148, true_block);
-#line 3632 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3604 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		return;
 	}
@@ -7919,7 +7891,7 @@ static void ir_emit_if_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn, u
 		} else {
 	dasm_put(Dst, 2155, (op2_reg), (0));
 		}
-#line 3641 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3613 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	ir_emit_jcc(ctx, b, def, insn, next_block, IR_NE, 1);
 }
 
@@ -7968,11 +7940,11 @@ static void ir_emit_cond(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			} else {
 		dasm_put(Dst, 2163, (op1_reg), (0));
 			}
-#line 3684 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3656 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else{
 		//|	ASM_FP_REG_IMM_OP fcmp, op1_type, op1_reg, 0.0
 			IR_ASSERT(0 && "FP immediate load needs custom handling on LoongArch");
-#line 3686 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3658 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 
 	if (IR_IS_TYPE_INT(type)) {
@@ -7981,14 +7953,14 @@ static void ir_emit_cond(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	addi.d Rr(def_reg), Rr(op2_reg), 0
 		//|	1:
 		dasm_put(Dst, 2167, (def_reg), (op3_reg), (IR_REG_CMP_FLAG), (def_reg), (op2_reg));
-#line 3693 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3665 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else{
 		//|	fmov.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op3_reg-IR_REG_FP_FIRST)
 		//|	beqz Rr(IR_REG_CMP_FLAG), >1
 		//|	fmov.d Rf(def_reg-IR_REG_FP_FIRST), Rf(op2_reg-IR_REG_FP_FIRST)
 		//|	1:
 		dasm_put(Dst, 2178, (def_reg-IR_REG_FP_FIRST), (op3_reg-IR_REG_FP_FIRST), (IR_REG_CMP_FLAG), (def_reg-IR_REG_FP_FIRST), (op2_reg-IR_REG_FP_FIRST));
-#line 3698 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3670 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
@@ -8004,7 +7976,7 @@ static void ir_emit_return_void(ir_ctx *ctx)
 	ir_emit_epilogue(ctx);
 	//|	jirl r0, ra, 0
 	dasm_put(Dst, 2189);
-#line 3712 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3684 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_return_int(ir_ctx *ctx, ir_ref ref, ir_insn *insn)
@@ -8024,14 +7996,14 @@ static void ir_emit_return_int(ir_ctx *ctx, ir_ref ref, ir_insn *insn)
 			if (val >= -2048 && val < 2048) {
 				//|	addi.d r4, r0, #(val)
 				dasm_put(Dst, 2191, (val));
-#line 3730 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3702 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_R4, val);
 			}
 		} else if (op2_reg != IR_REG_NONE && !IR_REG_SPILLED(op2_reg)) {
 			//|	or r4, Rr(IR_REG_NUM(op2_reg)), r0
 			dasm_put(Dst, 2194, (IR_REG_NUM(op2_reg)));
-#line 3735 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3707 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load(ctx, ctx->ir_base[insn->op2].type, IR_REG_R4, insn->op2);
 		}
@@ -8087,27 +8059,27 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (ir_type_size[dst_type] == 2) {
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
 				dasm_put(Dst, 2197, (def_reg), (op1_reg));
-#line 3789 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3761 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[dst_type] == 4) {
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
 				dasm_put(Dst, 2201, (def_reg), (op1_reg));
-#line 3791 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3763 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ext.w.b Rr(def_reg), Rr(op1_reg)
 				dasm_put(Dst, 2205, (def_reg), (op1_reg));
-#line 3794 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3766 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (ir_type_size[src_type] == 2) {
 			if (ir_type_size[dst_type] == 4) {
 				//|	ext.w.h Rr(def_reg), Rr(op1_reg)
 				dasm_put(Dst, 2209, (def_reg), (op1_reg));
-#line 3798 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3770 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ext.w.h Rr(def_reg), Rr(op1_reg)
 				dasm_put(Dst, 2213, (def_reg), (op1_reg));
-#line 3801 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3773 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			IR_ASSERT(ir_type_size[src_type] == 4);
@@ -8115,7 +8087,7 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	slli.d Rr(def_reg), Rr(op1_reg), 32
 		//|	srli.d Rr(def_reg), Rr(def_reg), 32
 		dasm_put(Dst, 2217, (def_reg), (op1_reg), (def_reg), (def_reg));
-#line 3807 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3779 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (IR_IS_CONST_REF(insn->op1)) {
 		IR_ASSERT(0);
@@ -8128,32 +8100,32 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				if (ir_type_size[dst_type] == 2) {
 					//|	ld.b Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2224, (def_reg), (fp), offset);
-#line 3818 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3790 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else if (ir_type_size[dst_type] == 4) {
 					//|	ld.b Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2229, (def_reg), (fp), offset);
-#line 3820 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3792 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ld.b Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2234, (def_reg), (fp), offset);
-#line 3823 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3795 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (ir_type_size[dst_type] == 2) {
 					//|	ldx.b Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2239, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3828 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3800 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else if (ir_type_size[dst_type] == 4) {
 					//|	ldx.b Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2244, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3830 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3802 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ldx.b Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2249, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3833 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3805 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		} else if (ir_type_size[src_type] == 2) {
@@ -8161,24 +8133,24 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				if (ir_type_size[dst_type] == 4) {
 					//|	ld.h Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2254, (def_reg), (fp), offset);
-#line 3839 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3811 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ld.h Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2259, (def_reg), (fp), offset);
-#line 3842 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3814 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (ir_type_size[dst_type] == 4) {
 					//|	ldx.h Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2264, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3847 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3819 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(ir_type_size[dst_type] == 8);
 					//|	ldx.h Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2269, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3850 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3822 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		} else {
@@ -8187,12 +8159,12 @@ static void ir_emit_sext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (aarch64_may_encode_addr_offset(offset, ir_type_size[src_type])) {
 				//|	ld.w Rr(def_reg), offset(Rr(fp))
 				dasm_put(Dst, 2274, (def_reg), (fp), offset);
-#line 3857 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3829 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				//|	ldx.w Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 2279, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3860 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3832 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -8223,15 +8195,15 @@ static void ir_emit_zext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (ir_type_size[src_type] == 1) {
 			//|	bstrpick.d Rr(def_reg), Rr(op1_reg), 7, 0
 			dasm_put(Dst, 2284, (def_reg), (op1_reg));
-#line 3889 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3861 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (ir_type_size[src_type] == 2) {
 			//|	bstrpick.d Rr(def_reg), Rr(op1_reg), 15, 0
 			dasm_put(Dst, 2288, (def_reg), (op1_reg));
-#line 3891 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3863 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	or Rr(def_reg), Rr(op1_reg), r0
 			dasm_put(Dst, 2292, (def_reg), (op1_reg));
-#line 3893 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3865 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (IR_IS_CONST_REF(insn->op1)) {
 		IR_ASSERT(0);
@@ -8243,34 +8215,34 @@ static void ir_emit_zext(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (ir_type_size[src_type] == 1) {
 				//|	ld.bu Rr(def_reg), offset(Rr(fp))
 				dasm_put(Dst, 2296, (def_reg), (fp), offset);
-#line 3903 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3875 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[src_type] == 2) {
 				//|	ld.hu Rr(def_reg), offset(Rr(fp))
 				dasm_put(Dst, 2301, (def_reg), (fp), offset);
-#line 3905 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3877 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[src_type] == 4);
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ld.d Rr(def_reg), offset(Rr(fp))
 				dasm_put(Dst, 2306, (def_reg), (fp), offset);
-#line 3909 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3881 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 			if (ir_type_size[src_type] == 1) {
 				//|	ldx.bu Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 2311, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3914 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3886 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (ir_type_size[src_type] == 2) {
 				//|	ldx.hu Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 2316, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3916 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3888 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(ir_type_size[src_type] == 4);
 				IR_ASSERT(ir_type_size[dst_type] == 8);
 				//|	ldx.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 				dasm_put(Dst, 2321, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 3920 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3892 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -8300,12 +8272,12 @@ static void ir_emit_trunc(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (ir_type_size[dst_type] == 1) {
 			//|	andi Rr(def_reg), Rr(op1_reg), #0xff
 			dasm_put(Dst, 2326, (def_reg), (op1_reg));
-#line 3948 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3920 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (ir_type_size[dst_type] == 2) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, 0xffff);
 		//|	and Rr(def_reg), Rr(op1_reg), Rr(IR_REG_OV_FLAG)
 		dasm_put(Dst, 2330, (def_reg), (op1_reg), (IR_REG_OV_FLAG));
-#line 3951 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3923 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else if (op1_reg != def_reg) {
 			ir_emit_mov(ctx, dst_type, def_reg, op1_reg);
 		}
@@ -8366,12 +8338,12 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (src_type == IR_DOUBLE) {
 				//|	movfr2gr.d Rr(def_reg), Rf(op1_reg-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2335, (def_reg), (op1_reg-IR_REG_FP_FIRST));
-#line 4010 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3982 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	movfr2gr.d Rr(def_reg), Rf(op1_reg-IR_REG_FP_FIRST)
 				dasm_put(Dst, 2339, (def_reg), (op1_reg-IR_REG_FP_FIRST));
-#line 4013 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3985 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (IR_IS_CONST_REF(insn->op1)) {
 			IR_ASSERT(0); //???
@@ -8383,24 +8355,24 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				if (src_type == IR_DOUBLE) {
 					//|	ld.d Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2343, (def_reg), (fp), offset);
-#line 4023 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3995 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(src_type == IR_FLOAT);
 					//|	ld.d Rr(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2348, (def_reg), (fp), offset);
-#line 4026 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 3998 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (src_type == IR_DOUBLE) {
 					//|	ldx.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2353, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 4031 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4003 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(src_type == IR_FLOAT);
 					//|	ldx.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2358, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 4034 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4006 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -8414,12 +8386,12 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.d Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 				dasm_put(Dst, 2363, (def_reg-IR_REG_FP_FIRST), (op1_reg));
-#line 4046 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4018 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.d Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 				dasm_put(Dst, 2367, (def_reg-IR_REG_FP_FIRST), (op1_reg));
-#line 4049 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4021 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (IR_IS_CONST_REF(insn->op1)) {
 			IR_ASSERT(0); //???
@@ -8431,24 +8403,24 @@ static void ir_emit_bitcast(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				if (dst_type == IR_DOUBLE) {
 					//|	fld.d Rf(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2371, (def_reg), (fp), offset);
-#line 4059 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4031 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(dst_type == IR_FLOAT);
 					//|	fld.d Rf(def_reg), offset(Rr(fp))
 					dasm_put(Dst, 2376, (def_reg), (fp), offset);
-#line 4062 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4034 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			 } else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 				if (dst_type == IR_DOUBLE) {
 					//|	fldx.d Rf(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2381, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 4067 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4039 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					IR_ASSERT(dst_type == IR_FLOAT);
 					//|	fldx.d Rf(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 					dasm_put(Dst, 2386, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 4070 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4042 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			 }
 		}
@@ -8481,26 +8453,26 @@ static void ir_emit_int2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2391, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4101 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4073 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2398, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4105 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4077 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (dst_type == IR_DOUBLE) {
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2405, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4110 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4082 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2412, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4114 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4086 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else {
@@ -8514,13 +8486,13 @@ static void ir_emit_int2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2419, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4126 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4098 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2426, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4130 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4102 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (ir_type_size[src_type] == 2) {
@@ -8532,13 +8504,13 @@ static void ir_emit_int2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2433, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4140 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4112 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(dst_type == IR_FLOAT);
 				//|	movgr2fr.w Rf(def_reg-IR_REG_FP_FIRST), Rr(op1_reg)
 		//|	ffint.d.l Rf(def_reg-IR_REG_FP_FIRST), Rf(def_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2440, (def_reg-IR_REG_FP_FIRST), (op1_reg), (def_reg-IR_REG_FP_FIRST), (def_reg-IR_REG_FP_FIRST));
-#line 4144 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4116 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -8569,26 +8541,26 @@ static void ir_emit_fp2int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2447, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4173 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4145 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2454, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4177 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4149 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (src_type == IR_DOUBLE) {
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2461, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4182 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4154 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2468, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4186 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4158 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else {
@@ -8597,26 +8569,26 @@ static void ir_emit_fp2int(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2475, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4193 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4165 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2482, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4197 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4169 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (src_type == IR_DOUBLE) {
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2489, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4202 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4174 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(src_type == IR_FLOAT);
 				//|	ftint.l.d Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		//|	movfr2gr.d Rr(def_reg), Rf(IR_REG_FP_FIRST-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2496, (IR_REG_FP_FIRST-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST), (def_reg), (IR_REG_FP_FIRST-IR_REG_FP_FIRST));
-#line 4206 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4178 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -8648,12 +8620,12 @@ static void ir_emit_fp2fp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	} else if (src_type == IR_DOUBLE) {
 		//|	fcvt.d.s Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2503, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 4236 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4208 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		IR_ASSERT(src_type == IR_FLOAT);
 		//|	fcvt.d.s Rf(def_reg-IR_REG_FP_FIRST), Rf(op1_reg-IR_REG_FP_FIRST)
 		dasm_put(Dst, 2507, (def_reg-IR_REG_FP_FIRST), (op1_reg-IR_REG_FP_FIRST));
-#line 4239 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4211 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, dst_type, def, def_reg);
@@ -8728,12 +8700,12 @@ static void ir_emit_vaddr(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (aarch64_may_encode_imm12(offset)) {
 		//|	addi.d Rr(def_reg), Rr(fp), #offset
 		dasm_put(Dst, 2511, (def_reg), (fp), offset);
-#line 4312 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4284 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, offset);
 		//|	add.d Rr(def_reg), Rr(fp), Rr(IR_REG_INT_TMP)
 		dasm_put(Dst, 2516, (def_reg), (fp), (IR_REG_INT_TMP));
-#line 4315 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4287 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, type, def, def_reg);
@@ -9075,12 +9047,12 @@ static void ir_emit_alloca(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (aarch64_may_encode_imm12(size)) {
 			//|	addi.d sp, sp, -(size)
 			dasm_put(Dst, 2521, -(size));
-#line 4655 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4627 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, size);
 			//|	sub.d sp, sp, Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 2524, (IR_REG_INT_TMP));
-#line 4658 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4630 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if (!(ctx->flags & IR_USE_FRAME_POINTER)) {
 			ctx->call_stack_size += size;
@@ -9100,19 +9072,19 @@ static void ir_emit_alloca(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		IR_ASSERT(alignment <= 16);
 		//|	addi.d Rr(def_reg), Rr(op2_reg), #(alignment-1)
 		dasm_put(Dst, 2527, (def_reg), (op2_reg), (alignment-1));
-#line 4676 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4648 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		/* andi is zero-extended ui12; ~(alignment-1) for alignment > 16
 		 * would be truncated. Load the full mask into a register. */
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (uint64_t)~(uint64_t)(alignment-1));
 		//|	and Rr(def_reg), Rr(def_reg), Rr(IR_REG_INT_TMP)
 		//|	sub.d sp, sp, Rr(def_reg);
 		dasm_put(Dst, 2532, (def_reg), (def_reg), (IR_REG_INT_TMP), (def_reg));
-#line 4681 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4653 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (def_reg != IR_REG_NONE) {
 		//|	or Rr(def_reg), r3, r0
 		dasm_put(Dst, 2539, (def_reg));
-#line 4684 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4656 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (IR_REG_SPILLED(ctx->regs[def][0])) {
 			ir_emit_store(ctx, insn->type, def, def_reg);
 		}
@@ -9139,12 +9111,12 @@ static void ir_emit_afree(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		if (aarch64_may_encode_imm12(size)) {
 			//|	addi.d sp, sp, (size)
 			dasm_put(Dst, 2542, (size));
-#line 4709 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4681 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, size);
 			//|	add.d sp, sp, Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 2545, (IR_REG_INT_TMP));
-#line 4712 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4684 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if (!(ctx->flags & IR_USE_FRAME_POINTER)) {
 			ctx->call_stack_size -= size;
@@ -9165,7 +9137,7 @@ static void ir_emit_afree(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 		//|	add.d sp, sp, Rr(op2_reg);
 		dasm_put(Dst, 2548, (op2_reg));
-#line 4731 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4703 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -9181,7 +9153,7 @@ static void ir_emit_block_begin(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	}
 	//|	or Rr(def_reg), r3, r0
 	dasm_put(Dst, 2551, (def_reg));
-#line 4745 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4717 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, IR_ADDR, def, def_reg);
 	}
@@ -9201,7 +9173,7 @@ static void ir_emit_block_end(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 	//|	or r3, Rr(op2_reg), r0
 	dasm_put(Dst, 2554, (op2_reg));
-#line 4763 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4735 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_frame_addr(ir_ctx *ctx, ir_ref def)
@@ -9213,16 +9185,16 @@ static void ir_emit_frame_addr(ir_ctx *ctx, ir_ref def)
 	if (ctx->flags & IR_USE_FRAME_POINTER) {
 		//|	or Rr(def_reg), Rr(IR_REG_R29), r0
 		dasm_put(Dst, 2557, (def_reg), (IR_REG_R29));
-#line 4773 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4745 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (aarch64_may_encode_imm12(ctx->stack_frame_size + ctx->call_stack_size)) {
 		//|	addi.d Rr(def_reg), Rr(IR_REG_R31), #(ctx->stack_frame_size + ctx->call_stack_size)
 		dasm_put(Dst, 2561, (def_reg), (IR_REG_R31), (ctx->stack_frame_size + ctx->call_stack_size));
-#line 4775 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4747 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, ctx->stack_frame_size + ctx->call_stack_size);
 		//|	add.d Rr(def_reg), Rr(IR_REG_R31), Rr(IR_REG_INT_TMP)
 		dasm_put(Dst, 2566, (def_reg), (IR_REG_R31), (IR_REG_INT_TMP));
-#line 4778 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4750 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, IR_ADDR, def, def_reg);
@@ -9265,7 +9237,7 @@ static void ir_emit_va_start(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	addi.d Rr(tmp_reg), Rr(fp), #arg_area_offset
 		//|	st.d Rr(tmp_reg), offset(Rr(op2_reg))
 		dasm_put(Dst, 2571, (tmp_reg), (fp), arg_area_offset, (tmp_reg), (op2_reg), offset);
-#line 4819 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4791 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_reg fp;
 		int reg_save_area_offset;
@@ -9301,28 +9273,28 @@ static void ir_emit_va_start(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	addi.d Rr(tmp_reg), Rr(fp), #overflow_arg_area_offset
 		//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 		dasm_put(Dst, 2580, (tmp_reg), (fp), overflow_arg_area_offset, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 4853 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4825 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if ((ctx->flags2 & (IR_HAS_VA_ARG_GP|IR_HAS_VA_COPY)) && ctx->gp_reg_params < cc->int_param_regs_count) {
 			reg_save_area_offset += sizeof(void*) * cc->int_param_regs_count;
 			/* Set va_list.gr_top */
 			if (overflow_arg_area_offset != reg_save_area_offset) {
 				//|	addi.d Rr(tmp_reg), Rr(fp), #reg_save_area_offset
 				dasm_put(Dst, 2589, (tmp_reg), (fp), reg_save_area_offset);
-#line 4858 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4830 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top))(Rr(op2_reg))
 			dasm_put(Dst, 2594, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top)));
-#line 4860 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4832 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			/* Set va_list.gr_offset */
 			//|	addi.d Rr(tmp_reg), r0, -0 - (sizeof(void*) * (cc->int_param_regs_count - ctx->gp_reg_params))
 			//|	st.d Rr(tmp_reg),  (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset))(Rr(op2_reg))
 			dasm_put(Dst, 2599, (tmp_reg), -0 - (sizeof(void*) * (cc->int_param_regs_count - ctx->gp_reg_params)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)));
-#line 4863 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4835 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			/* Set va_list.gr_offset */
 			//|	st.d r0,  (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset))(Rr(op2_reg))
 			dasm_put(Dst, 2607, (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)));
-#line 4866 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4838 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if ((ctx->flags2 & (IR_HAS_VA_ARG_FP|IR_HAS_VA_COPY)) && ctx->fp_reg_params < cc->fp_param_regs_count) {
 			reg_save_area_offset += 16 * cc->fp_param_regs_count;
@@ -9330,21 +9302,21 @@ static void ir_emit_va_start(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (overflow_arg_area_offset != reg_save_area_offset || ctx->gp_reg_params < cc->int_param_regs_count) {
 				//|	addi.d Rr(tmp_reg), Rr(fp), #reg_save_area_offset
 				dasm_put(Dst, 2611, (tmp_reg), (fp), reg_save_area_offset);
-#line 4872 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4844 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top))(Rr(op2_reg))
 			dasm_put(Dst, 2616, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top)));
-#line 4874 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4846 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			/* Set va_list.vr_offset */
 			//|	addi.d Rr(tmp_reg), r0, -0 - (16 * (cc->fp_param_regs_count - ctx->fp_reg_params))
 			//|	st.d Rr(tmp_reg),  (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
 			dasm_put(Dst, 2621, (tmp_reg), -0 - (16 * (cc->fp_param_regs_count - ctx->fp_reg_params)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)));
-#line 4877 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4849 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			/* Set va_list.vr_offset */
 			//|	st.d r0,  (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
 			dasm_put(Dst, 2629, (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)));
-#line 4880 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4852 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -9387,7 +9359,7 @@ static void ir_emit_va_copy(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	ld.d Rr(tmp_reg), op3_offset(Rr(op3_reg))
 		//|	st.d Rr(tmp_reg), op2_offset(Rr(op2_reg))
 		dasm_put(Dst, 2633, (tmp_reg), (op3_reg), op3_offset, (tmp_reg), (op2_reg), op2_offset);
-#line 4921 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4893 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 		ir_reg tmp_reg = ctx->regs[def][1];
 		ir_reg op2_reg = ctx->regs[def][2];
@@ -9426,7 +9398,7 @@ static void ir_emit_va_copy(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		//|	ld.d Rr(tmp_reg), (op3_offset+24)(Rr(op3_reg))
 		//|	st.d Rr(tmp_reg), (op2_offset+24)(Rr(op2_reg))
 		dasm_put(Dst, 2642, (tmp_reg), (op3_reg), op3_offset, (tmp_reg), (op2_reg), op2_offset, (tmp_reg), (op3_reg), (op3_offset+8), (tmp_reg), (op2_reg), (op2_offset+8), (tmp_reg), (op3_reg), (op3_offset+16), (tmp_reg), (op2_reg), (op2_offset+16), (tmp_reg), (op3_reg), (op3_offset+24), (tmp_reg), (op2_reg), (op2_offset+24));
-#line 4958 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4930 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 }
 
@@ -9457,14 +9429,14 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 		//|	ld.d Rr(tmp_reg), offset(Rr(op2_reg))
 		dasm_put(Dst, 2675, (tmp_reg), (op2_reg), offset);
-#line 4987 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4959 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (def_reg  != IR_REG_NONE) {
 			ir_emit_load_mem(ctx, type, def_reg, IR_MEM_BO(tmp_reg, 0));
 		}
 		//|	addi.d Rr(tmp_reg), Rr(tmp_reg), #IR_MAX(ir_type_size[type], sizeof(void*))
 		//|	st.d Rr(tmp_reg), offset(Rr(op2_reg))
 		dasm_put(Dst, 2680, (tmp_reg), (tmp_reg), IR_MAX(ir_type_size[type], sizeof(void*)), (tmp_reg), (op2_reg), offset);
-#line 4992 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4964 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if (def_reg != IR_REG_NONE && IR_REG_SPILLED(ctx->regs[def][0])) {
 			ir_emit_store(ctx, type, def, def_reg);
 		}
@@ -9496,11 +9468,11 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	srli.d Rr(tmp_reg), Rr(tmp_reg), 32
 			//|	add.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 2689, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_top)), (tmp_reg), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP));
-#line 5022 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4994 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	ld.d Rr(def_reg), 0(Rr(IR_REG_INT_TMP))
 				dasm_put(Dst, 2714, (def_reg), (IR_REG_INT_TMP));
-#line 5024 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 4996 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), sizeof(void*)
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset))(Rr(op2_reg))
@@ -9508,17 +9480,17 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|1:
 			//|	ld.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 			dasm_put(Dst, 2718, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, gr_offset)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 5030 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5002 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	ld.d Rr(def_reg), 0(Rr(tmp_reg))
 				dasm_put(Dst, 2734, (def_reg), (tmp_reg));
-#line 5032 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5004 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), sizeof(void*)
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 			//|2:
 			dasm_put(Dst, 2738, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 5036 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5008 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	ld.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
 			//|	slt Rr(tmp_reg), Rr(tmp_reg), r0
@@ -9528,11 +9500,11 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|	srli.d Rr(tmp_reg), Rr(tmp_reg), 32
 			//|	add.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), Rr(IR_REG_INT_TMP)
 			dasm_put(Dst, 2748, (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_top)), (tmp_reg), (tmp_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg), (IR_REG_INT_TMP));
-#line 5044 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5016 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	fld.d Rf(def_reg-IR_REG_FP_FIRST), 0(Rr(IR_REG_INT_TMP))
 				dasm_put(Dst, 2773, (def_reg-IR_REG_FP_FIRST), (IR_REG_INT_TMP));
-#line 5046 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5018 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), #16
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset))(Rr(op2_reg))
@@ -9540,17 +9512,17 @@ static void ir_emit_va_arg(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			//|1:
 			//|	ld.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 			dasm_put(Dst, 2777, (tmp_reg), (tmp_reg), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, vr_offset)), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 5052 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5024 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			if (def_reg  != IR_REG_NONE) {
 				//|	fld.d Rf(def_reg-IR_REG_FP_FIRST), 0(Rr(tmp_reg))
 				dasm_put(Dst, 2792, (def_reg-IR_REG_FP_FIRST), (tmp_reg));
-#line 5054 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5026 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|	addi.d Rr(tmp_reg), Rr(tmp_reg), sizeof(void*)
 			//|	st.d Rr(tmp_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack))(Rr(op2_reg))
 			//|2:
 			dasm_put(Dst, 2796, (tmp_reg), (tmp_reg), sizeof(void*), (tmp_reg), (op2_reg), (offset+offsetof(ir_aarch64_sysv_va_list, stack)));
-#line 5058 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5030 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		if (def_reg != IR_REG_NONE && IR_REG_SPILLED(ctx->regs[def][0])) {
 			ir_emit_store(ctx, type, def, def_reg);
@@ -9655,23 +9627,23 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 			if (aarch64_may_encode_imm12(max.i64)) {
 				//|	addi.d Rr(IR_REG_INT_TMP), r0, #(max.i64)
 				dasm_put(Dst, 2806, (IR_REG_INT_TMP), (max.i64));
-#line 5161 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5133 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, type, tmp_reg, max.i64);
 				//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
 				dasm_put(Dst, 2810, (IR_REG_INT_TMP), (tmp_reg));
-#line 5164 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5136 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			if (IR_IS_TYPE_SIGNED(type)) {
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(op2_reg), Rr(tmp_reg)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, =>default_label
 				dasm_put(Dst, 2814, (IR_REG_CMP_FLAG), (op2_reg), (tmp_reg), (IR_REG_CMP_FLAG), default_label);
-#line 5168 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5140 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	sltu Rr(IR_REG_CMP_FLAG), Rr(op2_reg), Rr(tmp_reg)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, =>default_label
 				dasm_put(Dst, 2822, (IR_REG_CMP_FLAG), (op2_reg), (tmp_reg), (IR_REG_CMP_FLAG), default_label);
-#line 5171 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5143 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 
@@ -9682,7 +9654,7 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 			//|	addi.d Rr(IR_REG_INT_TMP), Rr(op2_reg), -min.i64
 		//|	addi.d Rr(op1_reg), Rr(IR_REG_INT_TMP), 0
 		dasm_put(Dst, 2830, (IR_REG_INT_TMP), (op2_reg), -min.i64, (op1_reg), (IR_REG_INT_TMP));
-#line 5180 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5152 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, type, tmp_reg, min.i64);
 			//|	ASM_SUB_REG, type, op1_reg, op2_reg, tmp_reg
@@ -9693,14 +9665,14 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 				} else {
 			dasm_put(Dst, 2848, (op1_reg), (op2_reg), (tmp_reg), (op1_reg), (op1_reg));
 				}
-#line 5183 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5155 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 
 		if (default_label) {
 			//|	slt Rr(IR_REG_CMP_FLAG), Rr(op1_reg), r0
 			//|	bne Rr(IR_REG_CMP_FLAG), r0, =>default_label
 			dasm_put(Dst, 2856, (IR_REG_CMP_FLAG), (op1_reg), (IR_REG_CMP_FLAG), default_label);
-#line 5188 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5160 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 
 		/* LoongArch has no ADR. Use BL: its return address (ra) is the
@@ -9710,7 +9682,7 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 		//|1:
 		//|	.align 8
 		dasm_put(Dst, 2863);
-#line 5196 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5168 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		for (i = 0; i <= (max.i64 - min.i64); i++) {
 			int b = labels[i];
 			if (b) {
@@ -9727,7 +9699,7 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 
 						//|	.addr &addr
 						dasm_put(Dst, 2868, (unsigned int)(addr), (unsigned int)((unsigned long long)(addr)>>32));
-#line 5211 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5183 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						if (ctx->ir_base[bb->start].op1 == def
 						 && ctx->ir_base[bb->start].op != IR_CASE_DEFAULT) {
 							bb->flags |= IR_BB_EMPTY;
@@ -9737,11 +9709,11 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 				}
 				//|	.addr =>b
 				dasm_put(Dst, 2871, b);
-#line 5219 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5191 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	.addr 0
 				dasm_put(Dst, 2873);
-#line 5221 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5193 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 		//|2:
@@ -9750,7 +9722,7 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 		//|	ld.d Rr(tmp_reg), 0(Rr(IR_REG_INT_TMP))
 		//|	jirl r0, Rr(tmp_reg), 0
 		dasm_put(Dst, 2876, (tmp_reg), (IR_REG_INT_TMP), (op1_reg), (tmp_reg), (tmp_reg), (IR_REG_INT_TMP), (tmp_reg));
-#line 5228 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5200 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_mem_free(labels);
 	} else {
 		p = &ctx->cfg_edges[bb->successors];
@@ -9764,17 +9736,17 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 				if (aarch64_may_encode_imm12(val->val.i64)) {
 					//|	addi.d Rr(IR_REG_INT_TMP), r0, #(val->val.i64)
 					dasm_put(Dst, 2889, (IR_REG_INT_TMP), (val->val.i64));
-#line 5240 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5212 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, type, tmp_reg, val->val.i64);
 					//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
 					dasm_put(Dst, 2893, (IR_REG_INT_TMP), (tmp_reg));
-#line 5243 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5215 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 				}
 				//|	bne Rr(IR_REG_CMP_FLAG), r0, =>label
 				dasm_put(Dst, 2897, (IR_REG_CMP_FLAG), label);
-#line 5246 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5218 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else if (use_insn->op == IR_CASE_RANGE) {
 				val = &ctx->ir_base[use_insn->op2];
 				IR_ASSERT(!IR_IS_SYM_CONST(val->op));
@@ -9782,43 +9754,43 @@ static void ir_emit_switch(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
 				if (aarch64_may_encode_imm12(val->val.i64)) {
 					//|	addi.d Rr(IR_REG_INT_TMP), r0, #(val->val.i64)
 					dasm_put(Dst, 2901, (IR_REG_INT_TMP), (val->val.i64));
-#line 5252 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5224 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, type, tmp_reg, val->val.i64);
 					//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
 					dasm_put(Dst, 2905, (IR_REG_INT_TMP), (tmp_reg));
-#line 5255 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5227 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 				}
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(op2_reg), Rr(IR_REG_INT_TMP)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, >1
 				dasm_put(Dst, 2909, (IR_REG_CMP_FLAG), (op2_reg), (IR_REG_INT_TMP), (IR_REG_CMP_FLAG));
-#line 5259 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5231 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				val = &ctx->ir_base[use_insn->op3];
 				IR_ASSERT(!IR_IS_SYM_CONST(val->op));
 				label = ir_skip_empty_target_blocks(ctx, use_block);
 				if (aarch64_may_encode_imm12(val->val.i64)) {
 					//|	addi.d Rr(IR_REG_INT_TMP), r0, #(val->val.i64)
 					dasm_put(Dst, 2917, (IR_REG_INT_TMP), (val->val.i64));
-#line 5264 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5236 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, type, tmp_reg, val->val.i64);
 					//|	addi.d Rr(IR_REG_INT_TMP), Rr(tmp_reg), 0
 					dasm_put(Dst, 2921, (IR_REG_INT_TMP), (tmp_reg));
-#line 5267 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5239 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 				}
 				//|	slt Rr(IR_REG_CMP_FLAG), Rr(IR_REG_INT_TMP), Rr(op2_reg)
 				//|	beq Rr(IR_REG_CMP_FLAG), r0, =>label
 				//|1:
 				dasm_put(Dst, 2925, (IR_REG_CMP_FLAG), (IR_REG_INT_TMP), (op2_reg), (IR_REG_CMP_FLAG), label);
-#line 5272 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5244 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 		if (default_label) {
 			//|	b =>default_label
 			dasm_put(Dst, 2934, default_label);
-#line 5276 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5248 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -9920,11 +9892,11 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				//|	st.d Rr(IR_REG_LR), 8(r3)
 					//|	or Rr(IR_REG_FP), r3, r0
 					dasm_put(Dst, 2937, -(ctx->stack_frame_size+16), (IR_REG_FP), (IR_REG_LR), (IR_REG_FP));
-#line 5376 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5348 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 				//|	addi.d sp, sp, -used_stack
 				dasm_put(Dst, 2946, -used_stack);
-#line 5378 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5350 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	}
@@ -9960,7 +9932,7 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 
 				//|	addi.d Rr(ir_call_conv_default.int_param_regs[0]), sp, (used_stack - copy_stack_offset)
 				dasm_put(Dst, 2949, (ir_call_conv_default.int_param_regs[0]), (used_stack - copy_stack_offset));
-#line 5412 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5384 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				if (src_reg != IR_REG_NONE) {
 					if (IR_REG_SPILLED(src_reg)) {
 						src_reg = IR_REG_NUM(src_reg);
@@ -9968,22 +9940,22 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 					}
 					//|	or Rr(ir_call_conv_default.int_param_regs[1]), Rr(src_reg), r0
 					dasm_put(Dst, 2953, (ir_call_conv_default.int_param_regs[1]), (src_reg));
-#line 5418 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5390 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load(ctx, IR_ADDR, ir_call_conv_default.int_param_regs[1], arg_insn->op1);
 				}
 				ir_emit_load_imm_int(ctx, IR_ADDR, ir_call_conv_default.int_param_regs[2], size);
 
-				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+				if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		dasm_put(Dst, 2957, (IR_REG_OV_FLAG));
-#line 5426 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5398 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 					//|	jirl ra, Rr(IR_REG_INT_TMP), 0
 					dasm_put(Dst, 2960, (IR_REG_INT_TMP));
-#line 5429 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5401 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			}
 		}
@@ -10083,17 +10055,17 @@ static int32_t ir_emit_arguments(ir_ctx *ctx, ir_ref def, ir_insn *insn, const i
 				if (j > last_named_input) {
 					//|	addi.d Rr(tmp_reg), sp, (used_stack - copy_stack_offset)
 					dasm_put(Dst, 2963, (tmp_reg), (used_stack - copy_stack_offset));
-#line 5527 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5499 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					ir_emit_store_mem_int(ctx, IR_ADDR, IR_MEM_BO(IR_REG_STACK_POINTER, stack_offset), tmp_reg);
 				} else if (int_param < cc->int_param_regs_count) {
 					dst_reg = cc->int_param_regs[int_param];
 					//|	addi.d Rr(dst_reg), sp, (used_stack - copy_stack_offset)
 					dasm_put(Dst, 2967, (dst_reg), (used_stack - copy_stack_offset));
-#line 5531 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5503 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					//|	addi.d Rr(tmp_reg), sp, (used_stack - copy_stack_offset)
 					dasm_put(Dst, 2971, (tmp_reg), (used_stack - copy_stack_offset));
-#line 5533 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5505 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					ir_emit_store_mem_int(ctx, IR_ADDR, IR_MEM_BO(IR_REG_STACK_POINTER, stack_offset), tmp_reg);
 					stack_offset += sizeof(void*);
 				}
@@ -10170,16 +10142,16 @@ static void ir_emit_call_ex(ir_ctx *ctx, ir_ref def, ir_insn *insn, const ir_cal
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		dasm_put(Dst, 2975, (IR_REG_OV_FLAG));
-#line 5612 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5584 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl ra, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 2978, (IR_REG_INT_TMP));
-#line 5615 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5587 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
     } else {
 		ir_reg op2_reg = ctx->regs[def][2];
@@ -10191,13 +10163,13 @@ static void ir_emit_call_ex(ir_ctx *ctx, ir_ref def, ir_insn *insn, const ir_cal
 		}
 		//|	jirl ra, Rr(op2_reg), 0
 		dasm_put(Dst, 2981, (op2_reg));
-#line 5625 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5597 "ext/opcache/jit/ir/ir_loongarch64.dasc"
     }
 
 	if (used_stack) {
 		//|	addi.d sp, sp, used_stack
 		dasm_put(Dst, 2984, used_stack);
-#line 5629 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5601 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ctx->call_stack_size -= used_stack;
 	}
 
@@ -10271,7 +10243,7 @@ static void ir_emit_tailcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			ir_type type = ctx->ir_base[insn->op2].type;
 			//|	or Rr(op2_reg), Rr(IR_REG_NUM(orig_op2_reg)), r0
 			dasm_put(Dst, 2987, (op2_reg), (IR_REG_NUM(orig_op2_reg)));
-#line 5701 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5673 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			op2_reg = IR_REG_NUM(op2_reg);
 		}
@@ -10282,23 +10254,23 @@ static void ir_emit_tailcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		dasm_put(Dst, 2991, (IR_REG_INT_TMP));
-#line 5714 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5686 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 2994, (IR_REG_INT_TMP));
-#line 5717 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5689 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
     } else {
 		IR_ASSERT(op2_reg != IR_REG_NONE);
 		IR_ASSERT(!IR_REGSET_IN((ir_regset)ctx->used_preserved_regs, op2_reg));
 		//|	jirl r0, Rr(op2_reg), 0
 		dasm_put(Dst, 2997, (op2_reg));
-#line 5722 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5694 "ext/opcache/jit/ir/ir_loongarch64.dasc"
     }
 }
 
@@ -10315,7 +10287,7 @@ static void ir_emit_ijmp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 		}
 		//|	jirl r0, Rr(op2_reg), 0
 		dasm_put(Dst, 3000, (op2_reg));
-#line 5737 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5709 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else if (IR_IS_CONST_REF(insn->op2)) {
 		if (ctx->ir_base[insn->op2].op == IR_LABEL) {
 			if (!data->resolved_label_syms) {
@@ -10328,22 +10300,22 @@ static void ir_emit_ijmp(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 
 			//|	b =>target
 			dasm_put(Dst, 3003, target);
-#line 5748 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5720 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			return;
 		}
 
 		void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		dasm_put(Dst, 3006, (IR_REG_INT_TMP));
-#line 5756 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5728 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3009, (IR_REG_INT_TMP));
-#line 5759 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5731 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(0);
@@ -10365,16 +10337,16 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (IR_IS_CONST_REF(insn->op3)) {
 				void *addr = ir_jmp_addr(ctx, insn, &ctx->ir_base[insn->op3]);
 
-				if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+				if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		dasm_put(Dst, 3012, (IR_REG_INT_TMP));
-#line 5783 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5755 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				} else {
 					ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 					//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 					dasm_put(Dst, 3015, (IR_REG_INT_TMP));
-#line 5786 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5758 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				}
 			} else {
 				IR_ASSERT(0);
@@ -10396,41 +10368,41 @@ static void ir_emit_guard(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			if (ir_type_size[type] == 8) {
 				//|	bnez Rr(op2_reg), >9
 				dasm_put(Dst, 3018, (op2_reg));
-#line 5806 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5778 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3022, (IR_REG_OV_FLAG));
-#line 5809 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5781 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	bnez Rr(op2_reg), >9
 				dasm_put(Dst, 3026, (op2_reg));
-#line 5811 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5783 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3030, (IR_REG_OV_FLAG));
-#line 5814 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5786 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else {
 			if (ir_type_size[type] == 8) {
 				//|	beqz Rr(op2_reg), >9
 				dasm_put(Dst, 3034, (op2_reg));
-#line 5818 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5790 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3038, (IR_REG_OV_FLAG));
-#line 5821 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5793 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				//|	beqz Rr(op2_reg), >9
 				dasm_put(Dst, 3042, (op2_reg));
-#line 5823 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5795 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3046, (IR_REG_OV_FLAG));
-#line 5826 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5798 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		}
 	} else {
@@ -10447,42 +10419,42 @@ static void ir_emit_guard_jz(ir_ctx *ctx, uint8_t op, void *addr, ir_type type, 
 		if (ir_type_size[type] == 8) {
 			//|	beqz Rr(reg), >9
 			dasm_put(Dst, 3050, (reg));
-#line 5841 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5813 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3054, (IR_REG_OV_FLAG));
-#line 5844 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5816 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	beqz Rr(reg), >9
 			dasm_put(Dst, 3058, (reg));
-#line 5846 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5818 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3062, (IR_REG_OV_FLAG));
-#line 5849 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5821 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(op == IR_NE);
 		if (ir_type_size[type] == 8) {
 			//|	bnez Rr(reg), >9
 			dasm_put(Dst, 3066, (reg));
-#line 5854 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5826 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3070, (IR_REG_OV_FLAG));
-#line 5857 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5829 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			//|	bnez Rr(reg), >9
 			dasm_put(Dst, 3074, (reg));
-#line 5859 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5831 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		//|	9:
 		dasm_put(Dst, 3078, (IR_REG_OV_FLAG));
-#line 5862 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5834 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -10497,17 +10469,17 @@ static void ir_emit_guard_jcc(ir_ctx *ctx, uint8_t op, void *addr, bool int_cmp,
 	if (exit_on_false) {
 	//|	beqz Rr(IR_REG_CMP_FLAG), >9
 	dasm_put(Dst, 3082, (IR_REG_CMP_FLAG));
-#line 5875 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5847 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	} else {
 	//|	bnez Rr(IR_REG_CMP_FLAG), >9
 	dasm_put(Dst, 3086, (IR_REG_CMP_FLAG));
-#line 5877 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5849 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 	//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 	//|9:
 	dasm_put(Dst, 3090, (IR_REG_INT_TMP));
-#line 5881 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5853 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 }
 
 static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *insn)
@@ -10548,16 +10520,16 @@ static void ir_emit_guard_cmp_int(ir_ctx *ctx, uint32_t b, ir_ref def, ir_insn *
 	 && ctx->ir_base[op2].val.u64 == 0) {
 		if (op == IR_ULT) {
 			/* always false */
-			if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+			if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 		//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 		dasm_put(Dst, 3094, (IR_REG_INT_TMP));
-#line 5924 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5896 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 				//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 				dasm_put(Dst, 3097, (IR_REG_INT_TMP));
-#line 5927 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5899 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			return;
 		} else if (op == IR_UGE) {
@@ -10615,36 +10587,36 @@ static void ir_emit_guard_overflow(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3100, (IR_REG_INT_TMP));
-#line 5983 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5955 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3103, (IR_REG_INT_TMP));
-#line 5986 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5958 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else if (IR_IS_TYPE_SIGNED(type)) {
 		if (insn->op == IR_GUARD) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3106, (IR_REG_INT_TMP));
-#line 5991 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5963 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3109, (IR_REG_INT_TMP));
-#line 5994 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5966 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		if (insn->op == IR_GUARD) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3112, (IR_REG_INT_TMP));
-#line 5999 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5971 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl r0, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3115, (IR_REG_INT_TMP));
-#line 6002 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5974 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 }
@@ -10665,48 +10637,48 @@ static void ir_emit_tls(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	code = 0xd53bd060 | reg; // TODO: hard-coded: mrs reg, tpidrro_el0
 //|	.long code
 dasm_put(Dst, 3118, (unsigned int)(code));
-#line 6021 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5993 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, -8);
 		//|	and Rr(reg), Rr(reg), Rr(IR_REG_OV_FLAG)
 dasm_put(Dst, 3120, (reg), (reg), (IR_REG_OV_FLAG));
 /* MEM_ACCESS_64_WITH_UOFFSET_64 ldr op2 */
-#line 6024 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 5996 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 /* MEM_ACCESS_64_WITH_UOFFSET_64 ldr op3 */
 #else
 	code = 0xd53bd040 | reg; // TODO: hard-coded: mrs reg, tpidr_el0
 //|	.long code
 dasm_put(Dst, 3125, (unsigned int)(code));
 # ifdef __FreeBSD__
-#line 6029 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6001 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (insn->op3 == IR_NULL) {
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
 dasm_put(Dst, 3127, (reg), (reg), insn->op2);
 	} else {
-#line 6032 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6004 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		ld.d Rr(reg), 0(Rr(reg))
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
 //|		ld.d Rr(reg), insn->op3(Rr(reg))
 dasm_put(Dst, 3132, (reg), (reg), (reg), (reg), insn->op2, (reg), (reg), insn->op3);
 	}
-#line 6036 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6008 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 # elif defined(__MUSL__)
 	if (insn->op3 == IR_NULL) {
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
 dasm_put(Dst, 3144, (reg), (reg), insn->op2);
 	} else {
-#line 6040 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6012 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 //|		ld.d Rr(reg), -8(Rr(reg))
 //|		ld.d Rr(reg), insn->op2(Rr(reg))
 //|		ld.d Rr(reg), insn->op3(Rr(reg))
 dasm_put(Dst, 3149, (reg), (reg), (reg), (reg), insn->op2, (reg), (reg), insn->op3);
 	}
-#line 6044 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6016 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 # else
 //|//???	IR_ASSERT(insn->op2 <= LDR_STR_PIMM64);
 //|	ld.d Rr(reg), insn->op2(Rr(reg))
 dasm_put(Dst, 3161, (reg), (reg), insn->op2);
 # endif
-#line 6048 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6020 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 #endif
 	if (IR_REG_SPILLED(ctx->regs[def][0])) {
 		ir_emit_store(ctx, IR_ADDR, def, reg);
@@ -10759,7 +10731,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	fst.d Rf(8-IR_REG_FP_FIRST), 0(r3)
 	//|	fst.d Rf(9-IR_REG_FP_FIRST), 8(r3)
 	dasm_put(Dst, 3166, (30-IR_REG_FP_FIRST), (31-IR_REG_FP_FIRST), (28-IR_REG_FP_FIRST), (29-IR_REG_FP_FIRST), (26-IR_REG_FP_FIRST), (27-IR_REG_FP_FIRST), (24-IR_REG_FP_FIRST), (25-IR_REG_FP_FIRST), (22-IR_REG_FP_FIRST), (23-IR_REG_FP_FIRST), (20-IR_REG_FP_FIRST), (21-IR_REG_FP_FIRST), (18-IR_REG_FP_FIRST), (19-IR_REG_FP_FIRST), (16-IR_REG_FP_FIRST), (17-IR_REG_FP_FIRST), (14-IR_REG_FP_FIRST), (15-IR_REG_FP_FIRST), (12-IR_REG_FP_FIRST), (13-IR_REG_FP_FIRST), (10-IR_REG_FP_FIRST), (11-IR_REG_FP_FIRST), (8-IR_REG_FP_FIRST));
-#line 6099 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6071 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	//|	addi.d r3, r3, -16
 	//|	fst.d Rf(6-IR_REG_FP_FIRST), 0(r3)
 	//|	fst.d Rf(7-IR_REG_FP_FIRST), 8(r3)
@@ -10773,7 +10745,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	fst.d Rf(0-IR_REG_FP_FIRST), 0(r3)
 	//|	fst.d Rf(1-IR_REG_FP_FIRST), 8(r3)
 	dasm_put(Dst, 3225, (9-IR_REG_FP_FIRST), (6-IR_REG_FP_FIRST), (7-IR_REG_FP_FIRST), (4-IR_REG_FP_FIRST), (5-IR_REG_FP_FIRST), (2-IR_REG_FP_FIRST), (3-IR_REG_FP_FIRST), (0-IR_REG_FP_FIRST), (1-IR_REG_FP_FIRST));
-#line 6111 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6083 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	//|	addi.d r3, r3, -16
 	//|	st.d Rr(IR_REG_LR), 0(r3)
@@ -10812,7 +10784,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	st.d Rr(IR_REG_R9), 8(r3)
 	//|	addi.d r3, r3, -16
 	dasm_put(Dst, 3248, (IR_REG_LR), (IR_REG_R28), (IR_REG_R29), (IR_REG_R26), (IR_REG_R27), (IR_REG_R24), (IR_REG_R25), (IR_REG_R22), (IR_REG_R23), (IR_REG_R20), (IR_REG_R21), (IR_REG_R18), (IR_REG_R19), (IR_REG_R16), (IR_REG_R17), (IR_REG_R14), (IR_REG_R15), (IR_REG_R12), (IR_REG_R13), (IR_REG_R10), (IR_REG_R11), (IR_REG_R8), (IR_REG_R9));
-#line 6148 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6120 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	//|	st.d Rr(IR_REG_R6), 0(r3)
 	//|	st.d Rr(IR_REG_R7), 8(r3)
 	//|	addi.d r3, r3, -16
@@ -10825,27 +10797,27 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	//|	st.d Rr(IR_REG_R0), 0(r3)
 	//|	st.d Rr(IR_REG_R1), 8(r3)
 	dasm_put(Dst, 3307, (IR_REG_R6), (IR_REG_R7), (IR_REG_R4), (IR_REG_R5), (IR_REG_R2), (IR_REG_R3), (IR_REG_R0), (IR_REG_R1));
-#line 6159 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6131 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	//|	or Rr(cc->int_param_regs[1]), r3, r0
 	//|	addi.d Rr(cc->int_param_regs[0]), Rr(cc->int_param_regs[1]), 512
 	//|	st.d Rr(cc->int_param_regs[0]), (31*8)(r3)
 	//|	or Rr(cc->int_param_regs[0]), Rr(IR_REG_INT_TMP), r0
 	dasm_put(Dst, 3328, (cc->int_param_regs[1]), (cc->int_param_regs[0]), (cc->int_param_regs[1]), (cc->int_param_regs[0]), (31*8), (cc->int_param_regs[0]), (IR_REG_INT_TMP));
-#line 6164 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6136 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (IR_IS_CONST_REF(insn->op2)) {
 		void *addr = ir_call_addr(ctx, insn, &ctx->ir_base[insn->op2]);
 
-		if (aarch64_may_use_b(ctx->code_buffer, addr)) {
+		if (ir_may_use_direct_branch(ctx->code_buffer, addr)) {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)addr);
 		//|	jirl ra, Rr(IR_REG_OV_FLAG), 0
 		dasm_put(Dst, 3340, (IR_REG_OV_FLAG));
-#line 6170 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6142 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		} else {
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, (intptr_t)addr);
 			//|	jirl ra, Rr(IR_REG_INT_TMP), 0
 			dasm_put(Dst, 3343, (IR_REG_INT_TMP));
-#line 6173 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6145 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	} else {
 		IR_ASSERT(0);
@@ -10854,7 +10826,7 @@ static void ir_emit_exitcall(ir_ctx *ctx, ir_ref def, ir_insn *insn)
 	ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_INT_TMP, 32*8+32*8);
 	//|	add.d sp, sp, Rr(IR_REG_INT_TMP)
 	dasm_put(Dst, 3346, (IR_REG_INT_TMP));
-#line 6180 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6152 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	if (def_reg != cc->int_ret_reg) {
 		ir_emit_mov(ctx, insn->type, def_reg, cc->int_ret_reg);
@@ -11439,11 +11411,11 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 		if (bb->flags & IR_BB_ALIGN_LOOP) {
 			//|	.align IR_LOOP_ALIGNMENT
 			dasm_put(Dst, 3349);
-#line 6763 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6735 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 		//|=>b:
 		dasm_put(Dst, 3351, b);
-#line 6765 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6737 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 		i = bb->start;
 		insn = ctx->ir_base + i;
@@ -11452,7 +11424,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 
 			//|=>label:
 			dasm_put(Dst, 3353, label);
-#line 6772 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6744 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			ir_emit_prologue(ctx);
 			ctx->entries[insn->op3] = i;
 		}
@@ -11593,7 +11565,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 						if (target != _ir_next_block(ctx, _b)) {
 							//|	b =>target
 							dasm_put(Dst, 3355, target);
-#line 6911 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 6883 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 						}
 					} while (0);
 					break;
@@ -11716,7 +11688,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				case IR_TRAP:
 					//|	.long 0x00200000
 					dasm_put(Dst, 3358);
-#line 7032 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7004 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 					break;
 				default:
 					ir_mem_free(data.emit_constants);
@@ -11737,7 +11709,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 
 		//|=>exit_table_label:
 		dasm_put(Dst, 3360, exit_table_label);
-#line 7051 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7023 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		for (i = 0; i < ctx->deoptimization_exits; i++) {
 			const void *exit_addr = ctx->get_exit_addr(i);
 
@@ -11748,14 +11720,14 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 			ir_emit_load_imm_int(ctx, IR_ADDR, IR_REG_OV_FLAG, (intptr_t)exit_addr);
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		dasm_put(Dst, 3362, (IR_REG_OV_FLAG));
-#line 7060 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7032 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		}
 	}
 
 	if (data.rodata_label) {
 		//|.rodata
 		dasm_put(Dst, 3365);
-#line 7065 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7037 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	IR_BITSET_FOREACH(data.emit_constants, ir_bitset_len(ctx->consts_count), i) {
 		insn = &ctx->ir_base[-i];
@@ -11767,24 +11739,24 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 
 				//|.rodata
 				dasm_put(Dst, 3366);
-#line 7075 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7047 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|=>data.rodata_label:
 				dasm_put(Dst, 3367, data.rodata_label);
-#line 7076 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7048 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			if (insn->type == IR_DOUBLE) {
 				//|.align 8
 				//|=>label:
 				//|	.long insn->val.u32, insn->val.u32_hi
 				dasm_put(Dst, 3369, label, (unsigned int)(insn->val.u32), (unsigned int)(insn->val.u32_hi));
-#line 7081 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7053 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			} else {
 				IR_ASSERT(insn->type == IR_FLOAT);
 				//|.align 4
 				//|=>label:
 				//|	.long insn->val.u32
 				dasm_put(Dst, 3374, label, (unsigned int)(insn->val.u32));
-#line 7086 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7058 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 		} else if (insn->op == IR_STR) {
 			int label = ctx->cfg_blocks_count + i;
@@ -11796,15 +11768,15 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 
 				//|.rodata
 				dasm_put(Dst, 3378);
-#line 7096 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7068 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				//|=>data.rodata_label:
 				dasm_put(Dst, 3379, data.rodata_label);
-#line 7097 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7069 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			}
 			//|.align 8
 			//|=>label:
 			dasm_put(Dst, 3381, label);
-#line 7100 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7072 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 			while (1) {
 				char c;
 				uint32_t w = 0;
@@ -11820,7 +11792,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 				}
 				//|	.long w
 				dasm_put(Dst, 3384, (unsigned int)(w));
-#line 7114 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7086 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 				if (!c) {
 					break;
 				}
@@ -11833,7 +11805,7 @@ void *ir_emit_code(ir_ctx *ctx, size_t *size_ptr)
 	if (data.rodata_label) {
 		//|	.code
 		dasm_put(Dst, 3386);
-#line 7125 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7097 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	ir_mem_free(data.emit_constants);
 
@@ -11975,7 +11947,7 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 	int ret;
 
 	IR_ASSERT(code_buffer);
-	IR_ASSERT(aarch64_may_use_b(code_buffer, exit_addr));
+	IR_ASSERT(ir_may_use_direct_branch(code_buffer, exit_addr));
 
 	Dst = &dasm_state;
 	dasm_state = NULL;
@@ -11986,69 +11958,69 @@ const void *ir_emit_exitgroup(uint32_t first_exit_point, uint32_t exit_points_pe
 	//|	bl >2
 	//|1:
 	dasm_put(Dst, 3387);
-#line 7276 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7248 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	for (i = 1; i < exit_points_per_group; i++) {
 		//|	bl >2
 		dasm_put(Dst, 3391);
-#line 7278 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7250 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	//|2:
 	dasm_put(Dst, 3394);
-#line 7280 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7252 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	{
 		uint64_t _tbl = (uint64_t)(uintptr_t)IR_ALIGNED_SIZE((size_t)code_buffer->pos, 4) + 4;
 		//|	lu12i.w Rr(IR_REG_INT_TMP), #((_tbl >> 12) & 0xfffff)
 		dasm_put(Dst, 3396, (IR_REG_INT_TMP), ((_tbl >> 12) & 0xfffff));
 		if (_tbl & 0xfff) {
-#line 7284 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7256 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		//|	ori Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #(_tbl & 0xfff)
 		dasm_put(Dst, 3400, (IR_REG_INT_TMP), (IR_REG_INT_TMP), (_tbl & 0xfff));
 		}
-#line 7286 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7258 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if ((_tbl >> 32) & 0xfffff) {
 		//|	lu32i.d Rr(IR_REG_INT_TMP), #((_tbl >> 32) & 0xfffff)
 		dasm_put(Dst, 3405, (IR_REG_INT_TMP), ((_tbl >> 32) & 0xfffff));
 		}
-#line 7289 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7261 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if ((_tbl >> 52) & 0xfff) {
 		//|	lu52i.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #((_tbl >> 52) & 0xfff)
 		dasm_put(Dst, 3409, (IR_REG_INT_TMP), (IR_REG_INT_TMP), ((_tbl >> 52) & 0xfff));
 		}
-#line 7292 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7264 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	//|	sub.d Rr(IR_REG_INT_TMP), Rr(IR_REG_LR), Rr(IR_REG_INT_TMP)
 	//|	srli.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), 2
 	dasm_put(Dst, 3414, (IR_REG_INT_TMP), (IR_REG_LR), (IR_REG_INT_TMP), (IR_REG_INT_TMP), (IR_REG_INT_TMP));
-#line 7295 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7267 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	if (first_exit_point) {
 		//|	addi.d Rr(IR_REG_INT_TMP), Rr(IR_REG_INT_TMP), #first_exit_point
 		dasm_put(Dst, 3422, (IR_REG_INT_TMP), (IR_REG_INT_TMP), first_exit_point);
-#line 7297 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7269 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 	{
 		uint64_t _ea = (uint64_t)(uintptr_t)exit_addr;
 		//|	lu12i.w Rr(IR_REG_OV_FLAG), #((_ea >> 12) & 0xfffff)
 		dasm_put(Dst, 3427, (IR_REG_OV_FLAG), ((_ea >> 12) & 0xfffff));
 		if (_ea & 0xfff) {
-#line 7302 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7274 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		//|	ori Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), #((_ea >> 0) & 0xfff)
 		dasm_put(Dst, 3431, (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), ((_ea >> 0) & 0xfff));
 		}
-#line 7304 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7276 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if ((_ea >> 32) & 0xfffff) {
 		//|	lu32i.d Rr(IR_REG_OV_FLAG), #((_ea >> 32) & 0xfffff)
 		dasm_put(Dst, 3436, (IR_REG_OV_FLAG), ((_ea >> 32) & 0xfffff));
 		}
-#line 7307 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7279 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 		if ((_ea >> 52) & 0xfff) {
 		//|	lu52i.d Rr(IR_REG_OV_FLAG), Rr(IR_REG_OV_FLAG), #((_ea >> 52) & 0xfff)
 		dasm_put(Dst, 3440, (IR_REG_OV_FLAG), (IR_REG_OV_FLAG), ((_ea >> 52) & 0xfff));
 		}
-#line 7310 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7282 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 	}
 		//|	jirl r0, Rr(IR_REG_OV_FLAG), 0
 		dasm_put(Dst, 3445, (IR_REG_OV_FLAG));
-#line 7312 "ext/opcache/jit/ir/ir_loongarch64.dasc"
+#line 7284 "ext/opcache/jit/ir/ir_loongarch64.dasc"
 
 	ret = dasm_link(&dasm_state, &size);
 	if (ret != DASM_S_OK) {
